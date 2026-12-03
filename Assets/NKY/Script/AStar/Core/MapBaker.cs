@@ -69,7 +69,7 @@ namespace NKY.Script.AStar.Core
             return clearanceMap;
         }
 
-        private static float CalculateEdgeClearance(Vector2 start, Vector2 end, IReadOnlyList<ObstacleBox> boxes, float maxRadius)
+        public static float CalculateEdgeClearance(Vector2 start, Vector2 end, IReadOnlyList<ObstacleBox> boxes, float maxRadius)
         {
             float min = maxRadius;
             if (boxes == null || boxes.Count == 0) return min;
