@@ -71,7 +71,7 @@ namespace PSW._01.Code.BlockSystem
         {
             Snapper = ServiceLocator.Get<BlockSnapper>();
             Snapper.Snap(transform);
-            // Keep already authored cells and their prefab overrides. An unbuilt Block prefab only has a root marker.
+            
             _blocks.RemoveAll(cell => cell == null);
             if (BuildsCellsFromData)
             {
