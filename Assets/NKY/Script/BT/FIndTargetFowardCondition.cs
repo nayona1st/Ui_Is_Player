@@ -14,7 +14,7 @@ public partial class FIndTargetFowardCondition : Condition
     [SerializeReference] public BlackboardVariable<float> Pov;
     [SerializeReference] public BlackboardVariable<GameObject> TargetGo;
     
-    private TestPolice _owner;
+    private PoliceAgent _owner;
     
     private CctvRange _cctvRange;
 
@@ -25,7 +25,7 @@ public partial class FIndTargetFowardCondition : Condition
 
     public override void OnStart()
     {
-        _owner = Self.Value.GetComponent<TestPolice>();
+        _owner = Self.Value.GetComponent<PoliceAgent>();
         if (_owner == null) return;
 
         _cctvRange = _owner.GetComponentInChildren<CctvRange>();

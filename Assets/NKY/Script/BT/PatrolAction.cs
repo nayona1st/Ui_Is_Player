@@ -33,9 +33,12 @@ public partial class PatrolAction : Action
             return Status.Failure;
 
         _currentPatrolPoint = _patrolModule.GetNextPatrolPoint();
-        if(!_moveModule.SetDestination(_currentPatrolPoint.position))
+        if (!_moveModule.SetDestination(_currentPatrolPoint.position))
+        {
             return Status.Failure;
-        
+        }
+
+
         return Status.Running;
     }
 
@@ -57,7 +60,7 @@ public partial class PatrolAction : Action
             return Status.Running;
         }
 
-        _blockedTimer = 0f;
+
 
         if (_moveModule.State == MovementState.Arrived)
         {
@@ -74,8 +77,6 @@ public partial class PatrolAction : Action
 
     private bool MoveToNextPoint()
     {
-        _moveModule.StopMovement();
-
         _currentPatrolPoint = _patrolModule.GetNextPatrolPoint();
 
         if (_currentPatrolPoint == null)

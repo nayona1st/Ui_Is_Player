@@ -40,6 +40,7 @@ public class PathGridManager : MonoBehaviour
         public PathGrid Grid { get; private set; }
         public GridGraphProvider GraphProvider { get; private set; }
         public Dictionary<Vector2Int, CellClearanceData> ClearanceMap { get; private set; }
+        public List<ObstacleBox> Boxes { get; private set; } = new List<ObstacleBox>();
 
         private void Awake()
         {
@@ -78,16 +79,15 @@ public class PathGridManager : MonoBehaviour
 
         public void BakeMap()
         {
-            // BoxCollider2D 목록을 ObstacleBox 구조체 리스트로 변환
-            List<ObstacleBox> boxes = new List<ObstacleBox>();
+            Boxes.Clear();
             foreach (var col in obstacleColliders)
             {
                 if (col != null && col.enabled)
-                    boxes.Add(GraphAStar.FromCollider(col));
+                    Boxes.Add(GraphAStar.FromCollider(col));
             }
 
             // Clearance 베이킹 수행
-            ClearanceMap = MapBaker.Bake(Grid, boxes, maxRadius);
+            ClearanceMap = MapBaker.Bake(Grid, Boxes, maxRadius);
             
             // 베이킹 결과를 그래프 프로바이더에 설정
             GraphProvider.SetClearanceMap(ClearanceMap);
@@ -95,16 +95,15 @@ public class PathGridManager : MonoBehaviour
         
         private void BakeMap(BakeMapEvent evt)
         {
-            // BoxCollider2D 목록을 ObstacleBox 구조체 리스트로 변환
-            List<ObstacleBox> boxes = new List<ObstacleBox>();
+            Boxes.Clear();
             foreach (var col in obstacleColliders)
             {
                 if (col != null && col.enabled)
-                    boxes.Add(GraphAStar.FromCollider(col));
+                    Boxes.Add(GraphAStar.FromCollider(col));
             }
 
             // Clearance 베이킹 수행
-            ClearanceMap = MapBaker.Bake(Grid, boxes, maxRadius);
+            ClearanceMap = MapBaker.Bake(Grid, Boxes, maxRadius);
             
             // 베이킹 결과를 그래프 프로바이더에 설정
             GraphProvider.SetClearanceMap(ClearanceMap);

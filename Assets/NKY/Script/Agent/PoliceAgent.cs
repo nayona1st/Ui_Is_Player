@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace NKY.Script.Agent
 {
-    public class TestPolice : AbstractAgent, IListenAlarmable
+    public class PoliceAgent : AbstractAgent, IListenAlarmable
     {
         [field:SerializeField] public EventChannelSO AlarmEvent { get; private set; }
         [field:SerializeField] public LayerMask TargetLayer { get; private set; }
@@ -14,7 +14,7 @@ namespace NKY.Script.Agent
         
         public BehaviorGraphAgent BehaviorAgent {get; private set;}
         
-        private BlackboardVariable<ChangeStateEvent> changeEvent;
+        private BlackboardVariable<ChangeStateEvent> _changeEvent;
 
         protected override void Awake()
         {
@@ -25,7 +25,7 @@ namespace NKY.Script.Agent
             
             BehaviorAgent.BlackboardReference.GetVariable(
                 "ChangeEvent",
-                out changeEvent
+                out _changeEvent
             );
         }
 
@@ -37,7 +37,7 @@ namespace NKY.Script.Agent
             
             BehaviorAgent.SetVariableValue("State", PoliceState.SEARCH);
             BehaviorAgent.SetVariableValue("SearchPosition", evt.TargetPos);
-            changeEvent.Value.SendEventMessage(PoliceState.SEARCH);
+            _changeEvent.Value.SendEventMessage(PoliceState.SEARCH);
         }
     }
 }

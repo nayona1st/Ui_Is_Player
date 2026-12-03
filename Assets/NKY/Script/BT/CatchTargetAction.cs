@@ -23,7 +23,7 @@ public partial class CatchTargetAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<GameObject> Target;
 
-    private TestPolice _owner;
+    private PoliceAgent _owner;
 
     protected override Status OnStart()
     {
