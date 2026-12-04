@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace PSW._01.Code.BlockSystem
 {
+    [RequireComponent(typeof(Grid))]
     public class BlockSnapper : MonoBehaviour
     {
         private Grid _grid;
@@ -19,16 +20,21 @@ namespace PSW._01.Code.BlockSystem
             ServiceLocator.Unregister<BlockSnapper>(this);
         }
 
-        private void Place(Transform target, Vector3Int cell)
+        public Vector3Int GetCell(Vector3 position)
         {
-            Vector3 position = _grid.GetCellCenterWorld(cell);
-            target.position = position;
+            return _grid.WorldToCell(position);
+        }
+
+        public Vector3 GetCenter(Vector3Int cell)
+        {
+            return _grid.GetCellCenterWorld(cell);
         }
 
         public void Snap(Transform target)
         {
-            Vector3Int cell = _grid.WorldToCell(target.position);
-            Place(target, cell);
+            Vector3 center = GetCenter(GetCell(target.position));
+            center.z = target.position.z;
+            target.position = center;
         }
 
         public Vector2 GetCellSize()

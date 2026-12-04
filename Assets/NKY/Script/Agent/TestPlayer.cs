@@ -22,6 +22,15 @@ namespace NKY.Script.Agent
             {
                 MoveTo();
             }
+
+            if (MoveModule.IsMoving)
+            {
+                AnimModule.SetAnimParm("MOVE");
+            }
+            else
+            {
+                AnimModule.SetAnimParm("IDLE");
+            }
         }
 
         private void MoveTo()

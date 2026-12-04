@@ -13,15 +13,24 @@ namespace PSW._01.Code.BlockSystem.Editor
     {
         private const string BlockDataPropName = "blockData";
         private const string WhatIsBlockPropName = "whatIsBlock";
+        private const string SnapParticlePropName = "snapParticle";
         private const string InitCellUndoName = "Init Cell";
 
         private SerializedProperty _blockDataProp;
+        private SerializedProperty _wallTypeProp;
+        private SerializedProperty _pivotProp;
+        private BlockSnapper _inspectorSnapper;
+        private SerializedProperty _snapParticleProp;
         private Button _initCellButton;
         private HelpBox _missingDataHelpBox;
 
         public override VisualElement CreateInspectorGUI()
         {
             _blockDataProp = serializedObject.FindProperty(BlockDataPropName);
+            _wallTypeProp = serializedObject.FindProperty("wallType");
+            _pivotProp = serializedObject.FindProperty("pivotCoordinate");
+            _inspectorSnapper = Object.FindFirstObjectByType<BlockSnapper>(FindObjectsInactive.Include);
+            _snapParticleProp = serializedObject.FindProperty(SnapParticlePropName);
 
             var root = new VisualElement();
 
@@ -29,6 +38,8 @@ namespace PSW._01.Code.BlockSystem.Editor
             var scriptField = new PropertyField(serializedObject.FindProperty("m_Script"));
             scriptField.SetEnabled(false);
             root.Add(scriptField);
+            root.Add(new PropertyField(_wallTypeProp, "Wall Type"));
+            root.Add(new IMGUIContainer(DrawPivotSelector));
 
             // ── Data ──
             root.Add(CreateHeader("Block Data"));
@@ -40,9 +51,16 @@ namespace PSW._01.Code.BlockSystem.Editor
 
             // ── Collision ──
             root.Add(CreateHeader("Collision"));
-            root.Add(new PropertyField(serializedObject.FindProperty(WhatIsBlockPropName), "What Is Block")
+            root.Add(new PropertyField(serializedObject.FindProperty(WhatIsBlockPropName), "Obstacle Layers")
             {
-                tooltip = "다른 블록과의 겹침을 검사할 때 사용하는 레이어입니다."
+                tooltip = "벽의 경로를 막는 Collider2D 레이어입니다. 해당 레이어의 트리거도 검사합니다."
+            });
+
+            // -- Particle --
+            root.Add(CreateHeader("Particle"));
+            root.Add(new PropertyField(_snapParticleProp, "Snap Particle")
+            {
+                tooltip = "블록이 snap될 때 나오는 파티클입니다."
             });
 
             // ── Editor Tools ──
@@ -81,6 +99,55 @@ namespace PSW._01.Code.BlockSystem.Editor
             return header;
         }
 
+        private void DrawPivotSelector()
+        {
+            serializedObject.UpdateIfRequiredOrScript();
+            if (_wallTypeProp.hasMultipleDifferentValues || _wallTypeProp.enumValueIndex != (int)WallType.Rotating)
+                return;
+
+            Vector2 cellSize = _inspectorSnapper != null ? _inspectorSnapper.GetCellSize() : Vector2.one;
+            var choices = GetPivotChoices((BlockShape)target, cellSize);
+            for (int i = 1; i < targets.Length; i++)
+                choices.IntersectWith(GetPivotChoices((BlockShape)targets[i], cellSize));
+
+            var coordinates = new List<Vector2Int>(choices);
+            coordinates.Sort((a, b) => a.y == b.y ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
+            int current = coordinates.IndexOf(_pivotProp.vector2IntValue);
+            var rect = EditorGUILayout.GetControlRect();
+            var label = EditorGUI.BeginProperty(rect, new GUIContent("Pivot Cell"), _pivotProp);
+            using (new EditorGUI.DisabledScope(coordinates.Count == 0))
+            {
+                EditorGUI.BeginChangeCheck();
+                int chosen = EditorGUI.Popup(rect, label.text, current, coordinates.ConvertAll(c => c.ToString()).ToArray());
+                if (EditorGUI.EndChangeCheck() && chosen >= 0)
+                {
+                    _pivotProp.vector2IntValue = coordinates[chosen];
+                    serializedObject.ApplyModifiedProperties();
+                }
+            }
+            EditorGUI.EndProperty();
+
+            if (coordinates.Count == 0)
+                EditorGUILayout.HelpBox("선택한 벽에 회전축으로 지정할 수 있는 공통 셀이 없습니다.", MessageType.Warning);
+            else if (!_pivotProp.hasMultipleDifferentValues && !choices.Contains(_pivotProp.vector2IntValue))
+                EditorGUILayout.HelpBox($"축 셀 {_pivotProp.vector2IntValue}이 현재 벽에 없습니다. Pivot Cell에서 다시 선택하세요.", MessageType.Warning);
+        }
+
+        private static HashSet<Vector2Int> GetPivotChoices(BlockShape shape, Vector2 cellSize)
+        {
+            var choices = new HashSet<Vector2Int>();
+            foreach (var placed in shape.GetPlacedPivotCells(cellSize))
+                choices.Add(placed.coordinate);
+
+            if (shape.BuildsCellsFromData)
+            {
+                foreach (var entry in shape.BlockData.cells)
+                    if (entry.cellPrefab != null && entry.cellPrefab.TryGetComponent<Collider2D>(out _))
+                        choices.Add(Vector2Int.RoundToInt(entry.cellPos));
+            }
+            return choices;
+        }
+
         private void RefreshToolState()
         {
             if (_initCellButton == null) return;
@@ -107,7 +174,7 @@ namespace PSW._01.Code.BlockSystem.Editor
                 return;
             }
 
-            float cellSize = snapper.GetCellSize().x;
+            Vector2 cellSize = snapper.GetCellSize();
             bool recordUndo = !Application.isPlaying;
             int undoGroup = 0;
 
@@ -132,7 +199,7 @@ namespace PSW._01.Code.BlockSystem.Editor
             }
         }
 
-        private static void TryRebuildCells(BlockShape shape, float cellSize, bool recordUndo)
+        private static void TryRebuildCells(BlockShape shape, Vector2 cellSize, bool recordUndo)
         {
             if (EditorUtility.IsPersistent(shape))
             {
@@ -173,8 +240,7 @@ namespace PSW._01.Code.BlockSystem.Editor
 
             foreach (var cell in data.cells)
             {
-                var newCell = Object.Instantiate(cell.cellPrefab, shape.transform);
-                newCell.transform.localPosition = cell.cellPos * cellSize;
+                var newCell = shape.CreateCell(cell, cellSize);
                 if (recordUndo) Undo.RegisterCreatedObjectUndo(newCell.gameObject, InitCellUndoName);
                 newCells.Add(newCell);
             }

@@ -21,9 +21,10 @@ namespace NKY.Script.AStar.Graph
  
             if (start == null || goal == null)
                 return path;
+
             if (ReferenceEquals(start, goal))
                 return path;
- 
+
             Dictionary<IPathNode, SearchNodeData> searchData = new();
             HashSet<IPathNode> closedList = new();
             PriorityQueue<SearchNodeEntry> openList = new();
@@ -37,7 +38,6 @@ namespace NKY.Script.AStar.Graph
                 SearchNodeEntry entry = openList.Pop();
                 IPathNode current = entry.Node;
                 SearchNodeData currentData = searchData[current];
- 
                 if (entry.GCost > currentData.GCost)
                     continue;
                 if (!closedList.Add(current))

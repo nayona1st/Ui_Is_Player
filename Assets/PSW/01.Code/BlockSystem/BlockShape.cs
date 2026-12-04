@@ -1,145 +1,117 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using _LumenLib.ServiceLocator;
-using PSW._01.Code.CoreSystem;
-using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PSW._01.Code.BlockSystem
 {
+    public enum WallType { Moving, Rotating }
+
+    [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D))]
     public class BlockShape : MonoBehaviour
     {
+        [SerializeField] private WallType wallType;
+        [SerializeField] private Vector2Int pivotCoordinate;
         [SerializeField] private BlockDataSO blockData;
-        [SerializeField] private LayerMask whatIsBlock;
-
-        [SerializeField, HideInInspector] private List<BlockCell> _blocks = new();
-        private Vector3 _lastPos;
-        private Quaternion _lastRotation;
-        private bool _followMouse = false;
-        private bool _canSnap = true;
+        [SerializeField] private LayerMask whatIsBlock = Physics2D.DefaultRaycastLayers;
+        [SerializeField] private ParticleSystem snapParticle;
+        [FormerlySerializedAs("blocks"), SerializeField, HideInInspector] private List<BlockCell> _blocks = new();
+        private BlockCell _pivotCell;
 
         public BlockDataSO BlockData => blockData;
+        public bool BuildsCellsFromData => blockData != null && blockData.cells != null
+            && !_blocks.Exists(cell => cell != null && cell.transform != transform);
+        internal IReadOnlyList<BlockCell> Cells => _blocks;
+        internal BlockSnapper Snapper { get; private set; }
+        internal MovingWall Movement { get; private set; }
+        internal RotatingWall Rotation { get; private set; }
+        internal ContactFilter2D ObstacleFilter => new() { useTriggers = true, useLayerMask = true, layerMask = whatIsBlock };
 
         public void SetCells(IEnumerable<BlockCell> cells)
         {
-            bool updateSubscriptions = Application.isPlaying && isActiveAndEnabled;
-            if (updateSubscriptions) UnsubscribeFromCells();
-
             _blocks.Clear();
             _blocks.AddRange(cells);
-
-            if (updateSubscriptions) SubscribeToCells();
+            _pivotCell = null;
         }
 
-        private void OnEnable()
+        public IEnumerable<(Vector2Int coordinate, BlockCell cell)> GetPlacedPivotCells(Vector2 cellSize)
         {
-            _lastPos = transform.position;
-            _lastRotation  = transform.rotation;
-            SubscribeToCells();
-        }
-
-        private void OnDisable()
-        {
-            UnsubscribeFromCells();
-        }
-
-        private void SubscribeToCells()
-        {
-            foreach (var block in _blocks)
+            foreach (var cell in _blocks)
             {
-                if (block == null) continue;
-
-                block.OnTriggerStay += HandleTriggerStay;
-                block.OnTriggerExit += HandleTriggerExit;
+                if (cell == null || !cell.TryGetComponent<Collider2D>(out _)) continue;
+                Vector3 local = transform.InverseTransformPoint(cell.transform.position);
+                var coordinate = Vector2Int.RoundToInt(new Vector2(local.x / cellSize.x, local.y / cellSize.y));
+                yield return (coordinate, cell);
             }
         }
 
-        private void UnsubscribeFromCells()
+        internal BlockCell GetRotationPivot()
         {
-            foreach (var block in _blocks)
+            if (_pivotCell != null) return _pivotCell;
+            foreach (var placed in GetPlacedPivotCells(Snapper.GetCellSize()))
             {
-                if (block == null) continue;
-
-                block.OnTriggerStay -= HandleTriggerStay;
-                block.OnTriggerExit -= HandleTriggerExit;
+                if (placed.coordinate != pivotCoordinate) continue;
+                _pivotCell = placed.cell;
+                break;
             }
+            return _pivotCell;
+        }
+
+        private void OnValidate()
+        {
+            _pivotCell = null;
+        }
+
+        internal bool ContainsCell(BlockCell cell)
+        {
+            return _blocks.Contains(cell);
         }
 
         private void Start()
         {
-            Snapping();
-        }
-
-        public void Snapping()
-        {
-            foreach (var block in _blocks)
+            Snapper = ServiceLocator.Get<BlockSnapper>();
+            Snapper.Snap(transform);
+            // Keep already authored cells and their prefab overrides. An unbuilt Block prefab only has a root marker.
+            _blocks.RemoveAll(cell => cell == null);
+            if (BuildsCellsFromData)
             {
-                ServiceLocator.Get<BlockSnapper>().Snap(block.transform);
-            }
-
-            _canSnap = !CheckBlock();
-
-            if (!_canSnap)
-            {
-                transform.position = _lastPos;
-                transform.rotation = _lastRotation;
-                _canSnap = true;
-                _followMouse = false;
-                return;
-            }
-
-            _followMouse = false;
-            _lastPos = transform.position;
-        }
-        
-        private bool CheckBlock()
-        {
-            Physics2D.SyncTransforms();
-
-            foreach (var block in _blocks)
-            {
-                var hits = Physics2D.OverlapPointAll(
-                    block.transform.position, whatIsBlock);
-
-                foreach (var hit in hits)
+                foreach (var entry in blockData.cells)
                 {
-                    var shape = hit.GetComponentInParent<BlockShape>();
-
-                    if (shape != null && shape != this)
-                        return true;
+                    if (entry.cellPrefab != null) _blocks.Add(CreateCell(entry, Snapper.GetCellSize()));
                 }
             }
 
-            return false;
+            foreach (var cell in _blocks)
+                Snapper.Snap(cell.transform);
+
+            if (wallType == WallType.Moving)
+                Movement = new MovingWall(this);
+            else
+                Rotation = new RotatingWall(this);
         }
 
-        private void Update()
+        public BlockCell CreateCell(CellData entry, Vector2 cellSize)
         {
-            if (!_followMouse) return;
-            
-            FollowMouse();
+            var cell = Instantiate(entry.cellPrefab, transform);
+            cell.transform.localPosition = Vector2.Scale(entry.cellPos, cellSize);
+            return cell;
         }
 
-        public void FollowMouse()
+        private void OnDisable()
         {
-            transform.position = MouseClass.GetScreenToWorldPos();
+            Movement?.CancelDrag();
         }
 
-        public void HoldBlock()
+        internal bool IsObstacle(Collider2D hit)
         {
-            _lastPos = transform.position;
-            _lastRotation = transform.rotation;
-            
-            _followMouse = true;
+            return !hit.transform.IsChildOf(transform);
         }
 
-        private void HandleTriggerStay()
+        internal void FinishSnap()
         {
-            // _canSnap = false;
-        }
-
-        private void HandleTriggerExit()
-        {
-            // _canSnap = true;
+            Snapper.Snap(transform);
+            Physics2D.SyncTransforms();
+            if (snapParticle != null) snapParticle.Play();
         }
     }
 }

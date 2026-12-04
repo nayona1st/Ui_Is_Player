@@ -56,13 +56,6 @@ namespace NKY.Script.Agent
             _agentCollider = owner.GetComponent<Collider2D>();
             if(_agentCollider == null)
                 Debug.LogWarning("owner collider not found");
-        }
-
-        private void Awake()
-        {
-            if (_agentCollider == null)
-                _agentCollider = GetComponent<Collider2D>();
-
             _cachedRadius = CalculateWorldRadius();
             _gridManager = PathGridManager.Instance;
             CurrentSpeed = MoveSpeed;
@@ -141,10 +134,10 @@ namespace NKY.Script.Agent
             if (_aStar == null)
                 _aStar = new GraphAStar(_gridManager.GraphProvider);
 
-            StopPathOnly();
+            // StopPathOnly()가 이동 상태를 지우기 전에 시작점부터 정한다
+            Vector2Int startGridPos = GetPathStartGridPos(out bool fromHeading);
 
-            Vector2Int startGridPos =
-                _gridManager.Grid.WorldToGrid(_ownerTrm.position);
+            StopPathOnly();
 
             Vector2Int goalGridPos =
                 _gridManager.Grid.WorldToGrid(_destination);
@@ -162,21 +155,27 @@ namespace NKY.Script.Agent
             List<IPathNode> path = startGridPos == goalGridPos
                 ? new List<IPathNode> { goalNode }
                 : _aStar.FindPath(startNode, goalNode, _cachedRadius);
-            
+
             if (path == null || path.Count == 0)
             {
                 State = MovementState.PathFailed;
                 OnPathFailed?.Invoke();
                 return false;
             }
-            if (path.Count > 1)
+            
+            if (!fromHeading && path.Count > 1)
             {
                 Vector2Int firstNodeGridPos =
                     _gridManager.Grid.WorldToGrid(path[0].WorldPosition);
 
                 if (firstNodeGridPos == startGridPos)
                 {
-                    path.RemoveAt(0);
+                    float edgeDist = MapBaker.CalculateEdgeClearance(
+                        _ownerTrm.position, path[1].WorldPosition,
+                        _gridManager.Boxes, _cachedRadius);
+
+                    if (edgeDist >= _cachedRadius)
+                        path.RemoveAt(0);
                 }
             }
 
@@ -188,17 +187,18 @@ namespace NKY.Script.Agent
 
             return true;
         }
-
-        // 이동 중이면 지금 향하고 있는 노드의 셀, 아니면 현재 위치의 셀
-        private Vector2Int GetPathStartGridPos()
+        
+        private Vector2Int GetPathStartGridPos(out bool fromHeading)
         {
             if (_isMoving && _currentPath != null &&
                 _currentPathIndex < _currentPath.Count &&
                 _currentPath[_currentPathIndex] is CellPathNode heading)
             {
+                fromHeading = true;
                 return heading.SourceNode.NodeGridPos;
             }
 
+            fromHeading = false;
             return _gridManager.Grid.WorldToGrid(_ownerTrm.position);
         }
         
@@ -277,16 +277,16 @@ namespace NKY.Script.Agent
             {
                 Vector3 scale = circle.transform.lossyScale;
                 float maxScale = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y));
-                return circle.radius * maxScale * 0.6f;
+                return circle.radius * maxScale;
             }
 
             if (_agentCollider != null)
             {
                 Vector3 extents = _agentCollider.bounds.extents;
-                return Mathf.Max(extents.x, extents.y) * 0.6f;
+                return Mathf.Max(extents.x, extents.y);
             }
 
-            return 0.5f * 0.6f;
+            return 0.5f;
         }
     }
 }
