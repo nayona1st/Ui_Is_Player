@@ -3,6 +3,7 @@ using DG.Tweening;
 using GGW.game._00.Codes;
 using GGW.game._00.Codes.Traps;
 using NKY.Script.AStar.Grid;
+using PSW._01.Code.MapSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -30,7 +31,9 @@ namespace NKY.Script.Agent
 
         private void Update()
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame)
+            var mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame &&
+                !MinimapBlockEditor.BlocksPlayerClick(gameObject.scene, mouse.position.ReadValue()))
             {
                 MoveTo();
             }

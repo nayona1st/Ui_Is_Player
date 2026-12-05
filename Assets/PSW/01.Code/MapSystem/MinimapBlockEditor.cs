@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using PSW._01.Code.BlockSystem;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace PSW._01.Code.MapSystem
+{
+    [RequireComponent(typeof(Button), typeof(CanvasGroup))]
+    public sealed class MinimapBlockEditor : MonoBehaviour
+    {
+        private static readonly List<MinimapBlockEditor> ActiveMinimaps = new();
+
+        [SerializeField] private BlockController blockController;
+        [SerializeField, Min(0.01f)] private float duration = 0.4f;
+        [Tooltip("Minimum zoom. Larger viewports automatically increase the scale.")]
+        [SerializeField, Min(1f)] private float expandedScale = 3f;
+        [SerializeField, Range(0.05f, 0.95f)] private float fadeStart = 0.55f;
+
+        private Button _button;
+        private CanvasGroup _group;
+        private RectTransform _rect;
+        private RectTransform _viewport;
+        private Vector2 _compactPosition;
+        private Vector3 _compactScale;
+        private float _progress;
+        private bool _opening;
+
+        private void Awake()
+        {
+            _button = GetComponent<Button>();
+            _group = GetComponent<CanvasGroup>();
+            _rect = (RectTransform)transform;
+            _viewport = (RectTransform)_rect.parent;
+            _compactPosition = _rect.anchoredPosition;
+            _compactScale = _rect.localScale;
+        }
+
+        private void OnEnable()
+        {
+            ActiveMinimaps.Add(this);
+            _button.onClick.AddListener(Open);
+            ApplyProgress();
+        }
+
+        private void OnDisable()
+        {
+            ActiveMinimaps.Remove(this);
+            _button.onClick.RemoveListener(Open);
+            _opening = false;
+            _progress = 0f;
+            ApplyProgress();
+        }
+
+        private void Open() => _opening = true;
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null)
+            {
+                if (keyboard.escapeKey.wasPressedThisFrame) _opening = false;
+                else if (keyboard.mKey.wasPressedThisFrame) _opening = !_opening;
+            }
+
+            float target = _opening ? 1f : 0f;
+            if (_progress == target) return;
+
+            _progress = Mathf.MoveTowards(_progress, target, Time.unscaledDeltaTime / duration);
+            ApplyProgress();
+        }
+
+        private void ApplyProgress()
+        {
+            Rect viewport = _viewport.rect;
+            Vector2 compactSize = Vector2.Scale(_rect.rect.size, _compactScale);
+            float cover = Mathf.Max(viewport.width / compactSize.x, viewport.height / compactSize.y);
+            // Overscan keeps the inset map image and its frame beyond all four edges before fading.
+            float scaleAtFade = Mathf.Max(expandedScale, cover * 1.12f);
+            float grow = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, fadeStart, _progress));
+            float fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(fadeStart, 1f, _progress));
+            float scale = Mathf.Lerp(1f, scaleAtFade, grow) * Mathf.Lerp(1f, 1.1f, fade);
+            _rect.localScale = _compactScale * scale;
+
+            // anchoredPosition locates the bottom-right pivot, while the viewport targets the map's center.
+            Vector2 anchorOrigin = (Vector2)_rect.localPosition - _rect.anchoredPosition;
+            Vector2 centeredPivot = viewport.center - anchorOrigin - Vector2.Scale(_rect.rect.center, _rect.localScale);
+            _rect.anchoredPosition = Vector2.Lerp(_compactPosition, centeredPivot, grow);
+            _group.alpha = 1f - fade;
+            _group.interactable = _group.blocksRaycasts = _progress == 0f;
+            if (blockController != null) blockController.enabled = _progress == 1f;
+        }
+
+        public bool ConsumesPointer(Vector2 screenPosition)
+        {
+            return isActiveAndEnabled && (_opening || _progress > 0f ||
+                RectTransformUtility.RectangleContainsScreenPoint(_rect, screenPosition));
+        }
+
+        public static bool BlocksPlayerClick(Scene scene, Vector2 screenPosition)
+        {
+            foreach (var minimap in ActiveMinimaps)
+                if (minimap.gameObject.scene == scene && minimap.ConsumesPointer(screenPosition))
+                    return true;
+            return false;
+        }
+    }
+}
