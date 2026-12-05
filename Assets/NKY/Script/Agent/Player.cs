@@ -1,13 +1,25 @@
-﻿using DG.Tweening;
+﻿using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+using DG.Tweening;
 using GGW.game._00.Codes;
 using GGW.game._00.Codes.Traps;
+using NKY.Script.AStar.Grid;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace NKY.Script.Agent
 {
-    public class TestPlayer : AbstractAgent, ISlowable, IUseVentable
+    public class PingEvent : GameEvent
     {
+        public Vector2 pingPos;
+
+        public PingEvent(Vector2 pos)
+        {
+            pingPos = pos;
+        }
+    }
+    public class Player : AbstractAgent, ISlowable, IUseVentable
+    {
+        [SerializeField] private EventChannelSO movePingEvent;
         private Camera _cam;
 
         protected override void Awake()
@@ -37,8 +49,13 @@ namespace NKY.Script.Agent
         {
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Vector2 worldPos = _cam.ScreenToWorldPoint(mousePosition);
-            
-            MoveModule.SetDestination(worldPos);
+
+            if (MoveModule.SetDestination(worldPos))
+            {
+                Vector2Int gridPos = PathGridManager.Instance.Grid.WorldToGrid(worldPos);
+                Vector2 pingPos = PathGridManager.Instance.Grid.GetNodeByGrid(gridPos).NodeWorldPos;
+                movePingEvent.RaiseEvent(new PingEvent(pingPos));
+            }
         }
 
         #region GimicMethot
