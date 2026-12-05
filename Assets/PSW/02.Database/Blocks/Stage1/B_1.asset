@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockDataSO
   cells:
   - cellPos: {x: -1, y: 0}
-    cellPrefab: {fileID: 9027102556692962934, guid: 0ca35bcf9a89d3f47bd5c371eb7c105b, type: 3}
+    cellPrefab: {fileID: 9027102556692962934, guid: 5e1ba023d3c43ad448bccb09b538190d, type: 3}
   - cellPos: {x: 0, y: 0}
-    cellPrefab: {fileID: 9027102556692962934, guid: 0ca35bcf9a89d3f47bd5c371eb7c105b, type: 3}
+    cellPrefab: {fileID: 9027102556692962934, guid: 913dc80be567f034abc2cdc89ce87b62, type: 3}
   - cellPos: {x: 1, y: 0}
-    cellPrefab: {fileID: 9027102556692962934, guid: 0ca35bcf9a89d3f47bd5c371eb7c105b, type: 3}
+    cellPrefab: {fileID: 9027102556692962934, guid: 776442d7e654d3a41bc9f952e717e3ea, type: 3}

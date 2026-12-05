@@ -18,6 +18,7 @@ namespace PSW._01.Code.BlockSystem.Editor
 
         private SerializedProperty _blockDataProp;
         private SerializedProperty _wallTypeProp;
+        private SerializedProperty _movementAxisProp;
         private SerializedProperty _pivotProp;
         private BlockSnapper _inspectorSnapper;
         private SerializedProperty _snapParticleProp;
@@ -28,6 +29,7 @@ namespace PSW._01.Code.BlockSystem.Editor
         {
             _blockDataProp = serializedObject.FindProperty(BlockDataPropName);
             _wallTypeProp = serializedObject.FindProperty("wallType");
+            _movementAxisProp = serializedObject.FindProperty("movementAxis");
             _pivotProp = serializedObject.FindProperty("pivotCoordinate");
             _inspectorSnapper = Object.FindFirstObjectByType<BlockSnapper>(FindObjectsInactive.Include);
             _snapParticleProp = serializedObject.FindProperty(SnapParticlePropName);
@@ -39,7 +41,7 @@ namespace PSW._01.Code.BlockSystem.Editor
             scriptField.SetEnabled(false);
             root.Add(scriptField);
             root.Add(new PropertyField(_wallTypeProp, "Wall Type"));
-            root.Add(new IMGUIContainer(DrawPivotSelector));
+            root.Add(new IMGUIContainer(DrawWallSettings));
 
             // ── Data ──
             root.Add(CreateHeader("Block Data"));
@@ -99,11 +101,16 @@ namespace PSW._01.Code.BlockSystem.Editor
             return header;
         }
 
-        private void DrawPivotSelector()
+        private void DrawWallSettings()
         {
             serializedObject.UpdateIfRequiredOrScript();
-            if (_wallTypeProp.hasMultipleDifferentValues || _wallTypeProp.enumValueIndex != (int)WallType.Rotating)
+            if (_wallTypeProp.hasMultipleDifferentValues) return;
+            if (_wallTypeProp.enumValueIndex == (int)WallType.Moving)
+            {
+                EditorGUILayout.PropertyField(_movementAxisProp);
+                serializedObject.ApplyModifiedProperties();
                 return;
+            }
 
             Vector2 cellSize = _inspectorSnapper != null ? _inspectorSnapper.GetCellSize() : Vector2.one;
             var choices = GetPivotChoices((BlockShape)target, cellSize);
