@@ -1,4 +1,6 @@
 ﻿using System;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -11,7 +13,6 @@ namespace GGW.game._00.Codes
         
         [Header("settingPanel")]
         [SerializeField] private GameObject settingPanel;
-
         [Header("Main BTNs")] 
         [SerializeField] private Image[] selectedImages;
         [Header("Parts")]
@@ -114,5 +115,7 @@ namespace GGW.game._00.Codes
                 selectedImages[i].enabled = (i == index);
             }
         }
+
+       
     }
 }
