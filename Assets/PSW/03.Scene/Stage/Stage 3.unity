@@ -151,7 +151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GGW.game._00.Codes.CCTV
   targetLayer:
     serializedVersion: 2
-    m_Bits: 72
+    m_Bits: 8
   findEvent: {fileID: 11400000, guid: 67f563e6172514c468db779d68f5bd36, type: 2}
   fieldOfView: 90
   viewDistance: 5
@@ -1344,6 +1344,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: --- Minimap ---
       objectReference: {fileID: 0}
+    - target: {fileID: 5941892661642722208, guid: ede5f12c937f3044da54831244e66534, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 1456592986}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1377,7 +1381,7 @@ Transform:
   m_GameObject: {fileID: 1039683442}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.51, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1397,7 +1401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CCTV
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 192
   coolTime: 0.2
   fov: 50
   viewDistance: 5

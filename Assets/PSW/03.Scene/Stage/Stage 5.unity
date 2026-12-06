@@ -167,7 +167,7 @@ CircleCollider2D:
     m_Bits: 4294967295
   m_CallbackLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 8
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
@@ -187,8 +187,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GGW.game._00.Codes.Traps.SlowTrap
   isRecycle: 0
-  speedMultiplier: 0
-  duration: 0
+  speedMultiplier: 0.25
+  duration: 3
 --- !u!212 &344660962
 SpriteRenderer:
   serializedVersion: 2
@@ -1284,7 +1284,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 821509882}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1461,6 +1461,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: --- Minimap ---
       objectReference: {fileID: 0}
+    - target: {fileID: 5941892661642722208, guid: ede5f12c937f3044da54831244e66534, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 1456592986}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

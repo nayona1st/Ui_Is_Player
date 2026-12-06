@@ -146,11 +146,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 49915729}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c69cda0673814cf98ce1a04b8c1a72f7, type: 3}
+  m_Script: {fileID: 11500000, guid: b1852942cb4648ffa685daabc227dddc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GGW.game._00.Codes.Hide
-  _player: {fileID: 0}
-  _interactRange: 2.5
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.MapSystem.StageHidingSpot
+  player: {fileID: 1456592986}
+  visual: {fileID: 736986680}
+  interactRange: 1.1
 --- !u!212 &49915731
 SpriteRenderer:
   serializedVersion: 2
@@ -1285,6 +1286,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: --- Minimap ---
       objectReference: {fileID: 0}
+    - target: {fileID: 5941892661642722208, guid: ede5f12c937f3044da54831244e66534, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 1456592986}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1569,7 +1574,7 @@ Transform:
   m_GameObject: {fileID: 1456592984}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.48, y: -0.46, z: 0}
+  m_LocalPosition: {x: -3.5, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
