@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04d113eaac0e25040891ba97d313da9d, type: 3}
+  m_Name: DangerAlarm
+  m_EditorClassIdentifier:
+  audioType: 0
+  clip: {fileID: 8300000, guid: 8d6f422a5ac9665468219c2adedf2ca0, type: 3}
+  isLoop: 0
+  randomizePitch: 0
+  randomPitchModifier: 0.1
+  volume: 1
+  pitch: 1
+  startTime: 0
+  endTime: 0
