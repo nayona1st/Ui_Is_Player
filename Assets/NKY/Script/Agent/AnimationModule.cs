@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using _LumenLib.AnimatorSystem;
 using _LumenLib.ModuleSystem;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace NKY.Script.Agent
@@ -8,6 +10,7 @@ namespace NKY.Script.Agent
     public class AnimationModule : MonoModule
     {
         [SerializeField] private List<AnimationHashSO> animHashList;
+        [SerializeField] private SoundClipSO walkSound;
         public Animator AnimCompo { get; private set; }
         public override void Initialize(ModuleOwner owner)
         {
@@ -26,6 +29,12 @@ namespace NKY.Script.Agent
                     AnimCompo.Play(hashData.HashValue);
                 }
             }
+        }
+
+        public void WalkSound()
+        {
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlaySfx(walkSound);
         }
     }
 }

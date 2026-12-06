@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4174319740133113450}
   - component: {fileID: 1175102018913235128}
   - component: {fileID: 2612386589222162063}
-  - component: {fileID: 7841994450074127989}
   m_Layer: 0
   m_Name: Audio System
   m_TagString: Untagged
@@ -60,17 +59,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundPlayerPoolItem: {fileID: 11400000, guid: 3c734c8f57cf46a49d0b2a748412e5b9, type: 2}
---- !u!114 &7841994450074127989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5833631862377213849}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81a13f4f5c264854a659be4e7a0e41b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  backgroundMusic: {fileID: 0}
-  playOnStart: 1

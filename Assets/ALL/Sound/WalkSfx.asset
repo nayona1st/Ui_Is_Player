@@ -15,9 +15,9 @@ MonoBehaviour:
   audioType: 0
   clip: {fileID: 8300000, guid: b7813a2ad922ea54e9f389b82e707666, type: 3}
   isLoop: 0
-  randomizePitch: 0
-  randomPitchModifier: 0.1
-  volume: 0.7
+  randomizePitch: 1
+  randomPitchModifier: 0.5
+  volume: 0.306
   pitch: 1
-  startTime: 0
-  endTime: 2.1159184
+  startTime: 0.09083488
+  endTime: 0.2671614

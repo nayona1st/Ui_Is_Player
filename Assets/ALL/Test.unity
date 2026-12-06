@@ -1880,6 +1880,7 @@ MonoBehaviour:
   animHashList:
   - {fileID: 11400000, guid: b1862f980f6585f41b987e8c817c1237, type: 2}
   - {fileID: 11400000, guid: a91147b79d0c07045ab1a3f5927e5cc2, type: 2}
+  walkSound: {fileID: 11400000, guid: 82240ee275999e143b101fec14d49f5b, type: 2}
 --- !u!212 &1875534148
 SpriteRenderer:
   serializedVersion: 2
@@ -4747,7 +4748,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Audio System
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -4800,6 +4802,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3474184459449737100, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: <ChaseSound>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 8872f459ca8546438fe3df0d694c4ca6, type: 2}
+    - target: {fileID: 3474184459449737100, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: <SearchSound>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 44c0ad25ac0f4e75ac3a840014e77b38, type: 2}
+    - target: {fileID: 4212052575364500618, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: walkSound
+      value: 
+      objectReference: {fileID: 11400000, guid: cc33fe1f72ff4519aeba7b7d4131d76e, type: 2}
     - target: {fileID: 4527630287320403577, guid: 1d436312c8aa20044aec3829babef888, type: 3}
       propertyPath: 'patrolPath.Array.data[0]'
       value: 

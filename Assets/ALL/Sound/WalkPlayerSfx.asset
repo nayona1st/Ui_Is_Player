@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04d113eaac0e25040891ba97d313da9d, type: 3}
-  m_Name: RunSfx
+  m_Name: WalkPlayerSfx
   m_EditorClassIdentifier: 
   audioType: 0
   clip: {fileID: 8300000, guid: b7813a2ad922ea54e9f389b82e707666, type: 3}
   isLoop: 0
-  randomizePitch: 0
-  randomPitchModifier: 0.1
-  volume: 1
-  pitch: 1.35
-  startTime: 0
-  endTime: 2.1159184
+  randomizePitch: 1
+  randomPitchModifier: 0.2
+  volume: 0.3
+  pitch: 0.5
+  startTime: 0.09083488
+  endTime: 0.2671614

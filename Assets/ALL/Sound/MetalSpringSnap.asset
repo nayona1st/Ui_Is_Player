@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04d113eaac0e25040891ba97d313da9d, type: 3}
   m_Name: MetalSpringSnap
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   audioType: 0
   clip: {fileID: 8300000, guid: b14502ff52892cc4482b3538bc2db5b5, type: 3}
   isLoop: 0
@@ -19,5 +19,5 @@ MonoBehaviour:
   randomPitchModifier: 0.1
   volume: 1
   pitch: 1
-  startTime: 0
-  endTime: 0
+  startTime: 0.23927273
+  endTime: 0.78909093

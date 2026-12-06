@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04d113eaac0e25040891ba97d313da9d, type: 3}
   m_Name: CelestaQuestion
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   audioType: 0
   clip: {fileID: 8300000, guid: 2499810a241e6e04d8a867c1ee273591, type: 3}
   isLoop: 0
@@ -19,5 +19,5 @@ MonoBehaviour:
   randomPitchModifier: 0.1
   volume: 1
   pitch: 1
-  startTime: 0
-  endTime: 0
+  startTime: 0.15018183
+  endTime: 1.1585455
