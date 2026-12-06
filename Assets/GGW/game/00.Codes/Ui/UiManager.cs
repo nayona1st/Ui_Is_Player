@@ -1,4 +1,5 @@
 ﻿using System;
+using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using _LumenLib.ServiceLocator;
 using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
@@ -7,18 +8,35 @@ using UnityEngine.UI;
 
 namespace GGW.game._00.Codes
 {
+    public class UiEvent : GameEvent
+    {
+        
+    }
     public class UiManager : MonoBehaviour
     {
         public static UiManager Instance;
         
         [Header("settingPanel")]
         [SerializeField] private GameObject settingPanel;
+
         [Header("Main BTNs")] 
         [SerializeField] private Image[] selectedImages;
         [Header("Parts")]
         [SerializeField] private GameObject soundPart;
         [SerializeField] private GameObject gamePart;
         [SerializeField] private GameObject mainMenuPart;
+        
+        [Header("game")]
+        [SerializeField] private CanvasGroup gameOverPanel;
+        [SerializeField] private CanvasGroup gameClearPanel;
+
+        [Header("Sound")] 
+        [SerializeField] private SoundClipSO gameOverSound;
+        [SerializeField] private SoundClipSO gameClearSound;
+        
+        [Header("event")]
+        [SerializeField] private EventChannelSO gameOverEvent;
+        [SerializeField] private EventChannelSO gameClearEvent;
         private bool _isOpen;
 
         private void Awake()
@@ -52,6 +70,26 @@ namespace GGW.game._00.Codes
             {
                 t.enabled = false;
             }
+
+            gameOverPanel.alpha = 0;
+            gameClearPanel.alpha = 0;
+            
+            gameOverEvent.AddListener<UiEvent>(GameOver);
+            gameClearEvent.AddListener<UiEvent>(GameClear);
+        }
+
+        private void GameOver(UiEvent evt)
+        {
+            gameOverPanel.alpha = 1;
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlaySfx(gameOverSound);
+        }
+        
+        private void GameClear(UiEvent evt)
+        {
+            gameClearPanel.alpha = 1;
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlaySfx(gameClearSound);
         }
 
         private void Update()
@@ -115,7 +153,5 @@ namespace GGW.game._00.Codes
                 selectedImages[i].enabled = (i == index);
             }
         }
-
-       
     }
 }
