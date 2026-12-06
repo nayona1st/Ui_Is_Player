@@ -10,6 +10,7 @@ namespace PSW._01.Code.BlockSystem
 
         private readonly BlockShape _wall;
         private readonly Vector3Int _origin;
+        private readonly Vector3Int _axisStep;
         private readonly List<RaycastHit2D> _hits = new();
         private readonly HashSet<Vector3Int> _occupied = new();
         private readonly List<GameObject> _players = new();
@@ -20,9 +21,10 @@ namespace PSW._01.Code.BlockSystem
 
         internal bool IsDragging { get; private set; }
 
-        internal MovingWall(BlockShape wall)
+        internal MovingWall(BlockShape wall, MovementAxis movementAxis)
         {
             _wall = wall;
+            _axisStep = movementAxis == MovementAxis.Vertical ? Vector3Int.up : Vector3Int.right;
             _origin = wall.Snapper.GetCell(wall.transform.position);
         }
 
@@ -37,10 +39,11 @@ namespace PSW._01.Code.BlockSystem
         {
             if (!IsDragging) return;
             Vector3 origin = _wall.Snapper.GetCenter(_origin);
-            Vector2 step = _wall.Snapper.GetCenter(_origin + Vector3Int.right) - origin;
+            Vector2 step = _wall.Snapper.GetCenter(_origin + _axisStep) - origin;
             Vector2 fromOrigin = (Vector2)(_dragStart - origin) + (pointer - _pointerStart);
             float offset = Mathf.Clamp(Vector2.Dot(fromOrigin, step) / step.sqrMagnitude, -MaxOffset, MaxOffset);
             Vector2 target = (Vector2)origin + step * offset;
+            target = LimitDragToOpenCells(target, step.magnitude);
             _wall.transform.position = new Vector3(target.x, target.y, _dragStart.z);
         }
 
@@ -51,7 +54,7 @@ namespace PSW._01.Code.BlockSystem
             _wall.Snapper.Snap(_wall.transform);
             Physics2D.SyncTransforms();
             Vector2 travel = _wall.transform.position - _dragStart;
-            if (travel.sqrMagnitude == 0f || IsPathBlocked(travel) || CoversPlayerAtDestination())
+            if (travel.sqrMagnitude == 0f || CoversPlayerAtDestination())
             {
                 CancelDrag();
                 return false;
@@ -62,21 +65,34 @@ namespace PSW._01.Code.BlockSystem
             return true;
         }
 
-        private bool IsPathBlocked(Vector2 travel)
+        private Vector2 LimitDragToOpenCells(Vector2 target, float cellLength)
         {
-            foreach (var cell in _wall.Cells)
+            Vector2 start = _dragStart;
+            Vector2 travel = target - start;
+            float distance = travel.magnitude;
+            if (distance == 0f) return start;
+
+            Vector2 direction = travel / distance;
+            // Check through the next cell center so releasing a partial drag can always snap safely.
+            float castDistance = Mathf.Ceil(distance / cellLength) * cellLength;
+            Vector2 backToStart = start - (Vector2)_wall.transform.position;
+            Physics2D.SyncTransforms();
+            for (int i = 0; i < _wall.Cells.Count; i++)
             {
-                if (!cell.TryGetFootprint(out var end, out var size, out float angle)) continue;
+                var cell = _wall.Cells[i];
+                if (!cell.TryGetFootprint(out var center, out var size, out float angle)) continue;
                 // Shrink the test very slightly so a wall can slide flush along an adjacent row.
                 float skin = BlockCell.GetQueryInset(size);
-                Physics2D.BoxCast(end - travel, size - Vector2.one * (2f * skin), angle, travel.normalized,
-                    _wall.ObstacleFilter, _hits, travel.magnitude);
+                Physics2D.BoxCast(center + backToStart, size - Vector2.one * (2f * skin), angle, direction,
+                    _wall.ObstacleFilter, _hits, castDistance);
                 foreach (var hit in _hits)
                 {
-                    if (_wall.IsObstacle(hit.collider) && !BelongsToPlayer(hit.collider)) return true;
+                    if (!_wall.IsObstacle(hit.collider) || BelongsToPlayer(hit.collider)) continue;
+                    float lastOpenCenter = Mathf.Floor(hit.distance / cellLength) * cellLength;
+                    distance = Mathf.Min(distance, lastOpenCenter);
                 }
             }
-            return false;
+            return start + direction * distance;
         }
 
         private static bool BelongsToPlayer(Collider2D collider)

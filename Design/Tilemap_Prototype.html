@@ -61,7 +61,7 @@ main{max-width:1190px}
 <div class="plot-status"><div class="symbols"><span><i class="thief"></i>플레이어</span><span id="copKey"><i class="guard"></i>경찰</span><span><i class="loot"></i>보석</span><span><i class="out"></i>출구</span></div><output class="coordinate" id="hoverCell" aria-live="off">X ··  Y ··</output></div><div id="patrolKey" class="patrol-key" hidden><span>왕복 순찰선</span><span class="goal-key" id="patrolGoalKey">현재 이동 경로</span><output id="patrolInfo" aria-live="off"></output></div><div class="pivotBar" id="pivotBar" hidden><strong id="pivotLabel"></strong><button id="rotateCCW" type="button" title="Q 키로 반시계 방향 회전">↶ 반시계 +90°</button><button id="rotateCW" type="button" title="R 키로 시계 방향 회전">↷ 시계 −90°</button></div><div class="boardfoot"><button class="primary editBtn" id="edit"><canvas class="mini" id="mini" width="1" height="1" aria-hidden="true"></canvas><span id="editText">지도 편집 (M)</span></button><button id="stepCop" hidden>경찰 한 걸음</button><button id="patrolPoints" type="button" aria-pressed="false" aria-controls="map patrolKey" title="순찰 지점 번호와 지점 사이의 왕복 경로 표시">순찰 지점</button><button id="route" aria-pressed="true">경찰 경로</button><button id="sight" class="sight" aria-pressed="true">시야 표시</button><button id="action">숨기 / 나오기 (E)</button><button id="pace" type="button" aria-pressed="false" title="플레이어와 경찰의 진행 속도를 함께 전환">진행 1×</button><button id="saveHtml" type="button">HTML 저장</button><button class="reset" id="reset">↺ 재시작</button></div>
 <div class="live" role="status"><b>현장 기록</b><span id="message"></span></div></section>
 <aside class="side"><section class="panel"><div class="section-label" id="plate"></div><h3 id="mission"></h3><div class="lesson" id="skill"></div><p id="brief"></p><p class="actionGuide" id="assignment" aria-live="polite" hidden></p><p class="actionGuide" id="practice" hidden></p><div class="row"><span>보석</span><strong id="gemState"></strong></div><div class="row"><span>경찰</span><strong id="copState"></strong></div><div class="row"><span>경찰 목표</span><strong id="budget" class="mono"></strong></div><details><summary>단계 힌트</summary><p id="hint"></p><details id="solution" hidden><summary>상세 풀이</summary><p id="solutionSteps"></p></details></details></section>
-<details class="panel review-panel"><summary>이 단계의 후보 5개 비교</summary><p id="choiceReason"></p><ol id="choiceList"></ol></details><section class="panel" id="wallPanel"><h3>지도 편집</h3><p id="wallHelp">파란 벽은 같은 줄에서 좌우로 끄세요. 민트색 벽은 원하는 칸을 축으로 고른 뒤 회전 방향을 누르세요.</p><div id="walls"></div><p class="note" id="wallNote"></p></section></aside></div>
+<details class="panel review-panel"><summary>초기 설계 후보 5개 비교</summary><p id="choiceReason"></p><ol id="choiceList"></ol></details><section class="panel" id="wallPanel"><h3>지도 편집</h3><p id="wallHelp">파란 벽은 같은 줄에서 좌우로 끄세요. 민트색 벽은 원하는 칸을 축으로 고른 뒤 회전 방향을 누르세요.</p><div id="walls"></div><p class="note" id="wallNote"></p></section></aside></div>
 <div class="keys"><span><kbd>클릭</kbd> / <kbd>우클릭</kbd> 목적지</span><span><kbd>방향키</kbd> 한 칸 이동</span><span><kbd>M</kbd> 지도 편집 · 이동 정지</span><span id="rotateKeys"><kbd>Q</kbd> / <kbd>R</kbd> 선택한 축으로 회전</span><span id="hideKeys"><kbd>E</kbd> 쓰레기통 상호작용</span></div>
 <details id="campaignPlan" class="legend campaign-plan"><summary>20개 스테이지 기획표</summary><div class="plan-scroll"><table><thead><tr><th>스테이지</th><th>크기</th><th>기믹</th><th>목표</th></tr></thead><tbody id="planRows"></tbody></table></div></details><section class="legend"><h3>도면 범례</h3><div id="legendList" class="legendList"></div><details id="spec"><summary>타일 배치와 기믹 규칙</summary><div id="rules"></div><p>Unity Rectangular Grid 기준 한 칸은 1 × 1입니다. 왼쪽 아래가 (0, 0)이며, 바닥·고정벽·조작벽·장치·캐릭터를 분리해 표시합니다. 선택한 단계의 주요 셀 좌표를 아래에서 확인할 수 있습니다.</p><p id="areaSummary" class="mono"></p><p id="coords" class="mono"></p>
 </details></section></main>
@@ -812,69 +812,69 @@ const levels=[
  "patrolSpeed": 0.7
 },
 {
- "name": "접이식 분리 칸막이",
- "focus": "회전벽 · 은신",
- "title": "칸막이가 시야를 가린 동안 숨고, 윗끝을 접어 경찰부터 보내세요.",
- "brief": "경찰은 쓰레기통 옆 복도를 왕복합니다. 경찰이 들어가는 모습을 보지 못할 때 숨은 뒤 칸막이를 접어 보석실로 통하는 길을 여세요.",
- "hint": "시작 위치 오른쪽에서 E로 쓰레기통에 숨으세요. 칸막이 위쪽 끝을 반시계로 돌리고, 경찰이 왼쪽 아래 지점까지 간 뒤 나와 보석을 챙기세요.",
- "recap": "경찰과 은신처 사이의 세로 회전벽을 들어 올려 같은 복도가 경찰의 조사 길이 되었습니다.",
+ "name": "환경미화실",
+ "focus": "쓰레기통",
+ "title": "쓰레기통에 숨어 외길에서 경찰과 자리를 바꾸세요.",
+ "brief": "쓰레기통에서 보석실까지는 한 줄 복도입니다. 경찰이 통 앞을 지나는 사이에 반대편으로 넘어가야 합니다.",
+ "hint": "경찰이 오른쪽 끝 지점에 닿으면 출입구의 파란 벽을 오른쪽 세 칸 미세요. 쓰레기통 바로 위에서 E로 숨고 벽을 왼쪽 끝으로 옮기세요. 경찰이 나를 지나 왼쪽 지점에 닿으면 나와 오른쪽의 보석과 출구로 가세요.",
+ "recap": "칸막이 뒤에서 숨어 경찰이 내 자리를 지나가게 했습니다. 같은 외길에서 경찰과 자리를 바꾼 뒤 보석실에 들어갔습니다.",
  "w": 14,
- "h": 9,
+ "h": 8,
  "plan": [
   "##############",
-  "#########..G.#",
-  "######......X#",
-  "##...........#",
-  "##...#..######",
-  "##.S..########",
-  "##....########",
-  "##############",
+  "##########.G.#",
+  "##########..X#",
+  "#............#",
+  "###.#.########",
+  "#..S..########",
+  "#.....########",
   "##############"
  ],
  "walls": [
   {
-   "type": "rot",
+   "type": "slide",
    "at": [
-    6,
+    3,
     3
    ],
    "axis": [
-    0,
-    1
+    1,
+    0
    ],
-   "label": "분리 칸막이"
+   "length": 1,
+   "label": "복도 가림판"
   }
  ],
  "devices": [
   [
    "bin",
    [
-    4,
+    5,
     4
    ]
   ]
  ],
  "patrol": [
   [
-   5,
+   9,
    3
   ],
   [
-   2,
+   8,
    3
   ],
   [
-   2,
-   5
+   4,
+   3
   ]
  ],
  "facing": [
   -1,
   0
  ],
- "policeDelay": 0.65,
+ "policeDelay": 0.66,
  "proof": "hide",
- "patrolSpeed": 0.68,
+ "patrolSpeed": 0.72,
  "chaseSpeed": 0.34,
  "id": 7,
  "jury": {
@@ -932,7 +932,11 @@ const levels=[
     "actions": 2
    }
   ]
- }
+ },
+ "nudge": "경찰과 마주 걸으면 둘 중 누가 길을 비켜야 할까요? 쓰레기통 바로 위 칸에 서는 순간을 파란 벽으로 가려 보세요.",
+ "revisionNote": "이전 환경미화실의 방 두 개, 한 줄 복도와 쓰레기통 앞 가림판을 복원했습니다. 순찰 끝점을 복도 안쪽에 두어 경찰을 먼저 통과시켜야 보석실에 갈 수 있습니다.",
+ "vision": 4,
+ "requiresPass": true
 },
 {
  "name": "우편 계단",
@@ -1065,26 +1069,13 @@ const levels=[
  "patrolSpeed": 0.59
 },
 {
- "name": "광학 왕복로",
- "title": "작은 받침으로 경찰 초소를 막고 카메라 벽을 접으세요.",
- "focus": "이동벽 · 회전축 · CCTV",
- "brief": "경찰은 오른쪽 위 초소를 왕복합니다. 받침을 오른쪽으로 밀면 CCTV 벽이 접힐 자리가 생기고 초소의 유일한 출입구도 막힙니다.",
- "hint": "작은 벽을 오른쪽 세 칸, 초소의 유일한 출입구에 놓으세요. 카메라 벽 윗끝에서 반시계로 돌리고 오른쪽 보석을 집은 뒤 출발실 위쪽 카운터로 돌아오세요.",
- "recap": "작은 받침으로 경찰 초소를 막고 카메라 벽을 접으세요.",
+ "name": "부재중 신고",
+ "title": "CCTV에 쓰레기통 앞을 신고하고 빈 보석실로 건너가세요.",
+ "focus": "CCTV · 쓰레기통 · 회전벽",
+ "brief": "오른쪽 금고 복도를 지키는 경찰에게 노란 바닥에서 일부러 위치를 알리세요. 경찰이 그 자리를 확인하러 내려오면 쓰레기통이 몸을 감춰 줍니다.",
+ "hint": "쓰레기통 오른쪽 칸에서 CCTV가 경찰에게 신고하면 E로 숨으세요. 경찰이 같은 칸을 조사하고 아랫길로 돌아서면 카메라 벽의 맨 아래 칸을 축으로 시계 방향으로 접으세요. 통에서 나와 윗길을 지나 보석과 출구로 가세요.",
+ "recap": "CCTV 신고가 경찰을 아랫길로 불러냈습니다. 경찰이 빈자리를 확인하는 사이 렌즈를 돌리고 윗길로 빠져나갔습니다.",
  "walls": [
-  {
-   "type": "slide",
-   "at": [
-    8,
-    3
-   ],
-   "axis": [
-    1,
-    0
-   ],
-   "length": 1,
-   "label": "렌즈 받침"
-  },
   {
    "type": "rot",
    "at": [
@@ -1098,45 +1089,46 @@ const levels=[
    "cam": [
     -1,
     0
-   ]
+   ],
+   "label": "금고 렌즈"
   }
  ],
- "devices": [],
+ "devices": [
+  [
+   "bin",
+   [
+    3,
+    5
+   ]
+  ]
+ ],
  "patrol": [
   [
-   13,
-   1
-  ],
-  [
    11,
-   1
+   3
   ],
   [
-   11,
-   2
-  ],
-  [
-   13,
-   2
+   12,
+   3
   ]
  ],
  "facing": [
   -1,
   0
  ],
- "chaseSpeed": 0.5,
- "policeDelay": 0.8,
+ "chaseSpeed": 0.35,
+ "policeDelay": 0.78,
  "w": 15,
  "h": 9,
  "plan": [
   "###############",
-  "###########...#",
-  "#......#..#...#",
-  "#.X...#.....###",
-  "#.S...#.#.....#",
-  "#....#...#..G.#",
-  "#.##...#...#..#",
-  "#############.#",
+  "###############",
+  "###..##.####XG#",
+  "###...........#",
+  "##...##....####",
+  "##...#.....####",
+  "##.#.......####",
+  "##S..##########",
   "###############"
  ],
  "id": 9,
@@ -1196,92 +1188,96 @@ const levels=[
    }
   ]
  },
- "patrolSpeed": 0.74
+ "patrolSpeed": 0.69,
+ "nudge": "렌즈 옆의 칸막이는 윗길을 막고 있습니다. 경찰이 아랫길로 신고를 따라올 때 윗길을 연다면 어느 쪽으로 엇갈릴 수 있을까요?",
+ "revisionNote": "초소를 막던 이동벽을 없애고, CCTV에 은신처 앞을 신고해 경찰이 아래 통로로 직접 나오게 바꿨습니다.",
+ "vision": 3,
+ "proof": "cameraHide",
+ "source": 0
 },
 {
- "name": "다시 거는 고리",
- "title": "고리를 열어 벤트를 타고 경보로 경찰을 부른 뒤 같은 축을 되감으세요.",
- "focus": "회전벽 · 경보 · 벤트",
- "brief": "고리를 열어 벤트를 타고 경보로 경찰을 부른 뒤 같은 축을 되감으세요.",
- "hint": "벤트 앞 칸막이 윗끝을 반시계로 여세요. 벤트를 타고 경보를 밟아 경찰이 출발하면 같은 축을 시계로 돌리세요.",
- "recap": "벤트 앞 좁은 이음새를 상단 회전축으로 열고 닫아 조사 경로를 차단했습니다.",
+ "name": "환승 수장고",
+ "title": "경찰을 반대편으로 부르고 같은 벤트로 왕복하세요.",
+ "focus": "벤트 왕복 · 경보 · 이동벽",
+ "brief": "왼쪽 대기실과 오른쪽 수장고가 바닥 벤트로 이어집니다. 경찰은 머리 위의 먼 복도로만 건널 수 있습니다. 오른쪽의 파란 분기문 하나가 순찰로와 보석 계단을 번갈아 막습니다.",
+ "hint": "분기문을 오른쪽 끝까지 밀어 순찰로를 열고, 왼쪽 벨을 밟으세요. 경찰이 위 복도의 굽이를 돌면 문을 원위치로 되돌리고 벤트를 타세요. 오른쪽 계단에서 보석을 챙겨 계단 아래로 내려온 뒤, 문을 다시 오른쪽으로 여세요. 경찰이 왼쪽 대기실을 떠나 위 복도로 돌아오면 같은 벤트를 타고 출구로 가세요.",
+ "recap": "갈 때는 경보로 경찰을 왼쪽으로 보냈고, 돌아올 때는 순찰로를 다시 열어 착지할 자리를 비웠습니다.",
  "walls": [
   {
-   "type": "rot",
+   "type": "slide",
    "at": [
-    5,
-    4
+    10,
+    3
    ],
    "axis": [
-    0,
-    1
+    1,
+    0
    ],
-   "label": "환기 고리"
+   "length": 1,
+   "label": "환승 분기문"
   }
  ],
  "devices": [
   [
    "ventA",
    [
-    8,
-    4
+    2,
+    6
    ]
   ],
   [
    "ventB",
    [
     11,
-    7
+    6
    ]
   ],
   [
    "alarm",
    [
-    12,
+    3,
     6
    ]
   ]
  ],
  "patrol": [
   [
-   1,
-   2
+   10,
+   5
   ],
   [
-   3,
-   2
+   10,
+   6
   ],
   [
-   3,
-   3
+   12,
+   6
   ]
  ],
  "facing": [
-  1,
-  0
+  0,
+  1
  ],
- "policeDelay": 0.9,
- "alarmSpeed": 0.5,
- "chaseSpeed": 0.45,
- "proof": "containAlarm",
- "barrier": 0,
+ "policeDelay": 0.7,
+ "alarmSpeed": 0.45,
+ "chaseSpeed": 0.32,
+ "proof": "alarm",
  "source": [
-  12,
+  3,
   6
  ],
- "w": 15,
- "h": 10,
+ "w": 16,
+ "h": 9,
  "plan": [
-  "###############",
-  "###############",
-  "#...###########",
-  "#.........#####",
-  "#...S.....#.G.#",
-  "#........##...#",
-  "##...#####....#",
-  "##########...X#",
-  "##########....#",
-  "###############"
+  "################",
+  "############..G#",
+  "###........##.##",
+  "###.######....##",
+  "###.######.##.##",
+  "###.######.##.##",
+  "##..S.####....##",
+  "####X.##########",
+  "################"
  ],
  "id": 10,
  "jury": {
@@ -1338,43 +1334,33 @@ const levels=[
     "steps": 10,
     "actions": 2
    }
-  ]
+  ],
+  "ventRuleChanged": true
  },
- "patrolSpeed": 0.7
+ "patrolSpeed": 0.68,
+ "nudge": "갈 때와 돌아올 때, 벤트 건너편에 경찰이 남아 있지 않게 하려면 분기문을 어느 쪽으로 열어야 할까요?",
+ "revisionNote": "경찰은 위 복도를 걸어서 왕복하고, 도둑은 두 대기실 사이의 벤트를 이용합니다. 건너갈 때마다 분기문을 바꾸고 반대편 착지점을 비워야 합니다."
 },
 {
  "name": "교대 방송실",
- "title": "벽 뒤에서 벨을 울리고 쓰레기통에 숨으세요.",
- "focus": "쓰레기통",
- "brief": "경찰은 북쪽 복도를 왕복합니다. 벨을 눌러 조사하러 오게 하고 칸막이 뒤에 숨으세요. 경찰이 벽이 있던 자리를 지나가는 동안 동쪽 반출구로 갈 수 있습니다.",
- "hint": "칸막이를 왼쪽 끝으로 빼고 벨을 울리세요. 경찰이 움직이면 벽을 오른쪽으로 밀어 시야를 끊고 통 옆에 숨으세요. 벽을 다시 왼쪽으로 빼 경찰을 신고 지점으로 보낸 뒤 나오세요.",
- "recap": "경보를 울린 뒤 칸막이 뒤에 숨어 경찰이 먼저 지나가도록 했습니다.",
- "walls": [
-  {
-   "type": "slide",
-   "at": [
-    4,
-    3
-   ],
-   "axis": [
-    1,
-    0
-   ],
-   "length": 1
-  }
- ],
+ "title": "방송실 벨을 누르고 조사하러 온 경찰을 먼저 보내세요.",
+ "focus": "경보기 · 쓰레기통",
+ "brief": "윗복도의 경찰과 아래 방송실 사이에는 문이 하나 있습니다. 왼쪽 벨을 누르고 문 옆 쓰레기통을 이용해, 경찰이 내 앞을 지나 방송실 안까지 들어오게 하세요.",
+ "hint": "왼쪽 경보판을 밟은 뒤 쓰레기통 왼쪽의 좁은 입구로 가세요. 경찰이 모퉁이를 돌기 전에 E로 숨으세요. 경찰이 곁을 지나 왼쪽 경보판에 도착하면 나와 오른쪽 위 보석과 출구로 가세요.",
+ "recap": "경찰이 벨을 직접 확인할 때까지 기다린 뒤 반대편 복도로 빠져나왔습니다.",
+ "walls": [],
  "devices": [
   [
    "alarm",
    [
-    4,
+    2,
     5
    ]
   ],
   [
    "bin",
    [
-    5,
+    4,
     4
    ]
   ]
@@ -1407,7 +1393,7 @@ const levels=[
   "###########.X#",
   "##########.G.#",
   "#............#",
-  "###.#.########",
+  "###..#########",
   "#..S...#######",
   "#.....########",
   "##############"
@@ -1470,92 +1456,106 @@ const levels=[
     "actions": 3
    }
   ]
- }
+ },
+ "source": [
+  2,
+  5
+ ],
+ "nearbyInvestigation": true,
+ "nudge": "쓰레기통 왼쪽의 한 칸은 경찰도 벨에 가기 위해 꼭 지나갑니다. 경찰이 모퉁이를 돌아오기 전 그 자리에 숨으면, 벨을 확인하는 동안 복도가 빕니다.",
+ "revisionNote": "방송실의 벨과 은신 동선을 살리고 이동벽을 걷어냈습니다. 경찰이 실제로 경보판에 도착하는 모습을 보고 나올 수 있습니다."
 },
 {
- "name": "서쪽 도개교",
- "title": "서쪽 다리를 접어 열고 동쪽 도개교 받침을 옮겨 추격로를 끊으세요.",
- "focus": "회전벽 · 추격로 · 덫",
- "brief": "경찰이 동쪽 다리를 따라 두 층을 오갑니다. 경찰이 다리 남쪽에 있을 때 서쪽 다리를 접어 열고, 작은 받침을 옮겨 동쪽 길을 막으세요.",
- "hint": "서쪽 회전벽의 왼끝을 시계로 돌린 뒤 작은 받침을 오른쪽으로 세 칸 미세요.",
- "recap": "서쪽 다리의 끝을 남북 축으로 세우고 경찰 직행로를 한 칸 안쪽으로 옮겨 덫 앞 도착 순서를 바꿨습니다.",
+ "name": "서쪽 반출 검사소",
+ "title": "보석을 비추는 렌즈로 경찰을 위층에 부르고 반출로를 여세요.",
+ "focus": "CCTV 유인 · 이동벽 · 덫 · 회전벽",
+ "brief": "왼쪽 보석에는 CCTV가, 오른쪽 계단에는 경찰이 있습니다. 보석 아래 출구는 긴 격벽으로 가로막혀 있습니다. 파란 벽이 검사대의 회전을 어디서 막고 있는지도 살펴보세요.",
+ "hint": "경찰이 오른쪽 아래 1번 순찰 지점에 왔을 때 출발하세요. 시작 바로 아래 덫을 지나 왼쪽 보석을 챙기세요. 보석을 비추는 렌즈를 그대로 두고, 경찰이 오른쪽 계단을 올라 위층을 왼쪽으로 건너는 것을 확인하세요. 파란 벽을 오른쪽 두 칸 밀어 서쪽 계단을 막고 검사대 위칸을 비우세요. CCTV 가운데 셀을 축으로 반시계 방향으로 돌리세요. 열린 아래 통로를 따라 오른쪽 끝으로 간 뒤 격벽 밑의 출구로 돌아오세요.",
+ "recap": "보석을 미끼로 경찰을 위층까지 유인하고 계단을 막았습니다. 그 후 검사대를 세워 하층 반출로를 열었습니다.",
  "walls": [
+  {
+   "type": "slide",
+   "at": [
+    4,
+    7
+   ],
+   "axis": [
+    1,
+    0
+   ],
+   "length": 3,
+   "label": "상층 분기벽"
+  },
   {
    "type": "rot",
    "at": [
     3,
-    6
-   ],
-   "axis": [
-    1,
-    0
-   ]
-  },
-  {
-   "type": "slide",
-   "at": [
-    5,
-    6
+    8
    ],
    "axis": [
     1,
     0
    ],
-   "length": 1,
-   "label": "교량 받침"
+   "cam": [
+    1,
+    0
+   ],
+   "label": "하층 검사대"
   }
  ],
  "devices": [
   [
    "trap",
    [
-    4,
-    7
+    6,
+    6
    ]
   ],
   [
    "trap",
    [
-    4,
-    8
+    11,
+    10
    ]
   ]
  ],
  "patrol": [
   [
-   8,
-   8
-  ],
-  [
    9,
    8
   ],
   [
-   8,
-   6
+   11,
+   8
   ],
   [
-   10,
+   9,
+   5
+  ],
+  [
+   11,
    3
   ]
  ],
- "policeDelay": 0.9,
- "chaseSpeed": 0.65,
- "w": 15,
- "h": 12,
+ "policeDelay": 0.8,
+ "chaseSpeed": 0.21,
+ "w": 16,
+ "h": 14,
  "plan": [
-  "###############",
-  "##....S....####",
-  "##..........###",
-  "##..........###",
-  "####..##.######",
-  "####..##.######",
-  "##..........###",
-  "##.#.###.######",
-  "##.G.........##",
-  "##.#......##.##",
-  "###.X.......###",
-  "###############"
+  "################",
+  "###.........####",
+  "###..........###",
+  "###..........###",
+  "#####..##.######",
+  "#####.S##.######",
+  "###....##..#####",
+  "###.....#.######",
+  "#....G.##.....##",
+  "##...########.##",
+  "###...........##",
+  "#############.##",
+  "####.X........##",
+  "################"
  ],
  "id": 12,
  "jury": {
@@ -1618,93 +1618,105 @@ const levels=[
   1,
   0
  ],
- "patrolSpeed": 0.67
+ "patrolSpeed": 0.4,
+ "proof": "containCam",
+ "source": 1,
+ "barrier": 0,
+ "nudge": "보석을 들고 렌즈 앞에 있으면 경찰은 위층을 돌아 왼쪽으로 옵니다. 경찰을 위로 보낸 뒤 파란 벽 하나로 계단을 닫으면서 렌즈가 돌아갈 자리까지 만들 수 있을까요?",
+ "revisionNote": "위층 순찰실과 아래 보석·격벽의 관계를 스케치에서 옮겼습니다. 이동벽을 밀어야 경찰이 올 계단이 닫히는 동시에 CCTV 회전 공간이 생깁니다."
 },
 {
- "name": "가위 회랑",
- "title": "경보 쪽 경첩을 닫고 보관실의 두 번째 경첩을 펴세요.",
- "focus": "회전벽 · 경보기 · 추격 차단",
- "brief": "두 가림막을 다른 축으로 씁니다. 첫 문은 경찰을 가두고, 두 번째 문은 반출 방향에 맞춰 가로로 눕힙니다.",
- "hint": "먼저 신고를 받은 경찰의 길을 첫 경첩 끝으로 닫으세요. 보석을 챙긴 다음, 두 번째 문 위쪽 끝을 반시계로 접어 아래 반출구로 가세요.",
- "recap": "두 가림막을 다른 축으로 씁니다. 첫 문은 경찰을 가두고, 두 번째 문은 반출 방향에 맞춰 가로로 눕힙니다.",
+ "name": "두 개의 인계교",
+ "title": "경찰과 서로 다른 다리로 층을 바꿔 보석을 회수하세요.",
+ "focus": "경보 유인 · 벤트 · 셔터 왕복",
+ "brief": "경찰이 금고 앞 외길을 지킵니다. 셔터가 비워 주는 다리는 한 번에 하나입니다. 아래 경보로 경찰을 내려보낸 뒤 도둑만 탈 수 있는 벤트로 경찰이 비운 층에 올라가세요.",
+ "hint": "아래 경보판을 밟아 경찰이 오른쪽 다리 아래 통로까지 내려오게 하세요. 셔터를 오른쪽으로 세 칸 밀고 아래 벤트를 타세요. 왼쪽 다리의 덫을 지나 금고에서 보석을 챙긴 뒤 셔터를 되돌려 오른쪽 다리 아래의 출구로 가세요.",
+ "recap": "경보로 경찰을 아래로 불러낸 뒤, 경찰이 사용할 수 없는 벤트로 층을 바꿨습니다. 돌아올 때는 같은 셔터가 출구 쪽 다리를 열었습니다.",
  "walls": [
   {
-   "type": "rot",
+   "type": "slide",
    "at": [
-    7,
-    4
+    8,
+    5
    ],
    "axis": [
-    0,
-    1
-   ]
-  },
-  {
-   "type": "rot",
-   "at": [
-    12,
-    6
+    1,
+    0
    ],
-   "axis": [
-    0,
-    1
-   ]
+   "length": 3,
+   "label": "교대 셔터"
   }
  ],
  "devices": [
   [
    "alarm",
    [
-    10,
-    5
+    3,
+    8
+   ]
+  ],
+  [
+   "ventA",
+   [
+    4,
+    9
+   ]
+  ],
+  [
+   "ventB",
+   [
+    7,
+    6
    ]
   ],
   [
    "trap",
    [
-    11,
+    8,
     4
    ]
   ]
  ],
  "patrol": [
   [
-   2,
-   1
+   13,
+   2
   ],
   [
-   1,
-   1
+   10,
+   3
   ],
   [
-   1,
+   8,
    3
   ]
  ],
  "facing": [
-  -1,
-  0
+  0,
+  -1
  ],
- "policeDelay": 0.6,
- "alarmSpeed": 0.48,
- "chaseSpeed": 0.42,
- "proof": "containAlarm",
- "barrier": 0,
+ "policeDelay": 0.65,
+ "alarmSpeed": 0.35,
+ "chaseSpeed": 0.29,
+ "proof": "alarm",
  "source": [
-  10,
-  5
+  3,
+  8
  ],
  "w": 16,
- "h": 9,
+ "h": 12,
  "plan": [
   "################",
-  "#...############",
-  "#...####.......#",
-  "#.....#...#..G.#",
-  "#....S#.#......#",
-  "##...#...#.....#",
-  "##.....#.......#",
-  "###########X.###",
+  "#############G##",
+  "#############.##",
+  "######........##",
+  "########.##.####",
+  "#######......###",
+  "#######..##..X##",
+  "###########.####",
+  "##..........####",
+  "##...###########",
+  "##S#############",
   "################"
  ],
  "id": 13,
@@ -1762,111 +1774,97 @@ const levels=[
     "steps": 26,
     "actions": 4
    }
-  ]
+  ],
+  "ventRuleChanged": true
  },
- "patrolSpeed": 0.69
+ "patrolSpeed": 0.68,
+ "vision": 4,
+ "nudge": "출구는 오른쪽 다리 아래, 보석은 그 위에 있습니다. 경찰이 다리 밑으로 내려온 뒤 셔터를 어디에 두면 될까요?",
+ "revisionNote": "금고 앞 외길을 지키는 경찰을 아래층으로 유인해야 합니다. 들어갈 때와 나올 때 같은 셔터의 위치가 반대입니다."
 },
 {
- "name": "역광 스튜디오",
- "title": "위층을 닫은 뒤 렌즈 옆 홈을 뽑아 전시장을 여세요.",
- "focus": "CCTV 신고 · 이동벽 · 회전벽",
- "brief": "위층의 벽은 신고 경로를 끊고, 아래층의 작은 벽은 렌즈의 회전 공간을 통제합니다. 두 벽의 위치를 따로 읽으세요.",
- "hint": "신고를 받아 경찰이 움직이면 위층 문을 복구하세요. 아래 카메라 오른쪽의 작은 가림판을 세 칸 더 밀어 회전 공간을 비운 뒤 위쪽 끝을 반시계로 돌리세요.",
- "recap": "위층의 벽은 신고 경로를 끊고, 아래층의 작은 벽은 렌즈의 회전 공간을 통제합니다. 두 벽의 위치를 따로 읽으세요.",
+ "name": "역광의 미끼",
+ "title": "렌즈에 일부러 모습을 보인 뒤, 경찰이 돌아오는 길을 접으세요.",
+ "focus": "CCTV 역이용 · 회전벽 두 개 · 끝방 왕복",
+ "brief": "중계 렌즈를 돌려 경찰에게 일부러 위치를 알리세요. 경찰이 아래쪽 우회로에 들어와도 안심할 수 없습니다. 오른쪽 선반으로 금고를 열면 경찰이 올라오는 뒤쪽 계단도 열립니다.",
+ "hint": "왼쪽 가로 렌즈의 가운데를 시계로 돌려 왼쪽 노란 칸에 서세요. 경찰이 아래쪽 세로 통로로 두 칸 내려오면 같은 축을 반대로 돌리세요. 오른쪽 선반 가운데를 돌려 보석을 꺼내세요. 경찰이 동쪽 뒤 계단을 다 오르기 전에 선반을 다시 세워 아래쪽 출구로 나가세요.",
+ "recap": "첫 렌즈로 경찰을 아래로 보냈습니다. 오른쪽 선반을 열자 경찰도 다시 계단을 올라왔고, 보석을 집고 선반을 되돌려 반출로를 확보했습니다.",
  "walls": [
   {
-   "type": "slide",
+   "type": "rot",
    "at": [
-    7,
+    6,
     5
    ],
    "axis": [
     1,
     0
    ],
-   "length": 1,
-   "label": "신호실 문"
-  },
-  {
-   "type": "slide",
-   "at": [
-    10,
-    7
-   ],
-   "axis": [
-    1,
-    0
-   ],
-   "length": 1,
-   "label": "접이 홈 마개"
+   "label": "중계 렌즈",
+   "cam": [
+    0,
+    1
+   ]
   },
   {
    "type": "rot",
    "at": [
-    9,
-    8
+    12,
+    4
    ],
    "axis": [
     0,
     1
    ],
-   "cam": [
-    -1,
-    0
-   ]
+   "label": "반출 선반"
   }
  ],
  "devices": [
   [
    "trap",
    [
-    12,
-    9
+    13,
+    3
    ]
   ]
  ],
  "patrol": [
   [
-   3,
-   1
+   8,
+   4
   ],
   [
-   2,
-   1
+   9,
+   4
   ],
   [
-   2,
-   3
-  ],
-  [
-   2,
+   10,
    4
   ]
  ],
  "facing": [
-  -1,
+  1,
   0
  ],
- "policeDelay": 0.85,
- "chaseSpeed": 0.43,
+ "policeDelay": 0.66,
+ "chaseSpeed": 0.49,
  "proof": "containCam",
  "barrier": 0,
- "source": 2,
+ "source": 0,
  "w": 17,
- "h": 13,
+ "h": 12,
  "plan": [
   "#################",
-  "##...........####",
-  "##...........####",
-  "##....S...#######",
-  "##......#########",
-  "#######....######",
-  "######...#......#",
-  "######........G.#",
-  "###.....#.#..####",
-  "###....#...#....#",
-  "###....#.#....X.#",
-  "#############...#",
+  "#################",
+  "#######....#.#G##",
+  "######..##.....##",
+  "##S............##",
+  "###......#....###",
+  "#####...####.X###",
+  "#####...####.####",
+  "#####.#.####.####",
+  "#####........####",
+  "#################",
   "#################"
  ],
  "id": 14,
@@ -1926,7 +1924,11 @@ const levels=[
    }
   ]
  },
- "patrolSpeed": 0.68
+ "patrolSpeed": 0.65,
+ "vision": 4,
+ "alarmSpeed": 0.36,
+ "nudge": "카메라는 어느 쪽을 보고 있나요? 첫 번째 렌즈는 미끼와 문을 겸하고, 오른쪽 선반은 금고와 출구를 번갈아 엽니다.",
+ "revisionNote": "렌즈에 미끼를 남긴 뒤 금고를 열면, 아래에 있던 경찰도 다른 길로 다시 올라옵니다. 마지막 선반이 경찰의 귀로와 플레이어의 출구를 함께 바꿉니다."
 },
 {
  "vision": 4,
@@ -2092,93 +2094,131 @@ const levels=[
 },
 {
  "vision": 4,
- "chaseSpeed": 0.36,
- "patrolSpeed": 0.62,
- "alarmSpeed": 0.4,
- "policeDelay": 0.7,
- "w": 17,
+ "chaseSpeed": 0.43,
+ "patrolSpeed": 0.65,
+ "alarmSpeed": 0.35,
+ "policeDelay": 0.65,
+ "w": 19,
  "h": 12,
- "name": "렌즈 아래 반출창",
- "focus": "CCTV · 회전축 · 추적 차단",
- "proof": "containCam",
- "source": 1,
- "barrier": 0,
- "title": "감지 구역에서 보석을 집고 카메라 벽을 돌려 탈출구를 만드세요.",
- "brief": "보석을 감시 광선 안으로 옮겨, 경찰을 부를 장소와 보석을 주울 장소가 겹칩니다. 렌즈를 너무 일찍 돌리면 유인에 쓸 사선도 함께 움직입니다.",
- "hint": "중앙 회전벽을 열어 동쪽 카메라 앞에 서세요. 경찰이 출발하면 중앙벽을 닫아 차단하고 보석을 집은 후 렌즈 벽을 돌려 아래로 나가세요.",
- "recap": "감지 구역에서 보석을 집고 카메라 벽을 돌려 탈출구를 만드세요.",
+ "name": "두 번 찍힌 도둑",
+ "focus": "경보 → 벤트 → CCTV 재신고 → 현장 은신",
+ "proof": "alarmCamera",
+ "source": [
+  3,
+  7
+ ],
+ "title": "서쪽 경보와 동쪽 렌즈에 차례로 위치를 남긴 뒤 경찰의 확인을 피하세요.",
+ "brief": "경찰은 동쪽 벤트의 출구를 지킵니다. 서쪽 경보로 경찰을 불러낸 뒤 직통 계단을 닫으세요. 벤트로 건너가 CCTV에 두 번째 신고를 남기면 경찰은 보석이 있는 북쪽 회랑을 돌아옵니다.",
+ "hint": "왼쪽 경보를 울려 경찰이 서쪽 세로 통로로 내려오면 중계실 셔터를 오른쪽 두 칸 밀어 직통 계단을 막으세요. 벤트로 건너가 동쪽 렌즈에서 왼쪽 두 칸 떨어진 통로 모서리에 서세요. 아래 잠금핀을 오른쪽 두 칸 밀고 렌즈의 아랫끝을 시계로 돌린 뒤, 통 바로 아래에 숨으세요. 경찰이 숨어 있는 칸을 지나 신고 칸에 서면 나오세요. 경찰 등 뒤로 올라가 덫을 지난 뒤 같은 렌즈를 되돌리세요. 북쪽 회랑의 보석을 챙기고 아래 잠금핀을 원위치에 놓아 오른쪽 출구로 나갑니다.",
+ "recap": "서쪽 신고를 따라간 경찰을 동쪽으로 되불렀습니다. 벤트는 도둑만 사용했고, 경찰은 마지막 카메라 위치까지 걸어왔습니다.",
  "walls": [
   {
    "type": "rot",
    "at": [
-    8,
-    5
+    13,
+    7
    ],
    "axis": [
     0,
     1
+   ],
+   "label": "반출구 회전 렌즈",
+   "cam": [
+    -1,
+    0
    ]
   },
   {
-   "type": "rot",
+   "type": "slide",
    "at": [
-    12,
-    7
+    15,
+    8
    ],
    "axis": [
     1,
     0
    ],
-   "cam": [
-    0,
-    -1
-   ]
+   "length": 1,
+   "label": "문턱 잠금핀"
+  },
+  {
+   "type": "slide",
+   "at": [
+    9,
+    5
+   ],
+   "axis": [
+    1,
+    0
+   ],
+   "length": 1,
+   "label": "중계실 셔터"
   }
  ],
  "devices": [
   [
+   "alarm",
+   [
+    3,
+    7
+   ]
+  ],
+  [
+   "ventA",
+   [
+    4,
+    9
+   ]
+  ],
+  [
+   "ventB",
+   [
+    12,
+    9
+   ]
+  ],
+  [
+   "bin",
+   [
+    12,
+    6
+   ]
+  ],
+  [
    "trap",
    [
-    11,
+    14,
     5
    ]
   ]
  ],
  "patrol": [
   [
-   1,
-   1
+   12,
+   7
   ],
   [
-   1,
-   3
-  ],
-  [
-   3,
-   3
-  ],
-  [
-   3,
-   1
+   11,
+   7
   ]
  ],
  "facing": [
   0,
-  1
+  -1
  ],
  "plan": [
-  "#################",
-  "#....############",
-  "#....####......##",
-  "#.......#.......#",
-  "##..#...........#",
-  "##....S......G.##",
-  "##.............##",
-  "##......###...###",
-  "####....##.....##",
-  "####....##....X##",
-  "##########...#..#",
-  "#################"
+  "###################",
+  "###################",
+  "########G####...###",
+  "######.........####",
+  "######.####.##.####",
+  "######.##...#..####",
+  "######.####.....###",
+  "##.....####......##",
+  "##S..#######......#",
+  "####.#######..###.#",
+  "#################X#",
+  "###################"
  ],
  "id": 16,
  "jury": {
@@ -2236,7 +2276,10 @@ const levels=[
     "actions": 3
    }
   ]
- }
+ },
+ "relayShelter": true,
+ "nudge": "서쪽 종이 울렸을 때 경찰이 내려온 직통 계단을 닫아 보세요. 두 번째 신고를 보낸 뒤 어느 길을 비워야 북쪽 금고로 올라갈 수 있을까요?",
+ "revisionNote": "경찰은 벤트 출구를 지킵니다. 첫 경보로 경찰을 빼고 직통 계단을 막으면, 두 번째 CCTV 신고에는 보석 앞 회랑을 한 바퀴 돌아옵니다. 통에 숨은 도둑과 경찰이 서로 지나친 후 역할이 바뀝니다."
 },
 {
  "vision": 4,
@@ -2246,96 +2289,92 @@ const levels=[
  "policeDelay": 0.65,
  "w": 15,
  "h": 10,
- "name": "누설 경보",
- "focus": "이동벽 · 벤트 · 경보",
- "title": "벤트 두 번을 한 벽으로 지키세요.",
- "brief": "보석은 경보기 쪽에 있고 출구는 벤트 원래 방에 있습니다. 경찰의 길을 끊은 채로 상류의 어느 쪽에 착지할지 생각하세요.",
- "hint": "벽을 밀고 벤트를 타세요. 경보를 밟고 경찰이 출발하면 벽을 닫으세요. 보석을 집은 뒤 B 벤트를 다시 밟아 출구로 돌아오세요.",
- "recap": "같은 벤트를 두 번 통과하는 동안 봉쇄된 통로가 경찰을 막아 주었습니다.",
+ "name": "빈 금고의 발소리",
+ "focus": "경보 유도 · 벤트 왕복 · 셔터",
+ "title": "금고 경비를 서쪽으로 보내고 동쪽에서 보석을 꺼내세요.",
+ "brief": "경찰이 금고 앞 외길을 왕복합니다. 경찰은 남쪽 복도로만 두 방을 오가고, 도둑은 두 벤트를 쓸 수 있습니다. 돌아올 때는 서쪽 벤트 출구도 살펴보세요.",
+ "hint": "셔터를 오른쪽으로 한 칸 밀고 서쪽 경보를 밟으세요. 서쪽 벤트로 건너간 뒤 경찰이 경보까지 도착한 것을 확인하고 동쪽 금고를 회수하세요. 경찰이 서쪽 방을 떠나면 동쪽 벤트를 다시 밟아 서쪽으로 돌아오세요. 셔터를 왼쪽으로 한 칸 되돌린 뒤 위 복도 끝에서 아래로 내려가 반출하세요.",
+ "recap": "경찰이 남쪽 복도로 움직이는 동안 벤트를 왕복한 뒤, 경찰을 들여보냈던 셔터의 반대쪽 끝에서 보석을 반출했습니다.",
  "walls": [
   {
    "type": "slide",
    "at": [
-    5,
-    4
+    6,
+    5
    ],
    "axis": [
     1,
     0
    ],
-   "length": 1
+   "length": 3,
+   "label": "두 문 셔터"
   }
  ],
  "devices": [
   [
    "ventA",
    [
-    8,
+    3,
     4
    ]
   ],
   [
    "ventB",
    [
-    11,
+    10,
     7
    ]
   ],
   [
    "alarm",
    [
-    12,
-    6
+    2,
+    3
    ]
   ],
   [
    "trap",
    [
-    10,
-    7
+    12,
+    5
    ]
   ]
  ],
  "patrol": [
   [
-   1,
-   2
+   12,
+   4
   ],
   [
-   3,
-   2
-  ],
-  [
-   3,
+   12,
    3
   ],
   [
-   2,
-   3
+   12,
+   2
   ]
  ],
  "facing": [
-  1,
-  0
+  0,
+  -1
  ],
  "plan": [
   "###############",
   "###############",
-  "#...##..#######",
-  "#....#.X..#####",
-  "#...S.....#...#",
-  "#.#..#...##...#",
-  "##...#####....#",
-  "##########....#",
-  "##########.G..#",
+  "##....######.G#",
+  "##..S....###.##",
+  "##....##.###.##",
+  "#####....###.##",
+  "#####.##X###.##",
+  "#####.####.#.##",
+  "#####........##",
   "###############"
  ],
  "id": 17,
- "proof": "containAlarm",
- "barrier": 0,
+ "proof": "relayReturn",
  "source": [
-  12,
-  6
+  2,
+  3
  ],
  "jury": {
   "winner": "B",
@@ -2392,7 +2431,9 @@ const levels=[
     "actions": 3
    }
   ]
- }
+ },
+ "nudge": "셔터 양쪽 끝을 보세요. 경찰이 서쪽 경보기로 올 때 열어야 할 문과, 보석을 가져와 열어야 할 문이 다릅니다.",
+ "revisionNote": "금고 앞 외길, 경찰의 긴 복도, 도둑의 짧은 벤트를 배치했습니다. 세 칸짜리 셔터 하나가 경찰이 지나는 문과 최종 반출구를 번갈아 엽니다."
 },
 {
  "vision": 4,
@@ -2406,7 +2447,7 @@ const levels=[
  "focus": "회전벽 · 경보기 · 쓰레기통",
  "title": "회전문 홈을 비워 경찰을 부른 뒤 은폐하세요.",
  "brief": "숨지 않고 조사 통로를 열면 경찰이 벨까지 따라옵니다. 통에 들어간 다음 회전문을 열어 지나가게 하고, 돌아간 뒤에만 움직이세요.",
- "hint": "작은 쐐기를 오른쪽으로 밀고 회전벽 위 끝을 반시계로 돌리세요. 경보를 울리고 경찰이 출발하면 문을 닫아 숨을 시간을 확보하세요. 통에 들어간 뒤 다시 문을 열어 경찰을 벨까지 들여보내세요. 경찰이 서쪽으로 돌아간 뒤에 문을 닫고 나오세요.",
+ "hint": "경찰이 서쪽 통로 위끝에 돌아올 때 작은 쐐기를 오른쪽 끝까지 세 칸 밀고, 회전벽 위끝을 반시계로 돌리세요. 경보를 밟고 경찰이 출발하면 문을 닫으세요. 경보기 칸에서 바로 옆 쓰레기통에 숨은 뒤 문을 다시 열어 경찰을 들여보내세요. 경찰이 벨을 조사하고 서쪽으로 돌아가면 문을 닫고 나오세요.",
  "recap": "숨은 뒤 회전문을 열어 경찰이 바로 옆 벨을 조사하고 돌아가게 했습니다.",
  "walls": [
   {
@@ -2445,7 +2486,7 @@ const levels=[
    "bin",
    [
     10,
-    3
+    5
    ]
   ],
   [
@@ -2481,11 +2522,11 @@ const levels=[
  "plan": [
   "###############",
   "###############",
-  "#..#..#.....###",
-  "#....#........#",
-  "#...S#.#.....G#",
-  "#...#...#...###",
-  "#.....#....#.##",
+  "#..#...#....###",
+  "#.............#",
+  "#...S#.......G#",
+  "#...#.......###",
+  "#......#...#.##",
   "#########.....#",
   "#########...X.#",
   "###############"
@@ -2548,7 +2589,9 @@ const levels=[
     "actions": 3
    }
   ]
- }
+ },
+ "revisionNote": "쓰레기통을 경보기 바로 옆에 두었습니다. 경찰이 조사하러 밟을 칸에서 숨고, 숨어 있는 동안 직접 회전문을 열어 줍니다.",
+ "nudge": "경찰이 세탁 통로 서쪽 위끝에서 돌아설 때까지 지켜보세요. 문을 열어 경찰을 통과시키는 동안 도둑은 어디에 있어야 할까요?"
 },
 {
  "vision": 4,
@@ -2725,12 +2768,12 @@ const levels=[
  "policeDelay": 0.7,
  "w": 19,
  "h": 13,
- "name": "보존고 야간 회수",
- "focus": "경보 차단 · 벤트 이탈 · 은신 · CCTV 회전",
- "title": "두 층의 신호를 바꿔 경찰이 벤트로 나올 때 숨어 보석을 회수하세요.",
- "brief": "윗층의 같은 문을 열고 닫아 경보 조사와 CCTV 신고를 서로 다른 곳에 유도합니다. 아래층 보석은 마지막 문 북쪽 안쪽에 있고 빠른 환송 통로는 덫을 지납니다.",
- "hint": "위층에서 경보를 울린 뒤 첫 이동벽을 닫아 조사 경로를 끊으세요. 벤트로 내려가 첫 벽을 다시 열고 CCTV에 모습을 보이세요. 경찰이 아래층에 내려오면 쓰레기통에 숨어, 수색을 마치고 위층 벤트로 돌아가는 것을 확인한 뒤 나오세요. 작은 쐐기를 옮겨 마지막 회전벽을 열고 통과한 뒤 같은 축으로 등 뒤를 닫으세요.",
- "recap": "두 층 사이로 경찰을 유인하고 마지막 회전문을 등 뒤로 접어 보석을 반출했습니다.",
+ "name": "보존고의 마지막 신고",
+ "focus": "경보 차단 · 벤트 이탈 · CCTV 재신고 · 은신 · 금고 회전벽",
+ "title": "경찰을 두 번 다른 곳으로 유인하고, 마지막 신고 지점에서 흔적을 지우세요.",
+ "brief": "윗층의 경보기와 아래층의 CCTV는 같은 경찰에게 서로 다른 좌표를 보냅니다. 두 층 사이에는 도둑의 벤트와 경찰도 지날 수 있는 구불구불한 계단이 있습니다. 남은 이동벽은 금고 문의 회전 공간을 차지하고 있습니다.",
+ "hint": "위층 셔터를 오른쪽으로 두 칸 옮겨 경보를 울리고 경찰이 출발하면 원위치로 되돌리세요. 오른쪽 벤트로 건너가 셔터를 다시 여세요. 아래층 쓰레기통의 바로 아래 칸에서 CCTV에 찍힌 뒤 숨으세요. 경찰이 계단을 내려와 그 칸을 밟고 위층으로 되돌아가면 나오세요. 쐐기를 오른쪽으로 세 칸 밀어 금고 문 위쪽 끝을 반시계로 돌리세요. 돌아가는 벽에 닿지 않게 문 안쪽으로 충분히 건넌 뒤 같은 끝을 반대로 돌려 보석과 출구를 잇습니다.",
+ "recap": "경찰은 벤트 대신 중앙 계단으로 돌아 마지막 신고 지점을 수색했습니다. 경찰이 위층으로 돌아간 뒤 금고 문을 반대편에서 돌려 보석을 반출했습니다.",
  "walls": [
   {
    "type": "slide",
@@ -2797,8 +2840,8 @@ const levels=[
   [
    "bin",
    [
-    3,
-    10
+    7,
+    8
    ]
   ],
   [
@@ -2845,12 +2888,12 @@ const levels=[
   "#....S.........####",
   "##.#...........####",
   "##.............####",
-  "##.....############",
-  "###########...#..##",
-  "##.......#.....G.##",
-  "#........#.#......#",
+  "##.....#..#########",
+  "########.#.G.##..##",
+  "##...............##",
+  "#........#........#",
   "#.............#...#",
-  "##........#.X...###",
+  "##.......#..X...###",
   "###################"
  ],
  "id": 20,
@@ -2915,12 +2958,19 @@ const levels=[
     "steps": 30,
     "actions": 5
    }
-  ]
- }
+  ],
+  "ventRuleChanged": true
+ },
+ "nudge": "계단 아래 쓰레기통 앞에서 카메라에 찍히면 경찰이 어디까지 올까요? 잠시 막았던 위층 셔터도 다시 살펴보세요.",
+ "revisionNote": "두 층을 실제 계단으로 연결했습니다. 벤트로 시간을 번 도둑이 CCTV로 경찰의 목적지를 바꾸고, 마지막으로 찍힌 칸에서 숨는 구성이 되었습니다.",
+ "investigationStair": [
+  8,
+  7
+ ]
 }
 ].map(d=>readLayout(d,d.id));
 const names={player:'도둑',gem:'보석',exit:'출구',rot:'회전벽',slide:'이동벽',police:'경찰',cam:'CCTV',alarm:'경보기',trap:'덫',ventA:'벤트 A',ventB:'벤트 B',bin:'쓰레기통',solid:'고정벽'};
-const deviceRules={cam:'CCTV의 사선 무늬 안에 들어가면 경찰이 현재 위치를 전달받습니다. 카메라는 벽의 가운데 칸에 붙어 벽과 함께 90° 돌며 벽 너머도 감지합니다.',alarm:'경보기를 밟으면 경찰은 경보기가 울린 칸으로 빠르게 이동합니다. 도둑을 직접 보면 추격합니다.',trap:'덫은 3초간 이동 속도를 25% 낮춥니다. 경찰에게 위치를 알리지 않습니다.',ventA:'도둑과 경찰 모두 벤트를 밟으면 짝이 되는 벤트로 이동합니다. 도착 칸에서 벗어났다가 밟아야 돌아갑니다.',bin:'쓰레기통 상하좌우 한 칸에서 E를 누르면 숨고, 다시 누르면 나옵니다. 경찰이 들어가는 모습을 보면 체포됩니다.'};
+const deviceRules={cam:'CCTV의 사선 무늬 안에 들어가면 경찰이 현재 위치를 전달받습니다. 카메라는 벽의 가운데 칸에 붙어 벽과 함께 90° 돌며 벽 너머도 감지합니다.',alarm:'경보기를 밟으면 경찰은 경보기가 울린 칸으로 빠르게 이동합니다. 도둑을 직접 보면 추격합니다.',trap:'덫은 3초간 이동 속도를 25% 낮춥니다. 경찰에게 위치를 알리지 않습니다.',ventA:'도둑이 벤트를 밟으면 반대쪽 출입구로 이동합니다. 도착한 칸에서 한 번 나왔다가 다시 밟으면 돌아옵니다. 경찰은 출입구 위를 걸어서 지나가며 연결된 통로만 따라옵니다.',bin:'쓰레기통 상하좌우 한 칸에서 E를 누르면 숨고, 다시 누르면 나옵니다. 경찰이 들어가는 모습을 보면 체포됩니다.'};
 
 const cleared=new Set();
 let s,level,index=0,showSight=true,showRoute=true,drag=null,skipMapClick=false;
@@ -2945,7 +2995,7 @@ function setup(i){
   floor,walls:level.walls.map(w=>({...w,origin:[...w.at],at:[...w.at],state:0})),p:level.start,cop,face,waypoint:Math.min(1,level.patrol.length-1),
   mode:'순찰',target:null,patrolDir:1,returning:false,searchBeats:0,blockedBeats:0,
   goal:null,gem:false,hidden:false,slow:0,alarm:0,wait:0,policeWait:level.policeDelay??0,
-  running:true,edit:level.id===1,ended:'',msg:level.id===1?'파란 벽을 잡아 밝게 표시된 칸으로 끌어 보세요.':'바닥을 누르면 이동합니다. 벽을 누르면 현장이 멈추고 편집이 시작됩니다.',
+  running:true,edit:level.id===1,ended:'',msg:level.id===1?'파란 벽을 잡아 밝게 표시된 칸으로 끌어 보세요.':level.walls.length?'바닥을 누르면 이동합니다. 벽을 누르면 현장이 멈추고 편집이 시작됩니다.':'바닥을 눌러 이동하세요. 쓰레기통 옆에서 E로 숨거나 나올 수 있습니다.',
   wallsByCell:new Set(),wallMoves:0,otherRoutes:0,cutoffs:0,sightBreaks:0
  };
  s.assignment={signal:null,responded:false,sealed:false,hidden:false};
@@ -3035,27 +3085,38 @@ function needsCut(){return ['containAlarm','containCam','ventCut','finale'].incl
 function assignmentText(){
  const a=s.assignment,method=level.proof,byCamera=method==='containCam';
  if(!method)return '';
+ if(method==='hide'&&level.requiresPass)return a.passedInHiding?'경찰이 통 앞을 지나갔습니다. 뒤를 따라 반출구로 가세요.':s.hidden?'숨은 채로 칸막이를 열고 경찰이 내 자리를 지나가게 하세요.':'쓰레기통 옆에서 경찰 시야를 끊고 E로 숨으세요.';
+ if(method==='cameraHide')return a.shelteredDuringInvestigation?'경찰이 빈 신고 지점을 조사했습니다. 렌즈의 방향과 경찰의 귀로를 확인하세요.':!a.signal?'쓰레기통 옆의 노란 칸에서 CCTV에 위치를 알리세요.':s.hidden?'경찰이 신고 지점을 직접 확인할 때까지 숨어 계세요.':'경찰의 시야 밖에서 쓰레기통에 숨어 신고 지점을 비우세요.';
+ if(method==='relayReturn'){
+  if(!a.signal)return '서쪽 경보를 울려 금고 앞 경찰을 불러내세요.';
+  if(!a.decoyVisited)return '경찰이 서쪽 경보기까지 걸어올 수 있도록 셔터의 길을 열어 주세요.';
+  if(!a.returnedWithGem)return '동쪽 금고에서 보석을 가져와 벤트를 타고 서쪽으로 복귀하세요.';
+  return '보석이 서쪽으로 넘어왔습니다. 반출구로 가세요.';
+ }
  if(method==='hide')return a.hidden?'안전하게 숨었습니다. 이제 보석과 출구로 향하세요.':'쓰레기통 옆에서 경찰 시야를 끊고 E로 숨으세요.';
  if(method==='ventCut'&&!a.usedVent)return '벤트를 건너 경찰과 다른 쪽으로 이동하세요.';
  if(!a.signal)return byCamera?'CCTV의 노란 사선에 들어가 경찰에게 위치를 알리세요.':method==='ventCut'?'경찰에게 위치를 알려 추격 경로를 만드세요.':'경보기를 밟아 경찰을 이쪽으로 유인하세요.';
  if(!a.responded)return '경찰이 신고 지점으로 출발하면 다음 조작을 하세요. 지도 편집에서 경찰만 한 걸음씩 움직일 수 있습니다.';
+ if(level.relayShelter&&a.newReport)return a.relayInspected?'경찰이 CCTV 신고 칸을 확인했습니다. 보석을 챙겨 반출하세요.':'렌즈를 돌려 최신 신고 지점을 고정하고, 그 근처 쓰레기통에서 경찰이 그 칸을 직접 확인할 때까지 숨어 있으세요.';
  if(method==='alarmCamera')return a.newReport?'CCTV로 경찰의 목표를 바꿨습니다.':'CCTV의 사선에 들어가 경찰의 목표를 경보기에서 현재 위치로 바꾸세요.';
  if(method==='alarmHide'&&level.nearbyInvestigation&&!a.shelteredDuringInvestigation)return '경보 가까이의 쓰레기통에 숨어 경찰이 신고 지점에 도착할 때까지 기다리세요.';
  if(method==='alarmHide')return a.hiddenAfterSignal?'경보 유인과 은신을 마쳤습니다.':'경찰이 조사하러 움직였습니다. 시야 밖에서 쓰레기통 옆의 E를 눌러 숨으세요.';
  if(needsCut()&&!a.sealed){const w=s.walls[level.barrier];return (w?.label??(w?.type==='rot'?'회전벽':'이동벽'))+' '+unityCell(w.at)+'으로 경찰이 신고 지점까지 오는 길을 끊으세요.'}
  if(method==='finale'&&!a.crossedVent)return '경찰의 조사 경로를 막았습니다. 이제 벤트로 건너가세요.';
- if(method==='finale'&&!a.farSignal)return '벤트 건너편 CCTV의 사선에 서서 위치를 알리세요. 앞에서 닫은 이동벽을 다시 열면 경찰도 벤트로 옵니다.';
- if(method==='finale'&&!a.viaVent)return '벤트 도착 칸을 비우고 첫 이동벽을 여세요. 주황 점선이 벤트를 지나갈 때 경찰을 한 걸음 진행하세요.';
- if(method==='finale'&&!a.finalHidden)return a.hidden&&s.hidden?'경찰이 은신처 가까이 지나갈 때까지 숨으세요. 지도 편집에서 경찰만 움직일 수 있습니다.':'경찰이 벤트로 따라옵니다. 시야를 피해 쓰레기통에 숨고, 발소리가 다가올 때까지 기다리세요.';
+ if(method==='finale'&&!a.farSignal)return '벤트 건너편 카메라에 모습을 보여 신고 지점을 바꾸세요.';
+ if(method==='finale'&&!a.onStairs)return '위층 셔터를 열어 경찰이 중앙 계단으로 돌아오게 하세요. 은신할 시간을 확인하세요.';
+ if(method==='finale'&&!a.finalHidden)return s.hidden?'경찰이 마지막 신고 위치까지 조사하러 올 때까지 기다리세요.':'마지막으로 카메라에 찍힌 곳에서 몸을 숨기고 경찰을 기다리세요.';
  return needsCut()?'조사 경로 차단 완료 · 보석을 가지고 출구로 가세요.':'경찰이 경보를 듣고 움직였습니다.';
 }
 function assignmentDone(){
  const a=s.assignment;
  switch(level.proof){
   case 'alarm':return a.responded;
-  case 'hide':return a.hidden;
+  case 'relayReturn':return a.decoyVisited&&a.returnedWithGem;
+  case 'hide':return level.requiresPass?a.passedInHiding:a.hidden;
+  case 'cameraHide':return a.shelteredDuringInvestigation;
   case 'alarmHide':return level.nearbyInvestigation?a.shelteredDuringInvestigation:a.hiddenAfterSignal;
-  case 'alarmCamera':return a.newReport;
+  case 'alarmCamera':return level.relayShelter?a.relayInspected:a.newReport;
   case 'ventCut':case 'containAlarm':case 'containCam':return a.sealed;
   case 'finale':return a.finalHidden;
   default:return true;
@@ -3063,13 +3124,13 @@ function assignmentDone(){
 }
 function recordSignal(kind,p,wall){
  const method=level.proof,a=s.assignment;
- if(method==='finale'&&a.crossedVent&&kind==='camera'&&(level.finalCamera==null||wall===level.finalCamera))a.farSignal=[...p];
+ if(method==='finale'&&a.crossedVent&&!a.finalHidden&&kind==='camera'&&(level.finalCamera==null||wall===level.finalCamera))a.farSignal=[...p];
  if(!method||method==='hide'||a.sealed)return;
  if(method==='alarmCamera'&&kind==='camera'){
-  if(a.responded&&!eq(a.signal,p))a.newReport=true;
+  if(a.responded&&!eq(a.signal,p)){a.newReport=true;if(level.relayShelter&&!a.relayInspected)a.relayReport=[...p]}
   return;
  }
- const wanted=method==='containCam'?'camera':'alarm';
+ const wanted=(method==='containCam'||method==='cameraHide')?'camera':'alarm';
  if(method==='ventCut'){
   if(!a.usedVent)return;
  }else if(kind!==wanted)return;
@@ -3081,15 +3142,15 @@ function recordSignal(kind,p,wall){
 function recordResponse(previous,objective){
  const a=s.assignment;
  if(a.signal&&eq(a.signal,objective)&&!eq(previous,s.cop))a.responded=true;
- if(level.proof==='finale'&&a.farSignal&&!a.viaVent&&eq(a.farSignal,objective)&&!eq(previous,s.cop)){
-  const firstLeg=path(previous,objective,'cop');
-  if(firstLeg.some(edge=>!eq(edge.entry,edge.to)))a.viaVent=true;
- }
+ if(level.proof==='relayReturn'&&eq(a.signal,objective)&&eq(s.cop,level.source))a.decoyVisited=true;
+ if(level.proof==='finale'&&a.farSignal&&eq(a.farSignal,objective)&&eq(s.cop,level.investigationStair))a.onStairs=true;
 }
 function checkFinalHide(){
  const a=s.assignment;
- if(level.nearbyInvestigation&&a.responded&&s.hidden&&eq(s.cop,a.signal)&&dist(s.p,s.cop)<=4)a.shelteredDuringInvestigation=true;
- if(level.proof==='finale'&&a.followedVent&&s.hidden&&dist(s.cop,s.p)<=5)a.finalHidden=true;
+ if(level.relayShelter&&a.relayReport&&s.hidden&&s.target&&eq(s.target,a.relayReport)&&eq(s.cop,a.relayReport)&&dist(s.p,s.cop)<=4)a.relayInspected=true;
+ if(level.requiresPass&&s.hidden&&eq(s.cop,s.p))a.passedInHiding=true;
+ if((level.nearbyInvestigation||level.proof==='cameraHide')&&a.responded&&s.hidden&&eq(s.cop,a.signal)&&dist(s.p,s.cop)<=(level.proof==='cameraHide'?0:4))a.shelteredDuringInvestigation=true;
+ if(level.proof==='finale'&&a.onStairs&&s.hidden&&eq(s.cop,a.farSignal)&&dist(s.p,s.cop)<=1)a.finalHidden=true;
 }
 function recordBarrier(wall,before,after){
  const a=s.assignment;
@@ -3141,19 +3202,23 @@ function operate(index,at,dir){
  sync();draw();
  return true;
 }
+// A vent cover is an ordinary floor cell for guards. Only player movement links its two ends.
+function arrivalCell(entry,actor,guard){
+ if(!s.access[entry])return -1;
+ const paired=s.portal[entry];
+ if(actor!=='player'||paired<0)return entry;
+ return s.access[paired]&&paired!==guard?paired:-1;
+}
 function step(from,d,actor){
  const entry=add(from,d),id=cellId(entry);
- if(!s.access[id])return null;
- const portal=s.portal[id];
- if(portal<0)return {entry,to:entry,d};
- const to=pointFor(portal),opponent=actor==='cop'?(s.hidden?null:s.p):s.cop;
- return !s.access[portal]||eq(to,opponent)?null:{entry,to,d};
+ const end=arrivalCell(id,actor,cellId(s.cop));
+ return end<0?null:{entry,to:end===id?entry:pointFor(end),d};
 }
 function path(from,goal,actor){
  const start=cellId(from),end=cellId(goal);
  if(start<0||end<0||start===end||!s.access[end])return [];
- const opponent=cellId(actor==='cop'?(s.hidden?null:s.p):s.cop);
- const cacheKey=[actor,start,end,actor==='patrol'?-1:opponent].join('/');
+ const guard=actor==='player'?cellId(s.cop):-1;
+ const cacheKey=[actor==='player'?'player':'guard',start,end,guard].join('/');
  if(s.routeCache.has(cacheKey))return s.routeCache.get(cacheKey);
  const queue=s.queue,parent=s.parent,approach=s.approach;
  parent.fill(-1);parent[start]=start;queue[0]=start;
@@ -3162,9 +3227,8 @@ function path(from,goal,actor){
   const cell=queue[head++];
   // The outermost tile on all four edges is solid, so indices never wrap between rows.
   for(const delta of [-W,1,W,-1]){
-   const entry=cell+delta;if(!s.access[entry])continue;
-   const portal=s.portal[entry],to=portal>=0?portal:entry;
-   if(portal>=0&&(actor==='patrol'||!s.access[to]||to===opponent))continue;
+   const entry=cell+delta,to=arrivalCell(entry,actor,guard);
+   if(to<0)continue;
    if(entry===end||to===end){
     let at=to,through=entry,prev=cell;
     for(;;){
@@ -3233,7 +3297,7 @@ function playerStep(edge){
  s.p=edge.to;
  if(eq(s.goal,edge.entry)||eq(s.goal,edge.to))s.goal=null;
  if(eq(edge.entry,s.cop)||eq(edge.to,s.cop)){finish(false);return}
- if(!eq(edge.entry,edge.to)){s.assignment.usedVent=true;if(s.assignment.sealed)s.assignment.crossedVent=true;announce('연결된 벤트로 건너왔습니다.')}
+ if(!eq(edge.entry,edge.to)){if(level.proof==='relayReturn'&&s.gem&&s.assignment.decoyVisited&&deviceAt(edge.entry)==='ventB')s.assignment.returnedWithGem=true;s.assignment.usedVent=true;if(s.assignment.sealed)s.assignment.crossedVent=true;announce('연결된 벤트로 건너왔습니다.')}
  const device=deviceAt(s.p);
  if(device==='alarm'&&s.cop){
   recordSignal('alarm',s.p);s.alarm=4;investigate(s.p,'경보 조사');
@@ -3268,10 +3332,7 @@ function advancePatrol(){
 }
 function policeRoute(){
  const goal=policeGoal();if(!s.cop||!goal)return [];
- if(s.target)return path(s.cop,goal,'cop');
- const route=path(s.cop,goal,'patrol');
- // A guard can use the connecting vent to get home after a chase through it.
- return route.length||!s.returning||eq(s.cop,goal)?route:path(s.cop,goal,'cop');
+ return path(s.cop,goal,'cop');
 }
 function alternativeWaypoint(){
  // If a wall splits the route, keep patrolling the reachable part in the opposite direction.
@@ -3316,7 +3377,6 @@ function policeStep(){
  else if(s.mode==='경로 차단 · 수색')s.mode=s.alarm>0?'경보 조사':'마지막 위치 조사';
  if(!s.hidden&&(eq(edge.entry,s.p)||eq(s.cop,s.p))){finish(false);return}
  if(s.target)recordResponse(previous,objective);
- if(s.assignment.viaVent&&!eq(edge.entry,edge.to))s.assignment.followedVent=true;
  checkFinalHide();sense();
 }
 
@@ -3873,9 +3933,10 @@ const gimmickNames={plain:'일반 통로',slide:'이동벽',pivot:'회전벽',ca
 function showStageReview(){
  const j=level.jury,host=$('choiceList');host.replaceChildren();
  $('choiceReason').textContent=level.revisionNote?'피드백 반영 · '+level.revisionNote+' (아래는 최초 후보 비교)':'채택 '+j.winner+' · '+j.reason;
+ if(j.ventRuleChanged)$('choiceReason').textContent+=' 초기 후보는 경찰의 벤트 이동을 허용했던 버전입니다. 현재는 도둑만 벤트를 이용합니다.';
  for(const option of j.options){
   const item=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('small'),pitch=document.createElement('p'),review=document.createElement('p');
-  title.textContent=option.author+' · '+option.name+(j.winner===option.author?' (채택)':'');
+  title.textContent=option.author+' · '+option.name+(j.winner===option.author?' (초기 채택)':'');
   detail.textContent=option.w+' × '+option.h+' · 후보 선정 당시 풀이 '+option.steps+'걸음 · 벽 조작 '+option.actions+'회';
   pitch.textContent=option.pitch;review.textContent=option.review;item.append(title,detail,pitch,review);host.append(item);
  }

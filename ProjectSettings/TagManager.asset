@@ -13,7 +13,7 @@ TagManager:
   - Water
   - UI
   - Block
-  - 
+  - Map
   - 
   - 
   - 
@@ -47,6 +47,9 @@ TagManager:
     locked: 0
   - name: Alarm
     uniqueID: 1444429075
+    locked: 0
+  - name: ingameUI
+    uniqueID: 3124186197
     locked: 0
   m_RenderingLayers:
   - Default

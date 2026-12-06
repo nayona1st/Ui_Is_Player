@@ -6,11 +6,13 @@ using UnityEngine.Serialization;
 namespace PSW._01.Code.BlockSystem
 {
     public enum WallType { Moving, Rotating }
+    internal enum MovementAxis { Horizontal, Vertical }
 
     [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D))]
     public class BlockShape : MonoBehaviour
     {
         [SerializeField] private WallType wallType;
+        [SerializeField] private MovementAxis movementAxis = MovementAxis.Horizontal;
         [SerializeField] private Vector2Int pivotCoordinate;
         [SerializeField] private BlockDataSO blockData;
         [SerializeField] private LayerMask whatIsBlock = Physics2D.DefaultRaycastLayers;
@@ -71,7 +73,7 @@ namespace PSW._01.Code.BlockSystem
         {
             Snapper = ServiceLocator.Get<BlockSnapper>();
             Snapper.Snap(transform);
-            // Keep already authored cells and their prefab overrides. An unbuilt Block prefab only has a root marker.
+            
             _blocks.RemoveAll(cell => cell == null);
             if (BuildsCellsFromData)
             {
@@ -85,7 +87,7 @@ namespace PSW._01.Code.BlockSystem
                 Snapper.Snap(cell.transform);
 
             if (wallType == WallType.Moving)
-                Movement = new MovingWall(this);
+                Movement = new MovingWall(this, movementAxis);
             else
                 Rotation = new RotatingWall(this);
         }

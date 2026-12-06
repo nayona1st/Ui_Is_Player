@@ -89,7 +89,7 @@ MonoBehaviour:
   blockData: {fileID: 11400000, guid: fd698b3cb26050145bed11556938771b, type: 2}
   whatIsBlock:
     serializedVersion: 2
-    m_Bits: 65
+    m_Bits: 201
   snapParticle: {fileID: 2724433395008122088}
   _blocks:
   - {fileID: 3623903389985575913}
