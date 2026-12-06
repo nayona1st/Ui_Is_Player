@@ -24,10 +24,11 @@ namespace GGW.game._00.Codes.Traps
             _evtAlarm = new AlarmEvent();
         }
 
-        public override void OnTrapped(GameObject target)
+        public override bool OnTrapped(GameObject target)
         {
             _evtAlarm.FindTarget(target.transform);
             alarmEvent.RaiseEvent(_evtAlarm);
+            return true;
         }
     }
 }

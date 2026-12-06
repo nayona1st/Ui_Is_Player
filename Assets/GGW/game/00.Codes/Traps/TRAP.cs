@@ -5,14 +5,20 @@ namespace GGW.game._00.Codes.Traps
 {
     public abstract class Trap : MonoBehaviour
     {
+        [SerializeField] protected LayerMask layerMask;
         [SerializeField] protected bool isRecycle = false;
-        private void OnTriggerEnter2D(Collider2D other)
+        protected virtual void OnTriggerEnter2D(Collider2D other)
         {   
-            OnTrapped(other.gameObject);
-            if(!isRecycle)
-                Destroy(gameObject);
+            if((layerMask.value & (1 << other.gameObject.layer)) == 0) 
+                return;
+
+            if (OnTrapped(other.gameObject))
+            {
+                if(!isRecycle)
+                    Destroy(gameObject);
+            }
         }
 
-        public abstract void OnTrapped(GameObject target);
+        public abstract bool OnTrapped(GameObject target);
     }
 }
