@@ -28,15 +28,14 @@ public partial class OnIconAction : Action
         
         if(_alertController == null)
             return Status.Failure;
-        
         _alertController.Show(Type);
         
-        return Status.Running;
+        return Status.Success;
     }
 
     protected override Status OnUpdate()
     {
-        return Status.Success;
+        return Status.Running;
     }
 
     protected override void OnEnd()
