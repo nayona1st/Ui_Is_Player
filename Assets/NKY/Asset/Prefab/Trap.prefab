@@ -112,6 +112,7 @@ MonoBehaviour:
   isRecycle: 0
   speedMultiplier: 1
   duration: 2
+  trabSound: {fileID: 11400000, guid: 77fa01c467b446d291683cad80b436c8, type: 2}
 --- !u!58 &140866451361905674
 CircleCollider2D:
   m_ObjectHideFlags: 0

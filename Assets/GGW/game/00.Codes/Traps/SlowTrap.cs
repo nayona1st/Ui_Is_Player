@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using DG.Tweening;
 using UnityEngine;
 
@@ -10,6 +12,7 @@ namespace GGW.game._00.Codes.Traps
       private static readonly int Trab = Animator.StringToHash("Trab");
       [SerializeField, Range(0f, 1f)] private float speedMultiplier;
       [SerializeField, Min(0f)] private float duration;
+      [SerializeField] private SoundClipSO trabSound;
       
       private Animator _animator;
 
@@ -32,6 +35,8 @@ namespace GGW.game._00.Codes.Traps
          {
             _animator.SetTrigger(Trab);
             slowable.Slowed(speedMultiplier, duration);
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlaySfx(trabSound);
             return true;
          }
 

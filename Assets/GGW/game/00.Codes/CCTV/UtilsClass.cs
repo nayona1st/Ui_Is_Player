@@ -9,5 +9,5 @@ namespace GGW.game._00.Codes.CCTV
             float angleRad = angle * (Mathf.PI/180f);
             return new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad));
         }
-    }
+    } 
 }
