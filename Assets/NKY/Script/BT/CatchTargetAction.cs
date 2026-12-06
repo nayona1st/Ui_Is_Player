@@ -1,5 +1,7 @@
 using System;
 using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+using _LumenLib.PoolingSystem.Runtime;
+using DG.Tweening;
 using NKY.Script.Agent;
 using Unity.Behavior;
 using UnityEngine;
@@ -9,10 +11,12 @@ using Unity.Properties;
 public class CatchEvt : GameEvent
 {
     public GameObject CatchTarget;
+    public GameObject Self;
     
-    public CatchEvt(GameObject target)
+    public CatchEvt(GameObject target, GameObject self)
     {
         CatchTarget = target;
+        Self = self;
     }
 }
 
@@ -27,15 +31,15 @@ public partial class CatchTargetAction : Action
 
     protected override Status OnStart()
     {
-        if(Self.Value == null)
+        if(Self.Value == null || Target.Value == null)
             return Status.Failure;
         if(!Self.Value.TryGetComponent(out _owner))
             return Status.Failure;
         
-        GameEvent evt = new CatchEvt(Target.Value);
+        GameEvent evt = new CatchEvt(Target.Value, Self.Value);
         _owner.CatchEvent.RaiseEvent(evt);
         
-        return Status.Running;
+        return Status.Success;
     }
 
     protected override Status OnUpdate()
