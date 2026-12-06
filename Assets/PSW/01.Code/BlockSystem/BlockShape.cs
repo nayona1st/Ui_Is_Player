@@ -96,6 +96,9 @@ namespace PSW._01.Code.BlockSystem
         {
             var cell = Instantiate(entry.cellPrefab, transform);
             cell.transform.localPosition = Vector2.Scale(entry.cellPos, cellSize);
+            if (wallType == WallType.Rotating && entry.rotatingWallSprite != null
+                && cell.TryGetComponent<SpriteRenderer>(out var spriteRenderer))
+                spriteRenderer.sprite = entry.rotatingWallSprite;
             return cell;
         }
 

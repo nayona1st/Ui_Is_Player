@@ -15,9 +15,13 @@ MonoBehaviour:
   cells:
   - cellPos: {x: 0, y: 0}
     cellPrefab: {fileID: 9027102556692962934, guid: 0ca35bcf9a89d3f47bd5c371eb7c105b, type: 3}
+    rotatingWallSprite: {fileID: -237464143, guid: 868bee56729110a44a378a30f078269e, type: 3}
   - cellPos: {x: -1, y: 0}
     cellPrefab: {fileID: 9027102556692962934, guid: 0ca35bcf9a89d3f47bd5c371eb7c105b, type: 3}
+    rotatingWallSprite: {fileID: 552034462, guid: 868bee56729110a44a378a30f078269e, type: 3}
   - cellPos: {x: 1, y: 0}
     cellPrefab: {fileID: 9027102556692962934, guid: 0ca35bcf9a89d3f47bd5c371eb7c105b, type: 3}
+    rotatingWallSprite: {fileID: -237464143, guid: 868bee56729110a44a378a30f078269e, type: 3}
   - cellPos: {x: 2, y: 0}
     cellPrefab: {fileID: 9027102556692962934, guid: 0ca35bcf9a89d3f47bd5c371eb7c105b, type: 3}
+    rotatingWallSprite: {fileID: 1153808640, guid: 868bee56729110a44a378a30f078269e, type: 3}

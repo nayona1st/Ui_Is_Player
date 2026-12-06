@@ -8,6 +8,7 @@ namespace PSW._01.Code.BlockSystem
     {
         public Vector2 cellPos;
         public BlockCell cellPrefab;
+        public Sprite rotatingWallSprite;
     }
     
     [CreateAssetMenu(fileName = "BlockData", menuName = "SO/Block Data", order = 0)]

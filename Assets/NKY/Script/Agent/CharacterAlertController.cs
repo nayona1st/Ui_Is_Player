@@ -15,6 +15,7 @@ namespace NKY.Script.Agent
         [SerializeField] private float duration = 0.8f;
         
         private Sequence _sequence;
+        private Animator _alertAnimator;
 
         private void Awake()
         {
@@ -32,13 +33,11 @@ namespace NKY.Script.Agent
             transform.position = (Vector2)Owner.transform.position + offset;
         }
 
-        private Animator _alertAnimator;
-
         public void Show(PoliceState type)
         {
             _sequence?.Kill();
             AnimationClip animClip;
-
+            
             switch (type)
             {
                 case PoliceState.SEARCH :

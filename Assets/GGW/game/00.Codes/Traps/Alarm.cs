@@ -1,5 +1,7 @@
 using System;
 using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
 
 namespace GGW.game._00.Codes.Traps
@@ -16,6 +18,7 @@ namespace GGW.game._00.Codes.Traps
     public class Alarm : Trap
     {
         [SerializeField] private EventChannelSO alarmEvent;
+        [SerializeField] private SoundClipSO alarmSound;
 
         private AlarmEvent _evtAlarm;
         
@@ -24,10 +27,13 @@ namespace GGW.game._00.Codes.Traps
             _evtAlarm = new AlarmEvent();
         }
 
-        public override void OnTrapped(GameObject target)
+        public override bool OnTrapped(GameObject target)
         {
             _evtAlarm.FindTarget(target.transform);
             alarmEvent.RaiseEvent(_evtAlarm);
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlaySfx(alarmSound);
+            return true;
         }
     }
 }

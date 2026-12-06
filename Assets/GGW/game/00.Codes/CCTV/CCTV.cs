@@ -1,4 +1,3 @@
-﻿using System;
 using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using GGW.game._00.Codes.Traps;
 using UnityEngine;
@@ -9,6 +8,8 @@ namespace GGW.game._00.Codes.CCTV
     {
         [SerializeField] private LayerMask targetLayer;
         [SerializeField] private EventChannelSO findEvent;
+        [SerializeField, Range(1f, 360f)] private float fieldOfView = 120f;
+        [SerializeField, Min(0.01f)] private float viewDistance = 5f;
         private CctvRange _range;
         
         private AlarmEvent _evtAlarm;
@@ -17,7 +18,7 @@ namespace GGW.game._00.Codes.CCTV
         {
             _range = GetComponentInChildren<CctvRange>();
             _evtAlarm = new AlarmEvent();
-            _range.InitRange(120, 5, targetLayer);
+            _range.InitRange(fieldOfView, viewDistance, targetLayer);
         }
         
         private void OnEnable()

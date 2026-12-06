@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NKY.Script.Agent;
 using PSW._01.Code.BlockSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,7 @@ namespace PSW._01.Code.MapSystem
         private static readonly List<MinimapBlockEditor> ActiveMinimaps = new();
 
         [SerializeField] private BlockController blockController;
+        [SerializeField] private Player player;
         [SerializeField, Min(0.01f)] private float duration = 0.4f;
         [Tooltip("Minimum zoom. Larger viewports automatically increase the scale.")]
         [SerializeField, Min(1f)] private float expandedScale = 3f;
@@ -53,7 +55,17 @@ namespace PSW._01.Code.MapSystem
             ApplyProgress();
         }
 
-        private void Open() => _opening = true;
+        private bool Editing => _opening || _progress > 0f;
+
+        private void Open()
+        {
+            if (!_opening && player != null)
+            {
+                var movement = player.GetModule<MovementModule>();
+                if (movement != null) movement.StopMovement();
+            }
+            _opening = true;
+        }
 
         private void Update()
         {
@@ -61,7 +73,11 @@ namespace PSW._01.Code.MapSystem
             if (keyboard != null)
             {
                 if (keyboard.escapeKey.wasPressedThisFrame) _opening = false;
-                else if (keyboard.mKey.wasPressedThisFrame) _opening = !_opening;
+                else if (keyboard.mKey.wasPressedThisFrame)
+                {
+                    if (_opening) _opening = false;
+                    else Open();
+                }
             }
 
             float target = _opening ? 1f : 0f;
@@ -94,8 +110,16 @@ namespace PSW._01.Code.MapSystem
 
         public bool ConsumesPointer(Vector2 screenPosition)
         {
-            return isActiveAndEnabled && (_opening || _progress > 0f ||
+            return isActiveAndEnabled && (Editing ||
                 RectTransformUtility.RectangleContainsScreenPoint(_rect, screenPosition));
+        }
+
+        internal static bool IsEditing(Scene scene)
+        {
+            foreach (var minimap in ActiveMinimaps)
+                if (minimap.gameObject.scene == scene && minimap.Editing)
+                    return true;
+            return false;
         }
 
         public static bool BlocksPlayerClick(Scene scene, Vector2 screenPosition)
