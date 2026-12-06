@@ -7,6 +7,7 @@ namespace GGW.game._00.Codes
 {
     public class Vent : MonoBehaviour
     {
+        private static readonly int IsIn = Animator.StringToHash("IsIn");
         [SerializeField] private Vent targetVent;
         [SerializeField] private float cooltime = 2f;
 
@@ -14,8 +15,14 @@ namespace GGW.game._00.Codes
 
         private bool _canTeleport = true;
         private IUseVentable _currentUser;
+        private Animator _animator;
 
         public bool CanUse => _canTeleport && targetVent != null;
+
+        private void Awake()
+        {
+            _animator = GetComponent<Animator>();
+        }
 
         private void Update()
         {
@@ -48,6 +55,7 @@ namespace GGW.game._00.Codes
             if (other.TryGetComponent(out IUseVentable useVent))
             {
                 _currentUser = useVent;
+                _animator.SetBool(IsIn, true);
             }
         }
 
@@ -56,6 +64,7 @@ namespace GGW.game._00.Codes
             if (other.TryGetComponent(out IUseVentable useVent) && _currentUser == useVent)
             {
                 _currentUser = null;
+                _animator.SetBool(IsIn, false);
             }
         }
 
