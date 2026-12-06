@@ -42,7 +42,6 @@ namespace NKY.Script.AStar.PathFind
             Vector2Int to,
             float playerRadius)
         {
-            Debug.Log($"{GetEdgeClearance(clearanceMap, from, to)}, {playerRadius}");
             return GetEdgeClearance(clearanceMap, from, to) >= playerRadius;
         }
     }
