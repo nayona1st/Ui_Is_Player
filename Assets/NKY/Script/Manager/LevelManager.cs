@@ -79,5 +79,7 @@ namespace NKY.Script.Manager
             Time.timeScale = 1f; // 일시정지 상태로 넘어가도 다음 씬이 멈추지 않게
             SceneManager.LoadScene(sceneName);
         }
+        
+        public void ExitGame() => Application.Quit();
     }
 }

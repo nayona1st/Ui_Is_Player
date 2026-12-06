@@ -1,20 +1,29 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class StageUI : MonoBehaviour, IPointerEnterHandler,IPointerExitHandler
+namespace GGW.game._00.Codes.Ui
 {
-    [SerializeField]private GameObject stageDescription;
-    private StageTypeHolder stageId;
-    
-
-    public void OnPointerEnter(PointerEventData eventData)
+    public class StageUI : MonoBehaviour, IPointerEnterHandler,IPointerExitHandler
     {
-        stageDescription.SetActive(true);
-    }
+        [SerializeField]private GameObject stageDescription;
+        private StageTypeHolder _stageHolder;
 
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        stageDescription.SetActive(false);
+        private void Start()
+        {
+            StageInfoSO stageID = GetComponent<StageTypeHolder>().StageInfo;
+            Image stageImage = GetComponentInChildren<Image>();
+            stageImage.sprite = stageID.stageImage;
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            stageDescription.SetActive(true);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            stageDescription.SetActive(false);
+        }
     }
 }

@@ -40,6 +40,9 @@ namespace GGW.game._00.Codes
                 Debug.Log(a.Message);
                 throw;
             }
+            DontDestroyOnLoad(gameObject);
+            DontDestroyOnLoad(settingPanel);
+            
         }
 
         private void Start()
