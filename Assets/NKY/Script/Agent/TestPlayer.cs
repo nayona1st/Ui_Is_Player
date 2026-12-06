@@ -45,6 +45,7 @@ namespace NKY.Script.Agent
 
         public void Slowed(float multiplier, float duration)
         {
+            MoveModule.StopMovement();
             float speed = MoveModule.MoveSpeed * (1 - multiplier);
             if (MoveModule.CurrentSpeed < speed)
                 return;

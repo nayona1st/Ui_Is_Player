@@ -1,5 +1,6 @@
 ﻿using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using GGW.game._00.Codes.Traps;
+using NKY.Script.Agent;
 using UnityEngine;
 
 namespace NKY.Script
