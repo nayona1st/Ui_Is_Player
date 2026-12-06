@@ -534,6 +534,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7985231966701734007, guid: dc642255e40241d4eba4f7ef7e46ef80, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8319696721099333788, guid: dc642255e40241d4eba4f7ef7e46ef80, type: 3}
       propertyPath: <StageInfo>k__BackingField
       value: 
