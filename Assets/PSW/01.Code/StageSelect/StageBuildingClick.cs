@@ -14,6 +14,8 @@ namespace PSW._01.Code.StageSelect
         [SerializeField, Min(1)] private int stageNumber = 1;
         [SerializeField] private StageInfoSO stageInfo;
 
+        public int StageNumber => stageInfo != null ? stageInfo.stageID : stageNumber;
+
         private void Awake()
         {
             GetComponent<Image>().alphaHitTestMinimumThreshold = HitAlphaThreshold;
@@ -24,9 +26,8 @@ namespace PSW._01.Code.StageSelect
             if (eventData.button != PointerEventData.InputButton.Left) return;
             if (IsDragClick(eventData)) return;
 
-            int number = stageInfo != null ? stageInfo.stageID : stageNumber;
             string description = stageInfo != null ? stageInfo.stageDescription : string.Empty;
-            tooltip.Show(number, description, eventData.position);
+            tooltip.Show(StageNumber, description, eventData.position);
         }
 
         public void OnDrag(PointerEventData eventData)
