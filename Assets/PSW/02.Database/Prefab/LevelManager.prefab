@@ -44,9 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dfe429f484743d6a71f2d68ee554d7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NKY.Script.Manager.LevelManager
-  menuScene: MainMenu
-  stageSelectScene: Select-Stage
-  endingScene: endingz
+  menuScene: 01.MainMenu
+  stageSelectScene: 02.Select-Stage
+  endingScene: 03.EndingScene
   stageScenes:
   - Stage 1
   - Stage 2

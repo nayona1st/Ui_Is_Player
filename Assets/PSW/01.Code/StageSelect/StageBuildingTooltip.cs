@@ -18,9 +18,11 @@ namespace PSW._01.Code.StageSelect
         [SerializeField] private TMP_Text stageName;
         [SerializeField] private TMP_Text stageDescription;
         [SerializeField] private Button startButton;
+        [SerializeField] private TMP_Text startButtonLabel;
 
         private CanvasGroup _group;
         private int _selectedStageNumber;
+        private bool _isEndingSelected;
 
         // Show()는 꺼진 상태(Awake 전)에서도 불리므로 캐싱하지 않고 바로 가져온다.
         private RectTransform Panel => (RectTransform)transform;
@@ -56,11 +58,30 @@ namespace PSW._01.Code.StageSelect
         public void Show(int number, string description, Vector2 screenPos)
         {
             _selectedStageNumber = number;
+            _isEndingSelected = false;
             startButton.interactable = CanLoadStage(number);
+            startButtonLabel.text = "시작하기";
 
             stageName.SetText("Stage {0}", number);
             stageDescription.text = description;
 
+            ShowPanel(screenPos);
+        }
+
+        public void ShowEnding(Vector2 screenPos)
+        {
+            _isEndingSelected = true;
+            var levelManager = LevelManager.Instance;
+            startButton.interactable = levelManager != null && levelManager.CanLoadEnding();
+            startButtonLabel.text = "이동하기";
+            stageName.text = "엔딩으로";
+            stageDescription.text = string.Empty;
+
+            ShowPanel(screenPos);
+        }
+
+        private void ShowPanel(Vector2 screenPos)
+        {
             PositionPanel(screenPos);
             gameObject.SetActive(true);
         }
@@ -71,7 +92,10 @@ namespace PSW._01.Code.StageSelect
             if (!startButton.interactable) return;
 
             startButton.interactable = false;
-            LevelManager.Instance.LoadStage(_selectedStageNumber - 1);
+            if (_isEndingSelected)
+                LevelManager.Instance.LoadEnding();
+            else
+                LevelManager.Instance.LoadStage(_selectedStageNumber - 1);
         }
 
         private static bool CanLoadStage(int number)

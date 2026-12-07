@@ -818,9 +818,9 @@ MonoBehaviour:
   blockData: {fileID: 11400000, guid: fd698b3cb26050145bed11556938771b, type: 2}
   whatIsBlock:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 320
   snapParticle: {fileID: 0}
-  _blocks:
+  blocks:
   - {fileID: 556634677}
   - {fileID: 728897042}
   - {fileID: 662692703}
@@ -2479,9 +2479,9 @@ MonoBehaviour:
   blockData: {fileID: 11400000, guid: fd698b3cb26050145bed11556938771b, type: 2}
   whatIsBlock:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 320
   snapParticle: {fileID: 0}
-  _blocks:
+  blocks:
   - {fileID: 1979906713}
   - {fileID: 335741023}
   - {fileID: 335574873}

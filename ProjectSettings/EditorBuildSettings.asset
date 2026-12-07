@@ -6,13 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/GGW/game/01.Scene/MainMenu.unity
-    guid: 92156d86dc3d26549be77667f3a37d50
-  - enabled: 1
-    path: Assets/ALL/!Scene/MainMenu.unity
+    path: Assets/ALL/!Scene/01.MainMenu.unity
     guid: eb2d17dc0f9325946b91b25b51ad2795
   - enabled: 1
-    path: Assets/ALL/!Scene/Select-Stage.unity
+    path: Assets/ALL/!Scene/02.Select-Stage.unity
     guid: 99953bcee45c15b4abe14ad664ebd857
   - enabled: 1
     path: Assets/ALL/!Scene/Stage/Stage 1.unity
@@ -50,6 +47,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/ALL/!Scene/Stage/Stage 12.unity
     guid: a9ae5290d0475c74288498eae7e05cdf
+  - enabled: 1
+    path: Assets/ALL/!Scene/03.EndingScene.unity
+    guid: d48cbbd4f30d310469a763cca434d2a2
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

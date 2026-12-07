@@ -78,6 +78,10 @@ namespace GGW.game._00.Codes.CCTV
                 Vector2 direction = UtilsClass.GetVectorFromAngle(transform.eulerAngles.z + angle).normalized;
                 
                 RaycastHit2D hit = Physics2D.Raycast(origin, direction, viewDistance, fovLayer);
+
+                // 숨어 있는 대상은 시야를 막지도, 감지되지도 않는다. 뒤의 장애물까지 다시 쏜다.
+                if (hit.collider != null && IsHiddenTarget(hit.collider))
+                    hit = Physics2D.Raycast(origin, direction, viewDistance, obstacleLayer);
                 
                 bool hitSomething = hit.collider != null;
                 
@@ -124,6 +128,12 @@ namespace GGW.game._00.Codes.CCTV
             mesh.triangles = triangles;
             mesh.uv = uv;
         
+        }
+
+        private static bool IsHiddenTarget(Collider2D col)
+        {
+            var hideable = col.GetComponentInParent<IHideable>();
+            return hideable != null && hideable.IsHidden;
         }
     }
 }
