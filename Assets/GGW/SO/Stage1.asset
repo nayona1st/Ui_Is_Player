@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d4a9154273627e4ca54dd4fb7a71a99, type: 3}
   m_Name: Stage1
   m_EditorClassIdentifier: Assembly-CSharp::StageInfoSO
-  stageImage: {fileID: 5616464460766653463, guid: e31518740665b754c932351718d38185, type: 3}
+  stageImage: {fileID: 8072632175002676225, guid: 23f3c8f43f1d6d54bbf146c353e71a84, type: 3}
   stageID: 1
   stageDescription: "\uC2A4\uD14C\uC774\uC9C0 1\uC740 \uAC00\uC815\uC9D1\uC5D0\uC11C
     \uADC0\uC911\uD488 \uD6D4\uCE58\uAE30\n\uD6D4\uCE60 \uC218 \uC5C6\uB2E4\uBA74

@@ -4,10 +4,11 @@ using UnityEngine.UI;
 
 namespace GGW.game._00.Codes.Ui
 {
-    public class StageUI : MonoBehaviour, IPointerEnterHandler,IPointerExitHandler
+    public class StageUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        [SerializeField]private GameObject stageDescription;
-        private StageTypeHolder _stageHolder;
+        [SerializeField] private GameObject stageDescription;
+       
+        
 
         private void Start()
         {
@@ -19,8 +20,9 @@ namespace GGW.game._00.Codes.Ui
         public void OnPointerEnter(PointerEventData eventData)
         {
             stageDescription.SetActive(true);
+            
         }
-
+        
         public void OnPointerExit(PointerEventData eventData)
         {
             stageDescription.SetActive(false);
