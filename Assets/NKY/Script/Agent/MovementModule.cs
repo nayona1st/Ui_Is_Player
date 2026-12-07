@@ -42,6 +42,7 @@ namespace NKY.Script.Agent
         public float CurrentSpeed { get; private set; }
         public MovementState State { get; private set; }
 
+        public bool IsGameStopped { get; private set; }
         public bool IsMoving => _isMoving;
         public event Action OnDestinationReached;
         public event Action OnPathFailed;
@@ -61,6 +62,18 @@ namespace NKY.Script.Agent
             CurrentSpeed = MoveSpeed;
         }
 
+        public void GameStop()
+        {
+            IsGameStopped = true;
+            StopMovement();
+        }
+
+        public void GameStart()
+        {
+            IsGameStopped = false;
+            StopMovement();
+        }
+
         private void Start()
         {
             if (_gridManager == null)
@@ -74,7 +87,7 @@ namespace NKY.Script.Agent
 
         private void FixedUpdate()
         {
-            if (!_isMoving || _currentPath == null ||
+            if (!_isMoving || !IsGameStopped || _currentPath == null ||
                 _currentPathIndex >= _currentPath.Count)
                 return;
 
