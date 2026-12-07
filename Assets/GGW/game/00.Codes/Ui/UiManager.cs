@@ -94,7 +94,7 @@ namespace GGW.game._00.Codes
 
         private void Update()
         {
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Time.timeScale > 0f && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 OnOffPanel();
             }

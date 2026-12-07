@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NKY.Script.Agent;
 using PSW._01.Code.BlockSystem;
@@ -12,6 +13,7 @@ namespace PSW._01.Code.MapSystem
     public sealed class MinimapBlockEditor : MonoBehaviour
     {
         private static readonly List<MinimapBlockEditor> ActiveMinimaps = new();
+        internal static event Action<Scene> EditingChanged;
 
         [SerializeField] private BlockController blockController;
         [SerializeField] private Player player;
@@ -50,32 +52,52 @@ namespace PSW._01.Code.MapSystem
         {
             ActiveMinimaps.Remove(this);
             _button.onClick.RemoveListener(Open);
-            _opening = false;
-            _progress = 0f;
+            SetTransition(false, 0f);
             ApplyProgress();
         }
 
         private bool Editing => _opening || _progress > 0f;
 
+        private void SetTransition(bool opening, float progress)
+        {
+            bool wasEditing = Editing;
+            _opening = opening;
+            _progress = progress;
+            if (Editing != wasEditing)
+                EditingChanged?.Invoke(gameObject.scene);
+        }
+
         private void Open()
         {
+            if (Time.timeScale == 0f) return;
+
             if (!_opening && player != null)
             {
                 var movement = player.GetModule<MovementModule>();
                 if (movement != null) movement.StopMovement();
             }
-            _opening = true;
+            SetTransition(true, _progress);
         }
 
         private void Update()
         {
+            if (Time.timeScale == 0f)
+            {
+                if (Editing)
+                {
+                    SetTransition(false, 0f);
+                    ApplyProgress();
+                }
+                return;
+            }
+
             var keyboard = Keyboard.current;
             if (keyboard != null)
             {
-                if (keyboard.escapeKey.wasPressedThisFrame) _opening = false;
+                if (keyboard.escapeKey.wasPressedThisFrame) SetTransition(false, _progress);
                 else if (keyboard.mKey.wasPressedThisFrame)
                 {
-                    if (_opening) _opening = false;
+                    if (_opening) SetTransition(false, _progress);
                     else Open();
                 }
             }
@@ -83,7 +105,7 @@ namespace PSW._01.Code.MapSystem
             float target = _opening ? 1f : 0f;
             if (_progress == target) return;
 
-            _progress = Mathf.MoveTowards(_progress, target, Time.unscaledDeltaTime / duration);
+            SetTransition(_opening, Mathf.MoveTowards(_progress, target, Time.unscaledDeltaTime / duration));
             ApplyProgress();
         }
 

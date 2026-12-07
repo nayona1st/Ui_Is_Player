@@ -3,8 +3,10 @@ using _LumenLib.SoundSystem.Runtime;
 using DG.Tweening;
 using GGW.game._00.Codes.Traps;
 using NKY.Script.BT;
+using PSW._01.Code.MapSystem;
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace NKY.Script.Agent
 {
@@ -19,13 +21,13 @@ namespace NKY.Script.Agent
         public BehaviorGraphAgent BehaviorAgent {get; private set;}
         
         private BlackboardVariable<ChangeStateEvent> _changeEvent;
+        private bool _behaviorEnabledBeforePause;
+        private float _animationSpeedBeforePause;
 
         protected override void Awake()
         {
             base.Awake();
             BehaviorAgent = GetComponent<BehaviorGraphAgent>();
-            
-            AlarmEvent.AddListener<AlarmEvent>(Listen);
             
             BehaviorAgent.BlackboardReference.GetVariable(
                 "ChangeEvent",
@@ -33,8 +35,47 @@ namespace NKY.Script.Agent
             );
         }
 
+        private void OnEnable()
+        {
+            AlarmEvent.AddListener<AlarmEvent>(Listen);
+            MinimapBlockEditor.EditingChanged += HandleMinimapChanged;
+            HandleMinimapChanged(gameObject.scene);
+        }
+
+        private void OnDisable()
+        {
+            MinimapBlockEditor.EditingChanged -= HandleMinimapChanged;
+            AlarmEvent.RemoveListener<AlarmEvent>(Listen);
+            SetMinimapPaused(false);
+        }
+
+        private void HandleMinimapChanged(Scene scene)
+        {
+            if (scene == gameObject.scene)
+                SetMinimapPaused(MinimapBlockEditor.IsEditing(scene));
+        }
+
+        private void SetMinimapPaused(bool paused)
+        {
+            if (MoveModule.IsPaused == paused) return;
+            MoveModule.SetPaused(paused);
+            if (paused)
+            {
+                _behaviorEnabledBeforePause = BehaviorAgent.enabled;
+                _animationSpeedBeforePause = AnimModule.AnimCompo.speed;
+                BehaviorAgent.enabled = false;
+                AnimModule.AnimCompo.speed = 0f;
+            }
+            else
+            {
+                BehaviorAgent.enabled = _behaviorEnabledBeforePause;
+                AnimModule.AnimCompo.speed = _animationSpeedBeforePause;
+            }
+        }
+
         public void Listen(AlarmEvent evt)
         {
+            if (MoveModule.IsPaused) return;
             BehaviorAgent.GetVariable("State",  out BlackboardVariable<PoliceState> state);
             if(state.Value == PoliceState.CATCH || state.Value == PoliceState.CHASE)
                 return;
@@ -46,7 +87,7 @@ namespace NKY.Script.Agent
 
         public void Slowed(float speedMultiplier, float duration)
         {
-            MoveModule.StopMovement();
+            if (!MoveModule.IsPaused) MoveModule.StopMovement();
             float speed = MoveModule.MoveSpeed * (1 - speedMultiplier);
             if (MoveModule.CurrentSpeed < speed)
                 return;

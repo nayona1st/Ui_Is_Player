@@ -14,7 +14,7 @@ namespace PSW._01.Code.MapSystem
 
         private void Update()
         {
-            if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame ||
+            if (Time.timeScale == 0f || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame ||
                 MinimapBlockEditor.IsEditing(gameObject.scene)) return;
 
             if (_occupied)

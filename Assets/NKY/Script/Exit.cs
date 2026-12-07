@@ -1,6 +1,5 @@
 ﻿using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using GGW.game._00.Codes.Traps;
-using NKY.Script.Manager;
 using UnityEngine;
 
 namespace NKY.Script
@@ -30,12 +29,11 @@ namespace NKY.Script
 
         public override bool OnTrapped(GameObject target)
         {
-            if (!_hasGem || !LevelManager.TryReturnToStageSelect())
+            if (!_hasGem || exitEvent == null)
                 return false;
 
             _hasGem = false;
-            if (exitEvent != null)
-                exitEvent.RaiseEvent(new ExitEvent());
+            exitEvent.RaiseEvent(new ExitEvent());
             return true;
         }
 

@@ -31,6 +31,8 @@ namespace NKY.Script.Agent
 
         private void Update()
         {
+            if (Time.timeScale == 0f) return;
+
             var mouse = Mouse.current;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame &&
                 !MinimapBlockEditor.BlocksPlayerClick(gameObject.scene, mouse.position.ReadValue()))

@@ -31,6 +31,7 @@ namespace NKY.Script.Agent
         private Collider2D _agentCollider;
         private Transform _ownerTrm;
         private Rigidbody2D _ownerRb;
+        private RigidbodyConstraints2D _constraintsBeforePause;
         private float _cachedRadius;
         private GraphAStar _aStar;
         private List<IPathNode> _currentPath = new();
@@ -43,6 +44,7 @@ namespace NKY.Script.Agent
         public MovementState State { get; private set; }
 
         public bool IsMoving => _isMoving;
+        public bool IsPaused { get; private set; }
         public event Action OnDestinationReached;
         public event Action OnPathFailed;
         
@@ -131,6 +133,9 @@ namespace NKY.Script.Agent
                 _gridManager.Grid == null)
                 return false;
 
+            // While paused, keep the destination and calculate its path when movement resumes.
+            if (IsPaused) return true;
+
             if (_aStar == null)
                 _aStar = new GraphAStar(_gridManager.GraphProvider);
 
@@ -216,6 +221,25 @@ namespace NKY.Script.Agent
 
             _hasDestination = false;
             State = MovementState.Idle;
+        }
+
+        public void SetPaused(bool paused)
+        {
+            if (IsPaused == paused) return;
+            IsPaused = paused;
+
+            if (paused)
+            {
+                StopPathOnly();
+                _ownerRb.angularVelocity = 0f;
+                _constraintsBeforePause = _ownerRb.constraints;
+                _ownerRb.constraints = RigidbodyConstraints2D.FreezeAll;
+            }
+            else
+            {
+                _ownerRb.constraints = _constraintsBeforePause;
+                if (_hasDestination) RefreshDestination();
+            }
         }
         
         private void MoveAlongPath()
