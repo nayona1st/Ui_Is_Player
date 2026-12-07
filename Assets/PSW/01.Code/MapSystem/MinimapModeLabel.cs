@@ -5,24 +5,34 @@ using UnityEngine.SceneManagement;
 namespace PSW._01.Code.MapSystem
 {
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public sealed class MinimapModeLabel : MonoBehaviour
+    public class MinimapModeLabel : MonoBehaviour
     {
+        private const string EditModeText = "편집 모드";
+        private const string DefaultModeText = "기본 모드";
+
         private TextMeshProUGUI _label;
 
-        private void Awake() => _label = GetComponent<TextMeshProUGUI>();
+        private void Awake()
+        {
+            _label = GetComponent<TextMeshProUGUI>();
+        }
 
         private void OnEnable()
         {
-            MinimapBlockEditor.EditingChanged += Refresh;
-            Refresh(gameObject.scene);
+            MinimapBlockEditor.EditingChanged += HandleEditingChanged;
+            HandleEditingChanged(gameObject.scene);
         }
 
-        private void OnDisable() => MinimapBlockEditor.EditingChanged -= Refresh;
-
-        private void Refresh(Scene scene)
+        private void OnDisable()
         {
-            if (scene == gameObject.scene)
-                _label.text = MinimapBlockEditor.IsEditing(scene) ? "편집 모드" : "기본 모드";
+            MinimapBlockEditor.EditingChanged -= HandleEditingChanged;
+        }
+
+        private void HandleEditingChanged(Scene scene)
+        {
+            if (scene != gameObject.scene) return;
+
+            _label.text = MinimapBlockEditor.IsEditing(scene) ? EditModeText : DefaultModeText;
         }
     }
 }

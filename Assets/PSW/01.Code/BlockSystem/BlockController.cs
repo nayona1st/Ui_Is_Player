@@ -18,9 +18,13 @@ namespace PSW._01.Code.BlockSystem
         private readonly List<Collider2D> _hits = new();
         private BlockShape _selectedWall;
 
+        // 선택한 벽이 이동 벽인지 회전 벽인지 몰라도 AbstractWall로 똑같이 다룬다.
+        private AbstractWall SelectedWall => _selectedWall != null ? _selectedWall.Wall : null;
+
         private void OnEnable()
         {
             input.SetEnable();
+
             input.OnMouseDown += HandleMouseDown;
             input.OnMouseUp += HandleMouseUp;
             input.OnRotateInput += HandleRotate;
@@ -31,61 +35,79 @@ namespace PSW._01.Code.BlockSystem
             input.OnMouseDown -= HandleMouseDown;
             input.OnMouseUp -= HandleMouseUp;
             input.OnRotateInput -= HandleRotate;
+
             input.SetDisable();
             ClearSelection();
         }
 
         private void Update()
         {
-            if (_selectedWall != null && _selectedWall.Movement != null && _selectedWall.Movement.IsDragging)
-                _selectedWall.Movement.Drag(MouseClass.GetScreenToWorldPos());
+            if (SelectedWall != null && SelectedWall.IsDragging)
+                SelectedWall.Drag(MouseClass.GetScreenToWorldPos());
         }
 
         private void HandleMouseDown()
         {
             ClearSelection();
-            Vector2 pointer = MouseClass.GetScreenToWorldPos();
-            var filter = new ContactFilter2D { useTriggers = true, useLayerMask = true, layerMask = whatIsBlock };
-            Physics2D.SyncTransforms();
-            Physics2D.OverlapPoint(pointer, filter, _hits);
-            foreach (var hit in _hits)
-            {
-                var cell = hit.GetComponentInParent<BlockCell>();
-                if (cell == null) continue;
-                var wall = cell.GetComponentInParent<BlockShape>();
-                if (wall == null || !wall.isActiveAndEnabled || !wall.ContainsCell(cell)) continue;
 
-                _selectedWall = wall;
-                wall.Movement?.BeginDrag(pointer);
-                ServiceLocator.Get<IAudioService>()?.PlaySfx(selectSound, 1);
-                return;
-            }
+            Vector2 pointer = MouseClass.GetScreenToWorldPos();
+            if (!TryFindWall(pointer, out BlockShape wall)) return;
+
+            _selectedWall = wall;
+            SelectedWall?.BeginDrag(pointer);
+            ServiceLocator.Get<IAudioService>()?.PlaySfx(selectSound, 1);
         }
 
         private void HandleMouseUp()
         {
-            if (_selectedWall == null || _selectedWall.Movement == null) return;
-            if (_selectedWall.Movement.EndDrag(MouseClass.GetScreenToWorldPos()))
-                NotifyMapChanged();
-            ClearSelection();
-        }
+            if (SelectedWall == null) return;
 
-        private void ClearSelection()
-        {
-            if (_selectedWall != null) _selectedWall.Movement?.CancelDrag();
-            _selectedWall = null;
+            if (SelectedWall.EndDrag(MouseClass.GetScreenToWorldPos()))
+                NotifyMapChanged();
+
+            ClearSelection();
         }
 
         private void HandleRotate(int direction)
         {
-            if (_selectedWall == null || !_selectedWall.isActiveAndEnabled || _selectedWall.Rotation == null) return;
-            if (_selectedWall.Rotation.TryRotate(direction))
+            if (SelectedWall == null || !_selectedWall.isActiveAndEnabled) return;
+
+            if (SelectedWall.TryRotate(direction))
                 NotifyMapChanged();
+        }
+
+        private bool TryFindWall(Vector2 pointer, out BlockShape wall)
+        {
+            var filter = new ContactFilter2D { useTriggers = true, useLayerMask = true, layerMask = whatIsBlock };
+
+            Physics2D.SyncTransforms();
+            Physics2D.OverlapPoint(pointer, filter, _hits);
+
+            foreach (var hit in _hits)
+            {
+                var cell = hit.GetComponentInParent<BlockCell>();
+                if (cell == null) continue;
+
+                wall = cell.GetComponentInParent<BlockShape>();
+                if (wall != null && wall.isActiveAndEnabled && wall.ContainsCell(cell))
+                    return true;
+            }
+
+            wall = null;
+            return false;
+        }
+
+        private void ClearSelection()
+        {
+            SelectedWall?.Cancel();
+
+            _selectedWall = null;
         }
 
         private void NotifyMapChanged()
         {
-            if (evtChannel != null) evtChannel.RaiseEvent(BakeMapEvent.Instance);
+            if (evtChannel != null)
+                evtChannel.RaiseEvent(BakeMapEvent.Instance);
         }
     }
 }

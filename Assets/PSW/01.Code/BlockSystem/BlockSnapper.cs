@@ -11,7 +11,6 @@ namespace PSW._01.Code.BlockSystem
         private void Awake()
         {
             _grid = GetComponent<Grid>();
-
             ServiceLocator.Register<BlockSnapper>(this);
         }
 
@@ -30,18 +29,19 @@ namespace PSW._01.Code.BlockSystem
             return _grid.GetCellCenterWorld(cell);
         }
 
+        public Vector2 GetCellSize()
+        {
+            if (_grid == null)
+                _grid = GetComponent<Grid>();
+
+            return _grid.cellSize;
+        }
+
         public void Snap(Transform target)
         {
             Vector3 center = GetCenter(GetCell(target.position));
             center.z = target.position.z;
             target.position = center;
-        }
-
-        public Vector2 GetCellSize()
-        {
-            if (_grid == null) _grid = GetComponent<Grid>();
-
-            return _grid.cellSize;
         }
     }
 }

@@ -11,33 +11,38 @@ namespace PSW._01.Code.BlockSystem.Editor
     [CanEditMultipleObjects]
     public class BlockShapeEditor : UnityEditor.Editor
     {
+        private const string ScriptPropName = "m_Script";
+        private const string WallTypePropName = "wallType";
+        private const string MovementAxisPropName = "movementAxis";
+        private const string PivotPropName = "pivotCoordinate";
         private const string BlockDataPropName = "blockData";
         private const string WhatIsBlockPropName = "whatIsBlock";
         private const string SnapParticlePropName = "snapParticle";
         private const string InitCellUndoName = "Init Cell";
 
-        private SerializedProperty _blockDataProp;
         private SerializedProperty _wallTypeProp;
         private SerializedProperty _movementAxisProp;
         private SerializedProperty _pivotProp;
-        private BlockSnapper _inspectorSnapper;
+        private SerializedProperty _blockDataProp;
         private SerializedProperty _snapParticleProp;
+
+        private BlockSnapper _inspectorSnapper;
         private Button _initCellButton;
         private HelpBox _missingDataHelpBox;
 
         public override VisualElement CreateInspectorGUI()
         {
+            _wallTypeProp = serializedObject.FindProperty(WallTypePropName);
+            _movementAxisProp = serializedObject.FindProperty(MovementAxisPropName);
+            _pivotProp = serializedObject.FindProperty(PivotPropName);
             _blockDataProp = serializedObject.FindProperty(BlockDataPropName);
-            _wallTypeProp = serializedObject.FindProperty("wallType");
-            _movementAxisProp = serializedObject.FindProperty("movementAxis");
-            _pivotProp = serializedObject.FindProperty("pivotCoordinate");
-            _inspectorSnapper = Object.FindFirstObjectByType<BlockSnapper>(FindObjectsInactive.Include);
             _snapParticleProp = serializedObject.FindProperty(SnapParticlePropName);
+            _inspectorSnapper = Object.FindFirstObjectByType<BlockSnapper>(FindObjectsInactive.Include);
 
             var root = new VisualElement();
 
-            // Script field (read-only)
-            var scriptField = new PropertyField(serializedObject.FindProperty("m_Script"));
+            // 스크립트 필드 (읽기 전용)
+            var scriptField = new PropertyField(serializedObject.FindProperty(ScriptPropName));
             scriptField.SetEnabled(false);
             root.Add(scriptField);
             root.Add(new PropertyField(_wallTypeProp, "Wall Type"));
@@ -58,7 +63,7 @@ namespace PSW._01.Code.BlockSystem.Editor
                 tooltip = "벽의 경로를 막는 Collider2D 레이어입니다. 해당 레이어의 트리거도 검사합니다."
             });
 
-            // -- Particle --
+            // ── Particle ──
             root.Add(CreateHeader("Particle"));
             root.Add(new PropertyField(_snapParticleProp, "Snap Particle")
             {
@@ -105,6 +110,7 @@ namespace PSW._01.Code.BlockSystem.Editor
         {
             serializedObject.UpdateIfRequiredOrScript();
             if (_wallTypeProp.hasMultipleDifferentValues) return;
+
             if (_wallTypeProp.enumValueIndex == (int)WallType.Moving)
             {
                 EditorGUILayout.PropertyField(_movementAxisProp);
@@ -115,11 +121,15 @@ namespace PSW._01.Code.BlockSystem.Editor
             Vector2 cellSize = _inspectorSnapper != null ? _inspectorSnapper.GetCellSize() : Vector2.one;
             var choices = GetPivotChoices((BlockShape)target, cellSize);
             for (int i = 1; i < targets.Length; i++)
+            {
                 choices.IntersectWith(GetPivotChoices((BlockShape)targets[i], cellSize));
+            }
+
 
             var coordinates = new List<Vector2Int>(choices);
             coordinates.Sort((a, b) => a.y == b.y ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
             int current = coordinates.IndexOf(_pivotProp.vector2IntValue);
+
             var rect = EditorGUILayout.GetControlRect();
             var label = EditorGUI.BeginProperty(rect, new GUIContent("Pivot Cell"), _pivotProp);
             using (new EditorGUI.DisabledScope(coordinates.Count == 0))
@@ -144,14 +154,19 @@ namespace PSW._01.Code.BlockSystem.Editor
         {
             var choices = new HashSet<Vector2Int>();
             foreach (var placed in shape.GetPlacedPivotCells(cellSize))
+            {
                 choices.Add(placed.coordinate);
+            }
 
             if (shape.BuildsCellsFromData)
             {
                 foreach (var entry in shape.BlockData.cells)
+                {
                     if (entry.cellPrefab != null && entry.cellPrefab.TryGetComponent<Collider2D>(out _))
                         choices.Add(Vector2Int.RoundToInt(entry.cellPos));
+                }
             }
+
             return choices;
         }
 
@@ -210,7 +225,7 @@ namespace PSW._01.Code.BlockSystem.Editor
         {
             if (EditorUtility.IsPersistent(shape))
             {
-                Debug.LogWarning("Open the prefab in Prefab Mode to initialize its cells.", shape);
+                Debug.LogWarning("프리팹 모드에서 프리팹을 열어야 셀을 초기화할 수 있습니다.", shape);
                 return;
             }
 
@@ -266,7 +281,7 @@ namespace PSW._01.Code.BlockSystem.Editor
                     PrefabUtility.GetOutermostPrefabInstanceRoot(oldCell) != prefabRoot ||
                     PrefabUtility.IsAddedGameObjectOverride(oldCell)) continue;
 
-                Debug.LogWarning("Rebuild inherited cells on their source prefab in Prefab Mode.", shape);
+                Debug.LogWarning("상속받은 셀은 원본 프리팹을 프리팹 모드에서 열어 다시 만들어야 합니다.", shape);
                 return false;
             }
 

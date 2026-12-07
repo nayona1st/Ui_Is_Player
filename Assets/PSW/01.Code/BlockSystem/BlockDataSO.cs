@@ -10,7 +10,7 @@ namespace PSW._01.Code.BlockSystem
         public BlockCell cellPrefab;
         public Sprite rotatingWallSprite;
     }
-    
+
     [CreateAssetMenu(fileName = "BlockData", menuName = "SO/Block Data", order = 0)]
     public class BlockDataSO : ScriptableObject
     {

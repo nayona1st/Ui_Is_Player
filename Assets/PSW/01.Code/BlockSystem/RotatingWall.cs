@@ -3,49 +3,45 @@ using UnityEngine;
 
 namespace PSW._01.Code.BlockSystem
 {
-    internal sealed class RotatingWall
+    public class RotatingWall : AbstractWall
     {
-        private readonly BlockShape _wall;
+        private const float RotateAngle = 90f;
+
         private readonly List<Collider2D> _hits = new();
 
-        internal RotatingWall(BlockShape wall)
+        public RotatingWall(BlockShape wall) : base(wall)
         {
-            _wall = wall;
         }
 
-        internal bool TryRotate(int direction)
+        public override bool TryRotate(int direction)
         {
             if (direction != 1 && direction != -1) return false;
-            var pivotCell = _wall.GetRotationPivot();
+
+            BlockCell pivotCell = _wall.GetRotationPivot();
             if (pivotCell == null || !pivotCell.isActiveAndEnabled) return false;
 
-            var wallTransform = _wall.transform;
-            wallTransform.GetPositionAndRotation(out var startPosition, out var startRotation);
-            wallTransform.RotateAround(pivotCell.transform.position, Vector3.forward, direction * 90f);
-            _wall.Snapper.Snap(wallTransform);
-            Physics2D.SyncTransforms();
-            if (OverlapsObstacleAtDestination())
-            {
-                wallTransform.SetPositionAndRotation(startPosition, startRotation);
-                Physics2D.SyncTransforms();
-                return false;
-            }
+            SaveStartPose();
+            _wall.transform.RotateAround(pivotCell.transform.position, Vector3.forward, direction * RotateAngle);
 
-            _wall.FinishSnap();
-            return true;
+            // 회전한 자리에 장애물이 있으면 원래대로 되돌린다.
+            return TryPlaceAtDestination();
         }
 
-        private bool OverlapsObstacleAtDestination()
+        protected override bool CanPlaceAtDestination()
         {
             foreach (var cell in _wall.Cells)
             {
-                if (!cell.TryGetFootprint(out var center, out var size, out float angle)) continue;
-                Vector2 innerSize = size - Vector2.one * (2f * BlockCell.GetQueryInset(size));
-                Physics2D.OverlapBox(center, innerSize, angle, _wall.ObstacleFilter, _hits);
+                if (!cell.TryGetFootprint(out Vector2 center, out Vector2 size, out float angle)) continue;
+
+                Physics2D.OverlapBox(center, GetInnerSize(size), angle, _wall.ObstacleFilter, _hits);
+
                 foreach (var hit in _hits)
-                    if (_wall.IsObstacle(hit)) return true;
+                {
+                    if (_wall.IsObstacle(hit)) return false;
+                }
             }
-            return false;
+
+            return true;
         }
     }
 }
