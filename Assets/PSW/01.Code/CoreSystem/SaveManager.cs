@@ -16,12 +16,26 @@ namespace PSW._01.Code.CoreSystem
         // 지금 게임에서 클리어한 스테이지 번호 (저장 버튼을 눌러야 파일에 기록된다)
         private static readonly HashSet<int> ClearedStages = new();
 
+        // 클리어 기록이 바뀌었을 때(클리어, 불러오기) 알린다.
+        public static event Action OnClearDataChanged;
+
         public static string SavePath => Path.Combine(Application.persistentDataPath, SaveFileName);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Initialize()
         {
             ClearedStages.Clear();
+            OnClearDataChanged = null;
+        }
+
+        // 게임을 시작할 때(첫 씬이 열리기 전) 저장 파일을 자동으로 불러온다.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void LoadOnGameStart()
+        {
+            // 처음 실행해서 아직 저장 파일이 없으면 경고 없이 넘어간다.
+            if (!File.Exists(SavePath)) return;
+
+            LoadFromFile();
         }
 
         public static bool IsStageCleared(int stageId)
@@ -29,11 +43,20 @@ namespace PSW._01.Code.CoreSystem
             return ClearedStages.Contains(stageId);
         }
 
+        // 다음에 깰 차례인 스테이지인지 (1스테이지이거나 바로 앞 스테이지를 깼으면 도전할 수 있다)
+        public static bool IsNextStage(int stageId)
+        {
+            if (stageId <= 0 || IsStageCleared(stageId)) return false;
+
+            return stageId == 1 || IsStageCleared(stageId - 1);
+        }
+
         public static void RecordStageClear(string sceneName)
         {
             if (!TryGetStageId(sceneName, out int stageId)) return;
 
-            ClearedStages.Add(stageId);
+            if (ClearedStages.Add(stageId))
+                OnClearDataChanged?.Invoke();
         }
 
         // 현재 클리어 기록을 .txt 파일에 저장한다.
@@ -105,6 +128,7 @@ namespace PSW._01.Code.CoreSystem
             }
 
             Debug.Log($"[SaveManager] 스테이지 {ClearedStages.Count}개의 클리어 기록을 불러왔습니다.");
+            OnClearDataChanged?.Invoke();
             return true;
         }
 
