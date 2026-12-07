@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace PSW._01.Code.MapSystem
 {
-    public sealed class StageHidingSpot : MonoBehaviour
+    public class StageHidingSpot : MonoBehaviour
     {
         [SerializeField] private Player player;
         [SerializeField] private SpriteRenderer visual;
@@ -14,17 +14,37 @@ namespace PSW._01.Code.MapSystem
 
         private void Update()
         {
-            if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame ||
-                MinimapBlockEditor.IsEditing(gameObject.scene)) return;
+            if (!IsInteractPressed()) return;
 
             if (_occupied)
-            {
                 Leave();
-                return;
-            }
+            else
+                TryEnter();
+        }
 
-            if (player == null || !player.isActiveAndEnabled || visual == null ||
-                Vector2.Distance(player.transform.position, transform.position) > interactRange) return;
+        private void OnDisable()
+        {
+            if (_occupied)
+                Leave();
+        }
+
+        private bool IsInteractPressed()
+        {
+            if (Time.timeScale == 0f || MinimapBlockEditor.IsEditing(gameObject.scene)) return false;
+
+            return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+        }
+
+        private bool IsPlayerInRange()
+        {
+            if (player == null || !player.isActiveAndEnabled || visual == null) return false;
+
+            return Vector2.Distance(player.transform.position, transform.position) <= interactRange;
+        }
+
+        private void TryEnter()
+        {
+            if (!IsPlayerInRange()) return;
 
             var movement = player.GetModule<MovementModule>();
             if (movement == null) return;
@@ -35,16 +55,15 @@ namespace PSW._01.Code.MapSystem
             _occupied = true;
         }
 
-        private void OnDisable()
-        {
-            if (_occupied) Leave();
-        }
-
         private void Leave()
         {
             _occupied = false;
-            if (visual != null) visual.forceRenderingOff = false;
-            if (player != null) player.enabled = true;
+
+            if (visual != null)
+                visual.forceRenderingOff = false;
+
+            if (player != null)
+                player.enabled = true;
         }
     }
 }

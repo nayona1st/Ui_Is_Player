@@ -313,7 +313,7 @@ GameObject:
   - component: {fileID: 9151168293662458159}
   - component: {fileID: 8791541762927014856}
   - component: {fileID: 6549496993734919770}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rotating Wall Corner
   m_TagString: Untagged
   m_Icon: {fileID: 0}

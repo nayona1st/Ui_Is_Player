@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 6636647692509633280}
   - component: {fileID: 3362863393020216240}
   - component: {fileID: 6767537148291540040}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Moving Wall Single
   m_TagString: Untagged
   m_Icon: {fileID: 0}

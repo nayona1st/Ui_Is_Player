@@ -31,6 +31,7 @@ namespace NKY.Script.Agent
         private Collider2D _agentCollider;
         private Transform _ownerTrm;
         private Rigidbody2D _ownerRb;
+        private RigidbodyConstraints2D _constraintsBeforePause;
         private float _cachedRadius;
         private GraphAStar _aStar;
         private List<IPathNode> _currentPath = new();
@@ -42,6 +43,7 @@ namespace NKY.Script.Agent
         public float CurrentSpeed { get; private set; }
         public MovementState State { get; private set; }
 
+        public bool IsGameStopped { get; private set; }
         public bool IsMoving => _isMoving;
         public event Action OnDestinationReached;
         public event Action OnPathFailed;
@@ -61,6 +63,31 @@ namespace NKY.Script.Agent
             CurrentSpeed = MoveSpeed;
         }
 
+        public void GameStop()
+        {
+            GameStop(keepDestination: false);
+        }
+
+        public void GameStop(bool keepDestination)
+        {
+            if (IsGameStopped) return;
+            IsGameStopped = true;
+            if (keepDestination) StopPathOnly();
+            else StopMovement();
+
+            _ownerRb.angularVelocity = 0f;
+            _constraintsBeforePause = _ownerRb.constraints;
+            _ownerRb.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+
+        public void GameStart()
+        {
+            if (!IsGameStopped) return;
+            IsGameStopped = false;
+            _ownerRb.constraints = _constraintsBeforePause;
+            if (_hasDestination) RefreshDestination();
+        }
+
         private void Start()
         {
             if (_gridManager == null)
@@ -74,7 +101,7 @@ namespace NKY.Script.Agent
 
         private void FixedUpdate()
         {
-            if (!_isMoving || _currentPath == null ||
+            if (IsGameStopped || !_isMoving || _currentPath == null ||
                 _currentPathIndex >= _currentPath.Count)
                 return;
 
@@ -130,6 +157,9 @@ namespace NKY.Script.Agent
             if (!_hasDestination || _gridManager == null ||
                 _gridManager.Grid == null)
                 return false;
+
+            // While paused, keep the destination and calculate its path when movement resumes.
+            if (IsGameStopped) return true;
 
             if (_aStar == null)
                 _aStar = new GraphAStar(_gridManager.GraphProvider);
@@ -217,7 +247,7 @@ namespace NKY.Script.Agent
             _hasDestination = false;
             State = MovementState.Idle;
         }
-        
+
         private void MoveAlongPath()
         {
             Vector2 targetWorldPos = _currentPath[_currentPathIndex].WorldPosition;

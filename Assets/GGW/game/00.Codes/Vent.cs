@@ -26,7 +26,7 @@ namespace GGW.game._00.Codes
 
         private void Update()
         {
-            if (!CanUse || _currentUser == null) return;
+            if (Time.timeScale == 0f || !CanUse || _currentUser == null) return;
 
             if (Keyboard.current.eKey.wasPressedThisFrame)
             {

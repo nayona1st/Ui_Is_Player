@@ -31,7 +31,7 @@ public partial class CatchTargetAction : Action
 
     protected override Status OnStart()
     {
-        if(Self.Value == null || Target.Value == null)
+        if (Time.timeScale == 0f || Self.Value == null || Target.Value == null)
             return Status.Failure;
         if(!Self.Value.TryGetComponent(out _owner))
             return Status.Failure;

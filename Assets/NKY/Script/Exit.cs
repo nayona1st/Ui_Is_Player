@@ -1,41 +1,51 @@
-﻿using System;
-using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+﻿using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using GGW.game._00.Codes.Traps;
-using NKY.Script.Agent;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace NKY.Script
 {
     public class ExitEvent : GameEvent
     {
-        
+        public Scene Scene { get; }
+
+        public ExitEvent(Scene scene)
+        {
+            Scene = scene;
+        }
     }
     public class Exit : Trap
     {
         [SerializeField] private EventChannelSO exitEvent;
         [SerializeField] private EventChannelSO getGemEvent;
 
-        private bool _isClearble;
+        private bool _hasGem;
 
-        private void Awake()
+        private void OnEnable()
         {
-            getGemEvent.AddListener<ExitEvent>(GetGem);
+            if (getGemEvent != null)
+                getGemEvent.AddListener<GemEvent>(OnGemCollected);
+        }
+
+        private void OnDisable()
+        {
+            if (getGemEvent != null)
+                getGemEvent.RemoveListener<GemEvent>(OnGemCollected);
         }
 
         public override bool OnTrapped(GameObject target)
         {
-            if (_isClearble)
-            {
-                exitEvent.RaiseEvent(new ExitEvent());
-                return true;
-            }
+            if (!_hasGem || exitEvent == null)
+                return false;
 
-            return false;
+            _hasGem = false;
+            exitEvent.RaiseEvent(new ExitEvent(gameObject.scene));
+            return true;
         }
 
-        public void GetGem(ExitEvent evt)
+        private void OnGemCollected(GemEvent evt)
         {
-            _isClearble = true;
+            _hasGem = true;
         }
     }
 }

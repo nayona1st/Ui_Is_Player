@@ -105,7 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CCTV
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 192
   coolTime: 0.2
   fov: 120
   viewDistance: 5
@@ -241,6 +241,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b1862f980f6585f41b987e8c817c1237, type: 2}
   - {fileID: 11400000, guid: f08d14f672cf0e941a09544e33451e90, type: 2}
   - {fileID: 11400000, guid: 8d6099b3b835505438d6943e48c8a8c2, type: 2}
+  walkSound: {fileID: 0}
 --- !u!1 &4366417474086331282
 GameObject:
   m_ObjectHideFlags: 0
@@ -410,6 +411,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   <CatchEvent>k__BackingField: {fileID: 11400000, guid: b02ff6b59cbcaf34bb2c8b2f29870005, type: 2}
+  <SearchSound>k__BackingField: {fileID: 0}
+  <ChaseSound>k__BackingField: {fileID: 0}
 --- !u!114 &3966030854596821706
 MonoBehaviour:
   m_ObjectHideFlags: 0

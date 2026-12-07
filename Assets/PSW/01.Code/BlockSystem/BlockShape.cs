@@ -1,122 +1,220 @@
+using System;
 using System.Collections.Generic;
 using _LumenLib.ServiceLocator;
+using PSW._01.Code.MapSystem;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 namespace PSW._01.Code.BlockSystem
 {
-    public enum WallType { Moving, Rotating }
-    internal enum MovementAxis { Horizontal, Vertical }
+    public enum WallType
+    {
+        Moving,
+        Rotating
+    }
+
+    public enum MovementAxis
+    {
+        Horizontal,
+        Vertical
+    }
 
     [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D))]
     public class BlockShape : MonoBehaviour
     {
+        private const float RangeRefreshInterval = 0.1f;
+
         [SerializeField] private WallType wallType;
         [SerializeField] private MovementAxis movementAxis = MovementAxis.Horizontal;
         [SerializeField] private Vector2Int pivotCoordinate;
         [SerializeField] private BlockDataSO blockData;
         [SerializeField] private LayerMask whatIsBlock = Physics2D.DefaultRaycastLayers;
         [SerializeField] private ParticleSystem snapParticle;
-        [FormerlySerializedAs("blocks"), SerializeField, HideInInspector] private List<BlockCell> _blocks = new();
-        private BlockCell _pivotCell;
+
+        [FormerlySerializedAs("_blocks")]
+        [SerializeField, HideInInspector] private List<BlockCell> blocks = new();
 
         public BlockDataSO BlockData => blockData;
+        public IReadOnlyList<BlockCell> Cells => blocks;
+
+        public BlockSnapper Snapper { get; private set; }
+        public AbstractWall Wall { get; private set; }
+
         public bool BuildsCellsFromData => blockData != null && blockData.cells != null
-            && !_blocks.Exists(cell => cell != null && cell.transform != transform);
-        internal IReadOnlyList<BlockCell> Cells => _blocks;
-        internal BlockSnapper Snapper { get; private set; }
-        internal MovingWall Movement { get; private set; }
-        internal RotatingWall Rotation { get; private set; }
-        internal ContactFilter2D ObstacleFilter => new() { useTriggers = true, useLayerMask = true, layerMask = whatIsBlock };
+                                           && !blocks.Exists(cell => cell != null && cell.transform != transform);
 
-        public void SetCells(IEnumerable<BlockCell> cells)
-        {
-            _blocks.Clear();
-            _blocks.AddRange(cells);
-            _pivotCell = null;
-        }
+        public ContactFilter2D ObstacleFilter =>
+            new() { useTriggers = true, useLayerMask = true, layerMask = whatIsBlock };
 
-        public IEnumerable<(Vector2Int coordinate, BlockCell cell)> GetPlacedPivotCells(Vector2 cellSize)
-        {
-            foreach (var cell in _blocks)
-            {
-                if (cell == null || !cell.TryGetComponent<Collider2D>(out _)) continue;
-                Vector3 local = transform.InverseTransformPoint(cell.transform.position);
-                var coordinate = Vector2Int.RoundToInt(new Vector2(local.x / cellSize.x, local.y / cellSize.y));
-                yield return (coordinate, cell);
-            }
-        }
-
-        internal BlockCell GetRotationPivot()
-        {
-            if (_pivotCell != null) return _pivotCell;
-            foreach (var placed in GetPlacedPivotCells(Snapper.GetCellSize()))
-            {
-                if (placed.coordinate != pivotCoordinate) continue;
-                _pivotCell = placed.cell;
-                break;
-            }
-            return _pivotCell;
-        }
+        private BlockCell _pivotCell;
+        private readonly HashSet<Vector3Int> _rangeCells = new();
+        private WallRangeOutline _rangeOutline;
+        private bool _showRange;
+        private float _nextRangeRefresh;
 
         private void OnValidate()
         {
             _pivotCell = null;
         }
 
-        internal bool ContainsCell(BlockCell cell)
-        {
-            return _blocks.Contains(cell);
-        }
-
         private void Start()
         {
-            Snapper = ServiceLocator.Get<BlockSnapper>();
+            if (!TryInitSnapper()) return;
+
             Snapper.Snap(transform);
-            
-            _blocks.RemoveAll(cell => cell == null);
-            if (BuildsCellsFromData)
-            {
-                foreach (var entry in blockData.cells)
-                {
-                    if (entry.cellPrefab != null) _blocks.Add(CreateCell(entry, Snapper.GetCellSize()));
-                }
-            }
 
-            foreach (var cell in _blocks)
-                Snapper.Snap(cell.transform);
-
-            if (wallType == WallType.Moving)
-                Movement = new MovingWall(this, movementAxis);
-            else
-                Rotation = new RotatingWall(this);
+            InitCells();
+            InitWall();
         }
 
-        public BlockCell CreateCell(CellData entry, Vector2 cellSize)
+        private void OnEnable()
         {
-            var cell = Instantiate(entry.cellPrefab, transform);
-            cell.transform.localPosition = Vector2.Scale(entry.cellPos, cellSize);
-            if (wallType == WallType.Rotating && entry.rotatingWallSprite != null
-                && cell.TryGetComponent<SpriteRenderer>(out var spriteRenderer))
-                spriteRenderer.sprite = entry.rotatingWallSprite;
-            return cell;
+            MinimapBlockEditor.EditingChanged += HandleEditingChanged;
+            HandleEditingChanged(gameObject.scene);
+        }
+
+        private void HandleEditingChanged(Scene scene)
+        {
+            if (scene != gameObject.scene) return;
+
+            _showRange = MinimapBlockEditor.IsEditing(scene);
+            _nextRangeRefresh = 0f;
+            if (!_showRange) _rangeOutline?.Hide();
+        }
+
+        private void LateUpdate()
+        {
+            if (!_showRange || Wall == null || Time.unscaledTime < _nextRangeRefresh) return;
+
+            _nextRangeRefresh = Time.unscaledTime + RangeRefreshInterval;
+            Physics2D.SyncTransforms();
+            _rangeCells.Clear();
+            Wall.CollectRangeCells(_rangeCells);
+            _rangeOutline ??= new WallRangeOutline(this);
+            _rangeOutline.Show(_rangeCells);
         }
 
         private void OnDisable()
         {
-            Movement?.CancelDrag();
+            MinimapBlockEditor.EditingChanged -= HandleEditingChanged;
+            _rangeOutline?.Hide();
+            Wall?.Cancel();
         }
 
-        internal bool IsObstacle(Collider2D hit)
+        private void OnDestroy()
+        {
+            _rangeOutline?.Dispose();
+        }
+
+        private bool TryInitSnapper()
+        {
+            try
+            {
+                Snapper = ServiceLocator.GetRequired<BlockSnapper>();
+                return true;
+            }
+            catch (InvalidOperationException e)
+            {
+                // 씬에 BlockSnapper가 없으면 칸에 맞출 수 없으므로 이 벽은 끈다.
+                Debug.LogError($"[BlockShape] {name}: {e.Message} 씬에 BlockSnapper(Grid)를 배치하세요.", this);
+                enabled = false;
+                return false;
+            }
+        }
+
+        private void InitCells()
+        {
+            blocks.RemoveAll(cell => cell == null);
+
+            if (BuildsCellsFromData)
+            {
+                Vector2 cellSize = Snapper.GetCellSize();
+                foreach (var entry in blockData.cells)
+                {
+                    if (entry.cellPrefab != null)
+                        blocks.Add(CreateCell(entry, cellSize));
+                }
+            }
+
+            foreach (var cell in blocks)
+            {
+                Snapper.Snap(cell.transform);
+            }
+        }
+
+        private void InitWall()
+        {
+            // 벽 종류에 따라 다른 자식 클래스를 만들지만, 사용하는 쪽은 AbstractWall로만 다룬다.
+            if (wallType == WallType.Moving)
+                Wall = new MovingWall(this, movementAxis);
+            else
+                Wall = new RotatingWall(this);
+        }
+
+        public BlockCell CreateCell(CellData entry, Vector2 cellSize)
+        {
+            BlockCell cell = Instantiate(entry.cellPrefab, transform);
+            cell.transform.localPosition = Vector2.Scale(entry.cellPos, cellSize);
+
+            bool useRotatingSprite = wallType == WallType.Rotating && entry.rotatingWallSprite != null;
+            if (useRotatingSprite && cell.TryGetComponent(out SpriteRenderer spriteRenderer))
+                spriteRenderer.sprite = entry.rotatingWallSprite;
+
+            return cell;
+        }
+
+        public void SetCells(IEnumerable<BlockCell> cells)
+        {
+            blocks.Clear();
+            blocks.AddRange(cells);
+            _pivotCell = null;
+        }
+
+        public bool ContainsCell(BlockCell cell)
+        {
+            return blocks.Contains(cell);
+        }
+
+        public IEnumerable<(Vector2Int coordinate, BlockCell cell)> GetPlacedPivotCells(Vector2 cellSize)
+        {
+            foreach (var cell in blocks)
+            {
+                if (cell == null || !cell.TryGetComponent<Collider2D>(out _)) continue;
+
+                Vector3 local = transform.InverseTransformPoint(cell.transform.position);
+                Vector2Int coordinate = Vector2Int.RoundToInt(new Vector2(local.x / cellSize.x, local.y / cellSize.y));
+                yield return (coordinate, cell);
+            }
+        }
+
+        public BlockCell GetRotationPivot()
+        {
+            if (_pivotCell != null) return _pivotCell;
+
+            foreach (var placed in GetPlacedPivotCells(Snapper.GetCellSize()))
+            {
+                if (placed.coordinate != pivotCoordinate) continue;
+
+                _pivotCell = placed.cell;
+                break;
+            }
+
+            return _pivotCell;
+        }
+
+        public bool IsObstacle(Collider2D hit)
         {
             return !hit.transform.IsChildOf(transform);
         }
 
-        internal void FinishSnap()
+        public void FinishSnap()
         {
             Snapper.Snap(transform);
             Physics2D.SyncTransforms();
-            if (snapParticle != null) snapParticle.Play();
+
+            if (snapParticle != null)
+                snapParticle.Play();
         }
     }
 }

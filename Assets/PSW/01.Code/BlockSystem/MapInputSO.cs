@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace PSW._01.Code.BlockSystem
 {
-    [CreateAssetMenu(fileName = "MiniMap Input", menuName = "So/Map/Input", order = 0)]
+    [CreateAssetMenu(fileName = "MiniMap Input", menuName = "SO/Map/Input", order = 0)]
     public class MapInputSO : ScriptableObject, MapControls.IPlayerActions
     {
         public event Action<int> OnRotateInput;
@@ -12,11 +12,13 @@ namespace PSW._01.Code.BlockSystem
         public event Action OnMouseUp;
 
         private MapControls _controls;
-        private int _users;
+        private int _userCount;
 
         public void SetEnable()
         {
-            if (++_users != 1) return;
+            _userCount++;
+            if (_userCount != 1) return;
+
             _controls = new MapControls();
             _controls.Player.SetCallbacks(this);
             _controls.Enable();
@@ -24,7 +26,11 @@ namespace PSW._01.Code.BlockSystem
 
         public void SetDisable()
         {
-            if (_users == 0 || --_users != 0) return;
+            if (_userCount == 0) return;
+
+            _userCount--;
+            if (_userCount != 0) return;
+
             _controls.Player.SetCallbacks(null);
             _controls.Disable();
             _controls.Dispose();
@@ -33,15 +39,21 @@ namespace PSW._01.Code.BlockSystem
 
         public void OnSelect(InputAction.CallbackContext context)
         {
-            if (context.started) OnMouseDown?.Invoke();
-            if (context.canceled) OnMouseUp?.Invoke();
+            if (context.started)
+                OnMouseDown?.Invoke();
+
+            if (context.canceled)
+                OnMouseUp?.Invoke();
         }
 
         public void OnRotate(InputAction.CallbackContext context)
         {
             if (!context.performed) return;
+
             float value = context.ReadValue<float>();
-            if (value != 0f) OnRotateInput?.Invoke(value > 0f ? 1 : -1);
+            if (value == 0f) return;
+
+            OnRotateInput?.Invoke(value > 0f ? 1 : -1);
         }
     }
 }

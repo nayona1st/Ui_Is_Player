@@ -1395,7 +1395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1179264452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1452,7 +1452,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.8686131, y: 0.93430656}
+    oldSize: {x: 1.7, y: 0.85}
     newSize: {x: 0.8686131, y: 0.93430656}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1509,7 +1509,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 9223326521132467895, guid: 5d9123cf6224cfa40b2168e6de80ee48, type: 3}
+  m_Sprite: {fileID: 7600722302582307734, guid: 10e5e4feaa1382b4782b6c74723a02e8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1867,6 +1867,7 @@ MonoBehaviour:
   whatIsBlock:
     serializedVersion: 2
     m_Bits: 64
+  selectSound: {fileID: 11400000, guid: 77fa01c467b446d291683cad80b436c8, type: 2}
 --- !u!4 &1634233707
 Transform:
   m_ObjectHideFlags: 0
