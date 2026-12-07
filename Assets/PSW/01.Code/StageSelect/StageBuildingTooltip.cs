@@ -1,4 +1,5 @@
 using NKY.Script.Manager;
+using PSW._01.Code.CoreSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -59,8 +60,10 @@ namespace PSW._01.Code.StageSelect
         {
             _selectedStageNumber = number;
             _isEndingSelected = false;
-            startButton.interactable = CanLoadStage(number);
-            startButtonLabel.text = "시작하기";
+            // 툴팁은 어느 스테이지든 열리지만, 시작은 클리어한 스테이지와 다음 스테이지만 할 수 있다.
+            bool canStart = CanLoadStage(number);
+            startButton.interactable = canStart;
+            startButtonLabel.text = canStart ? "시작하기" : "잠김";
 
             stageName.SetText("Stage {0}", number);
             stageDescription.text = description;
@@ -100,7 +103,11 @@ namespace PSW._01.Code.StageSelect
 
         private static bool CanLoadStage(int number)
         {
-            return LevelManager.Instance != null && Application.CanStreamedLevelBeLoaded(StageScenePrefix + number);
+            // 이미 클리어한 스테이지는 재도전할 수 있다.
+            bool unlocked = SaveManager.IsStageCleared(number) || SaveManager.IsNextStage(number);
+            return unlocked
+                   && LevelManager.Instance != null
+                   && Application.CanStreamedLevelBeLoaded(StageScenePrefix + number);
         }
 
         private bool IsInsidePanel(Vector2 screenPos)
