@@ -40,6 +40,7 @@ namespace NKY.Script.Agent
         private Vector2 _destination;
         private bool _hasDestination;
         
+        //public Vector2 CurrentEndPoint { get; private set; }
         public float CurrentSpeed { get; private set; }
         public MovementState State { get; private set; }
 
@@ -85,7 +86,10 @@ namespace NKY.Script.Agent
             if (!IsGameStopped) return;
             IsGameStopped = false;
             _ownerRb.constraints = _constraintsBeforePause;
-            if (_hasDestination) RefreshDestination();
+            if (_hasDestination)
+            {
+                RefreshDestination();
+            }
         }
 
         private void Start()
@@ -101,6 +105,7 @@ namespace NKY.Script.Agent
 
         private void FixedUpdate()
         {
+            Debug.Log($"_isMoving {!_isMoving} / " + $"_currentPathIndex >= _currentPath.Count {_currentPathIndex} >= {_currentPath.Count}");
             if (IsGameStopped || !_isMoving || _currentPath == null ||
                 _currentPathIndex >= _currentPath.Count)
                 return;
@@ -125,27 +130,33 @@ namespace NKY.Script.Agent
 
             while (!token.IsCancellationRequested && target != null)
             {
+
                 Vector2Int currentTargetCell = _gridManager.Grid.WorldToGrid(target.transform.position);
 
                 bool targetMoved = currentTargetCell != lastTargetCell;
                 bool pathFailed = State == MovementState.PathFailed;
-
-                if (targetMoved || pathFailed)
-                {
-                    SetDestination(target.transform.position);
-                    lastTargetCell = currentTargetCell;
-                }
 
                 bool isCanceled = await UniTask.Delay(100, cancellationToken: token)
                     .SuppressCancellationThrow();
 
                 if (isCanceled)
                     break;
+                
+                if(IsGameStopped)
+                    continue;
+                
+                if (targetMoved || pathFailed)
+                {
+                    SetDestination(target.transform.position);
+                    lastTargetCell = currentTargetCell;
+                }
             }
         }
         
         public bool SetDestination(Vector2 destination)
         {
+            if (IsGameStopped)
+                return false;
             _destination = destination;
             _hasDestination = true;
 
@@ -159,7 +170,11 @@ namespace NKY.Script.Agent
                 return false;
 
             // While paused, keep the destination and calculate its path when movement resumes.
-            if (IsGameStopped) return true;
+            if (IsGameStopped)
+            {
+                Debug.Log("1");
+                return true;
+            }
 
             if (_aStar == null)
                 _aStar = new GraphAStar(_gridManager.GraphProvider);
@@ -211,7 +226,7 @@ namespace NKY.Script.Agent
 
             _currentPath = path;
             _currentPathIndex = 0;
-
+            
             _isMoving = true;
             State = MovementState.Moving;
 

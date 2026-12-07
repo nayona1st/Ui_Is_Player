@@ -116,7 +116,7 @@ namespace GGW.game._00.Codes.CCTV
                 ++vertexIndex;
                 angle -= angleIncrease;
             }
-
+            
             if (isIn)
                 CurrentTarget = null;
         

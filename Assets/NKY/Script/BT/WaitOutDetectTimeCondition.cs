@@ -1,4 +1,5 @@
 using System;
+using _LumenLib.ModuleSystem;
 using GGW.game._00.Codes.CCTV;
 using NKY.Script.Agent;
 using Unity.Behavior;
@@ -12,11 +13,14 @@ public partial class WaitOutDetectTimeCondition : Condition
     [SerializeReference] public BlackboardVariable<float> OutDetectTime;
 
 
+    private ModuleOwner _owner;
+    private MovementModule _moveModule;
     private CctvRange _cctvRange;
 
     public override bool IsTrue()
     {
         if (_cctvRange == null) return false;
+        
         return Time.time - _cctvRange.LastDetectTime >= OutDetectTime.Value;
     }
 
@@ -25,6 +29,11 @@ public partial class WaitOutDetectTimeCondition : Condition
         _cctvRange = Self.Value.GetComponentInChildren<CctvRange>();
         if (_cctvRange == null)
             Debug.LogError("CctvRange not found", Self.Value);
+        
+        if(!Self.Value.TryGetComponent(out _owner))
+            return;
+        
+        
         
     }
 }

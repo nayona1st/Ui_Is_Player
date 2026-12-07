@@ -46,8 +46,8 @@ namespace GGW.game._00.Codes
             {
                 targetVent.StartCooldown();
             }
-
             OnTeleported?.Invoke(this, targetVent, user);
+            _animator.SetBool(IsIn, false);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
