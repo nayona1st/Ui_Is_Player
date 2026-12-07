@@ -31,9 +31,7 @@ namespace PSW._01.Code.StageSelect
         {
             if (glowObject == null) return;
 
-            int stage = _building.StageNumber;
-            bool showGlow = SaveManager.IsStageCleared(stage) || SaveManager.IsNextStage(stage);
-            glowObject.SetActive(showGlow);
+            glowObject.SetActive(SaveManager.IsStageUnlocked(_building.StageNumber));
         }
     }
 }

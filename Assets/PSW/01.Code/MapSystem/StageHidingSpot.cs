@@ -50,23 +50,26 @@ namespace PSW._01.Code.MapSystem
             if (movement == null) return;
 
             movement.StopMovement();
-            player.enabled = false;
-            player.IsHidden = true;
-            visual.forceRenderingOff = true;
+            SetPlayerHidden(true);
             _occupied = true;
         }
 
         private void Leave()
         {
             _occupied = false;
+            SetPlayerHidden(false);
+        }
 
+        // 숨으면 플레이어 조작을 막고 모습을 감춘다.
+        private void SetPlayerHidden(bool hidden)
+        {
             if (visual != null)
-                visual.forceRenderingOff = false;
+                visual.forceRenderingOff = hidden;
 
             if (player != null)
             {
-                player.enabled = true;
-                player.IsHidden = false;
+                player.enabled = !hidden;
+                player.IsHidden = hidden;
             }
         }
     }

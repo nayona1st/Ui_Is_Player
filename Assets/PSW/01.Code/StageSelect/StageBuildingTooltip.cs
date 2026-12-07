@@ -13,6 +13,10 @@ namespace PSW._01.Code.StageSelect
     public class StageBuildingTooltip : MonoBehaviour
     {
         private const string StageScenePrefix = "Stage ";
+        private const string StartText = "시작하기";
+        private const string LockedText = "잠김";
+        private const string MoveText = "이동하기";
+        private const string EndingTitle = "엔딩으로";
         // 패널과 클릭 위치 사이의 간격
         private const float PanelGap = 1f;
 
@@ -60,10 +64,10 @@ namespace PSW._01.Code.StageSelect
         {
             _selectedStageNumber = number;
             _isEndingSelected = false;
+
             // 툴팁은 어느 스테이지든 열리지만, 시작은 클리어한 스테이지와 다음 스테이지만 할 수 있다.
             bool canStart = CanLoadStage(number);
-            startButton.interactable = canStart;
-            startButtonLabel.text = canStart ? "시작하기" : "잠김";
+            SetStartButton(canStart, canStart ? StartText : LockedText);
 
             stageName.SetText("Stage {0}", number);
             stageDescription.text = description;
@@ -74,19 +78,14 @@ namespace PSW._01.Code.StageSelect
         public void ShowEnding(Vector2 screenPos)
         {
             _isEndingSelected = true;
-            var levelManager = LevelManager.Instance;
-            startButton.interactable = levelManager != null && levelManager.CanLoadEnding();
-            startButtonLabel.text = "이동하기";
-            stageName.text = "엔딩으로";
+
+            LevelManager levelManager = LevelManager.Instance;
+            SetStartButton(levelManager != null && levelManager.CanLoadEnding(), MoveText);
+
+            stageName.text = EndingTitle;
             stageDescription.text = string.Empty;
 
             ShowPanel(screenPos);
-        }
-
-        private void ShowPanel(Vector2 screenPos)
-        {
-            PositionPanel(screenPos);
-            gameObject.SetActive(true);
         }
 
         // 시작 버튼의 OnClick에 연결되어 있다.
@@ -95,19 +94,31 @@ namespace PSW._01.Code.StageSelect
             if (!startButton.interactable) return;
 
             startButton.interactable = false;
+
             if (_isEndingSelected)
                 LevelManager.Instance.LoadEnding();
             else
                 LevelManager.Instance.LoadStage(_selectedStageNumber - 1);
         }
 
+        private void ShowPanel(Vector2 screenPos)
+        {
+            PositionPanel(screenPos);
+            gameObject.SetActive(true);
+        }
+
+        private void SetStartButton(bool interactable, string label)
+        {
+            startButton.interactable = interactable;
+            startButtonLabel.text = label;
+        }
+
+        // 이미 클리어한 스테이지는 재도전할 수 있다.
         private static bool CanLoadStage(int number)
         {
-            // 이미 클리어한 스테이지는 재도전할 수 있다.
-            bool unlocked = SaveManager.IsStageCleared(number) || SaveManager.IsNextStage(number);
-            return unlocked
-                   && LevelManager.Instance != null
-                   && Application.CanStreamedLevelBeLoaded(StageScenePrefix + number);
+            if (!SaveManager.IsStageUnlocked(number) || LevelManager.Instance == null) return false;
+
+            return Application.CanStreamedLevelBeLoaded(StageScenePrefix + number);
         }
 
         private bool IsInsidePanel(Vector2 screenPos)

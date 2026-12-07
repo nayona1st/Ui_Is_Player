@@ -32,6 +32,7 @@ namespace PSW._01.Code.StageSelect
         protected override void OnEnable()
         {
             base.OnEnable();
+
             if (Application.isPlaying)
                 ApplyBakedGlow();
         }
@@ -83,100 +84,154 @@ namespace PSW._01.Code.StageSelect
             Sprite sprite = image.sprite;
             if (sprite == null || _sourceMaterial == null || !_sourceMaterial.HasProperty(GlowTexId)) return;
 
-            var key = (_sourceMaterial, sprite);
-            if (!BakedMaterials.TryGetValue(key, out Material baked) || baked == null)
-            {
-                Texture2D glowTexture = BakeGlowTexture(sprite, _sourceMaterial.GetFloat(GlowRadiusId));
-                // 구울 수 없는 스프라이트는 기존 실시간 셰이더 경로를 그대로 쓴다.
-                if (glowTexture == null) return;
-
-                baked = new Material(_sourceMaterial) { name = _sourceMaterial.name + " (Baked)" };
-                baked.SetTexture(GlowTexId, glowTexture);
-                baked.EnableKeyword(BakedKeyword);
-                BakedMaterials[key] = baked;
-            }
+            if (!TryGetBakedMaterial(sprite, out Material baked)) return;
 
             image.material = baked;
+        }
+
+        private bool TryGetBakedMaterial(Sprite sprite, out Material baked)
+        {
+            var key = (_sourceMaterial, sprite);
+            if (BakedMaterials.TryGetValue(key, out baked) && baked != null) return true;
+
+            Texture2D glowTexture = BakeGlowTexture(sprite, _sourceMaterial.GetFloat(GlowRadiusId));
+            // 구울 수 없는 스프라이트는 기존 실시간 셰이더 경로를 그대로 쓴다.
+            if (glowTexture == null) return false;
+
+            baked = new Material(_sourceMaterial) { name = _sourceMaterial.name + " (Baked)" };
+            baked.SetTexture(GlowTexId, glowTexture);
+            baked.EnableKeyword(BakedKeyword);
+            BakedMaterials[key] = baked;
+            return true;
         }
 
         // 셰이더의 OuterGlow와 같은 결과를 계산한다.
         // 거리 = min(dx² + dy² + (1 - alpha) * r²)은 x, y로 분리되므로 가로/세로 두 번에 나눠 계산한다.
         private static Texture2D BakeGlowTexture(Sprite sprite, float radius)
         {
-            Texture2D source = sprite.texture;
-            if (source == null || !source.isReadable) return null;
-            if (sprite.packed && sprite.packingMode == SpritePackingMode.Tight) return null;
+            if (!CanBake(sprite)) return null;
 
             radius = Mathf.Min(radius, PaddingInTexels);
             if (radius <= 0f) return null;
 
-            Rect rect = sprite.textureRect;
-            int sx = Mathf.RoundToInt(rect.x);
-            int sy = Mathf.RoundToInt(rect.y);
-            int w = Mathf.RoundToInt(rect.width);
-            int h = Mathf.RoundToInt(rect.height);
-            if (w <= 0 || h <= 0) return null;
+            RectInt rect = GetPixelRect(sprite.textureRect);
+            if (rect.width <= 0 || rect.height <= 0) return null;
 
-            Color[] pixels = source.GetPixels(sx, sy, w, h);
-            float radiusSq = radius * radius;
-            var cost = new float[w * h];
+            float[] cost = GetAlphaCost(sprite.texture, rect, radius * radius);
+            int outWidth = rect.width + Padding * 2;
+            int outHeight = rect.height + Padding * 2;
+
+            float[] horizontal = GetHorizontalMin(cost, rect.width, rect.height, outWidth, radius);
+            byte[] glow = GetVerticalGlow(horizontal, rect.height, outWidth, outHeight, radius);
+            return CreateGlowTexture(sprite.name, glow, outWidth, outHeight);
+        }
+
+        // 픽셀을 읽을 수 있고, 타이트하게 패킹되지 않은 스프라이트만 구울 수 있다.
+        private static bool CanBake(Sprite sprite)
+        {
+            Texture2D source = sprite.texture;
+            if (source == null || !source.isReadable) return false;
+
+            return !(sprite.packed && sprite.packingMode == SpritePackingMode.Tight);
+        }
+
+        private static RectInt GetPixelRect(Rect rect)
+        {
+            return new RectInt(Mathf.RoundToInt(rect.x), Mathf.RoundToInt(rect.y),
+                Mathf.RoundToInt(rect.width), Mathf.RoundToInt(rect.height));
+        }
+
+        // 투명한 픽셀일수록 비용이 커서, 불투명한 픽셀 근처만 빛나게 된다.
+        private static float[] GetAlphaCost(Texture2D source, RectInt rect, float radiusSq)
+        {
+            Color[] pixels = source.GetPixels(rect.x, rect.y, rect.width, rect.height);
+            var cost = new float[pixels.Length];
+
             for (int i = 0; i < cost.Length; i++)
-                cost[i] = (1f - pixels[i].a) * radiusSq;
-
-            int outW = w + Padding * 2;
-            int outH = h + Padding * 2;
-
-            // 1단계: 각 원본 줄마다, 출력 열 기준으로 가로 방향 최솟값.
-            var horizontal = new float[h * outW];
-            for (int i = 0; i < outW; i++)
             {
-                int q = i - Padding;
+                cost[i] = (1f - pixels[i].a) * radiusSq;
+            }
+
+            return cost;
+        }
+
+        // 1단계: 각 원본 줄마다, 출력 열 기준으로 가로 방향 최솟값을 구한다.
+        private static float[] GetHorizontalMin(float[] cost, int width, int height, int outWidth, float radius)
+        {
+            float radiusSq = radius * radius;
+            var horizontal = new float[height * outWidth];
+
+            for (int column = 0; column < outWidth; column++)
+            {
+                int q = column - Padding;
                 int x0 = Mathf.Max(0, Mathf.FloorToInt(q + 0.5f - radius));
-                int x1 = Mathf.Min(w - 1, Mathf.FloorToInt(q + 0.5f + radius));
-                for (int y = 0; y < h; y++)
+                int x1 = Mathf.Min(width - 1, Mathf.FloorToInt(q + 0.5f + radius));
+
+                for (int y = 0; y < height; y++)
                 {
                     float best = radiusSq;
-                    int row = y * w;
+                    int row = y * width;
+
                     for (int x = x0; x <= x1; x++)
                     {
                         float dx = Mathf.Max(Mathf.Abs(q - x) - 0.5f, 0f);
-                        float v = dx * dx + cost[row + x];
-                        if (v < best) best = v;
+                        best = Mathf.Min(best, dx * dx + cost[row + x]);
                     }
-                    horizontal[y * outW + i] = best;
+
+                    horizontal[y * outWidth + column] = best;
                 }
             }
 
-            // 2단계: 세로 방향 최솟값을 구해 글로우 세기로 바꾼다.
-            var result = new byte[outW * outH];
-            for (int j = 0; j < outH; j++)
+            return horizontal;
+        }
+
+        // 2단계: 세로 방향 최솟값을 구해 글로우 세기(0~255)로 바꾼다.
+        private static byte[] GetVerticalGlow(float[] horizontal, int height, int outWidth, int outHeight, float radius)
+        {
+            float radiusSq = radius * radius;
+            var result = new byte[outWidth * outHeight];
+
+            for (int row = 0; row < outHeight; row++)
             {
-                int q = j - Padding;
+                int q = row - Padding;
                 int y0 = Mathf.Max(0, Mathf.FloorToInt(q + 0.5f - radius));
-                int y1 = Mathf.Min(h - 1, Mathf.FloorToInt(q + 0.5f + radius));
-                for (int i = 0; i < outW; i++)
+                int y1 = Mathf.Min(height - 1, Mathf.FloorToInt(q + 0.5f + radius));
+
+                for (int column = 0; column < outWidth; column++)
                 {
                     float best = radiusSq;
+
                     for (int y = y0; y <= y1; y++)
                     {
                         float dy = Mathf.Max(Mathf.Abs(q - y) - 0.5f, 0f);
-                        float v = dy * dy + horizontal[y * outW + i];
-                        if (v < best) best = v;
+                        best = Mathf.Min(best, dy * dy + horizontal[y * outWidth + column]);
                     }
 
-                    float t = Mathf.Clamp01(Mathf.Sqrt(best) / radius);
-                    float glow = 1f - t * t * (3f - 2f * t);
-                    result[j * outW + i] = (byte)Mathf.RoundToInt(glow * 255f);
+                    result[row * outWidth + column] = ToGlowByte(best, radius);
                 }
             }
 
-            var texture = new Texture2D(outW, outH, TextureFormat.R8, false, true)
+            return result;
+        }
+
+        // 셰이더의 1 - smoothstep(0, radius, 거리)와 같은 값
+        private static byte ToGlowByte(float distanceSq, float radius)
+        {
+            float t = Mathf.Clamp01(Mathf.Sqrt(distanceSq) / radius);
+            float glow = 1f - t * t * (3f - 2f * t);
+            return (byte)Mathf.RoundToInt(glow * 255f);
+        }
+
+        private static Texture2D CreateGlowTexture(string spriteName, byte[] glow, int width, int height)
+        {
+            var texture = new Texture2D(width, height, TextureFormat.R8, false, true)
             {
-                name = sprite.name + " Glow",
+                name = spriteName + " Glow",
                 wrapMode = TextureWrapMode.Clamp,
                 filterMode = FilterMode.Bilinear,
             };
-            texture.SetPixelData(result, 0);
+
+            texture.SetPixelData(glow, 0);
             // CPU 쪽 사본은 더 필요 없으므로 버린다.
             texture.Apply(false, true);
             return texture;

@@ -51,6 +51,12 @@ namespace PSW._01.Code.CoreSystem
             return stageId == 1 || IsStageCleared(stageId - 1);
         }
 
+        // 도전할 수 있는 스테이지인지 (이미 클리어했거나 다음 차례인 스테이지)
+        public static bool IsStageUnlocked(int stageId)
+        {
+            return IsStageCleared(stageId) || IsNextStage(stageId);
+        }
+
         public static void RecordStageClear(string sceneName)
         {
             if (!TryGetStageId(sceneName, out int stageId)) return;

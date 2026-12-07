@@ -61,7 +61,7 @@ namespace PSW._01.Code.BlockSystem
         private void HandleMouseUp()
         {
             // 회전벽은 클릭 후에도 선택을 유지해 Q/E로 돌릴 수 있다.
-            var wall = SelectedWall;
+            AbstractWall wall = SelectedWall;
             if (wall == null || !wall.IsDragging) return;
 
             if (wall.EndDrag(MouseClass.GetScreenToWorldPos()))

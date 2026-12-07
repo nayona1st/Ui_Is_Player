@@ -184,7 +184,10 @@ namespace PSW._01.Code.BlockSystem.Editor
             _missingDataHelpBox.style.display = hasData ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        private bool IsTargetDestroyed() => target == null || serializedObject.targetObject == null;
+        private bool IsTargetDestroyed()
+        {
+            return target == null || serializedObject.targetObject == null;
+        }
 
         private void OnClickInitCell()
         {
