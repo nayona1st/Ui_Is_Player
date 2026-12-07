@@ -36,6 +36,8 @@ namespace _LumenLib.SoundSystem.Runtime
 
             Services.Register<IAudioService>(this);
             _registered = true;
+            
+            DontDestroyOnLoad(gameObject);
         }
 
         private void OnDestroy()

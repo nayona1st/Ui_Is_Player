@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using NKY.Script.AStar.Grid;
 using PSW._01.Code.CoreSystem;
 using UnityEngine;
@@ -11,6 +13,7 @@ namespace PSW._01.Code.BlockSystem
         [SerializeField] private EventChannelSO evtChannel;
         [SerializeField] private MapInputSO input;
         [SerializeField] private LayerMask whatIsBlock;
+        [SerializeField] private SoundClipSO selectSound;
 
         private readonly List<Collider2D> _hits = new();
         private BlockShape _selectedWall;
@@ -54,6 +57,7 @@ namespace PSW._01.Code.BlockSystem
 
                 _selectedWall = wall;
                 wall.Movement?.BeginDrag(pointer);
+                ServiceLocator.Get<IAudioService>()?.PlaySfx(selectSound, 1);
                 return;
             }
         }

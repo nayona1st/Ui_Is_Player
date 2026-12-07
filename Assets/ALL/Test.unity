@@ -1864,6 +1864,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockController
   evtChannel: {fileID: 11400000, guid: 67f563e6172514c468db779d68f5bd36, type: 2}
   input: {fileID: 11400000, guid: cc5ceaa9ea1c9974fad72c98ae2551f5, type: 2}
+  selectSound: {fileID: 11400000, guid: 77fa01c467b446d291683cad80b436c8, type: 2}
   whatIsBlock:
     serializedVersion: 2
     m_Bits: 64

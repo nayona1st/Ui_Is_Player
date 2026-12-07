@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,6 +19,10 @@ namespace NKY.Script.Manager
 
         [Header("스테이지 씬 (순서대로)")]
         [SerializeField] private List<string> stageScenes = new List<string>();
+
+        [Header("bgm")] 
+        [SerializeField] private SoundClipSO mainBgm;
+        [SerializeField] private SoundClipSO inGameBgm;
 
         private void Awake()
         {
@@ -49,7 +55,12 @@ namespace NKY.Script.Manager
             if (current + 1 >= stageScenes.Count)
                 LoadEnding();
             else
+            {
                 Load(stageScenes[current + 1]);
+                IAudioService audioService = ServiceLocator.Get<IAudioService>();
+                audioService?.PlayBgm(inGameBgm);
+            }
+
         }
 
         // 원하는 스테이지로. index는 stageScenes 기준 0부터.
@@ -62,10 +73,23 @@ namespace NKY.Script.Manager
             }
 
             Load(stageScenes[index]);
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlayBgm(inGameBgm);
         }
 
-        public void LoadMenu() => Load(menuScene);
-        public void LoadStageSelect() => Load(stageSelectScene);
+        public void LoadMenu()
+        {
+            Load(menuScene);
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlayBgm(mainBgm);
+        }
+
+        public void LoadStageSelect()
+        {
+            Load(stageSelectScene);
+            IAudioService audioService = ServiceLocator.Get<IAudioService>();
+            audioService?.PlaySfx(mainBgm);
+        }
         public void LoadEnding() => Load(endingScene);
 
         private void Load(string sceneName)
