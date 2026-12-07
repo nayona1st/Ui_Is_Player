@@ -931,6 +931,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingTooltip
   stageName: {fileID: 156709647}
   stageDescription: {fileID: 953446249}
+  startButton: {fileID: 1837846030}
 --- !u!114 &372977644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1445,6 +1446,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
+--- !u!1001 &732969082
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3550482957426352889, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_Name
+      value: LevelManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226689775954987345, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 43e612f0dd8428a4ab14158168b8ebea, type: 3}
 --- !u!1 &821542214
 GameObject:
   m_ObjectHideFlags: 0
@@ -1653,63 +1711,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
---- !u!1001 &903672380
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 375
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 665
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4174319740133113450, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5833631862377213849, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
-      propertyPath: m_Name
-      value: Audio System
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 775a14d4b4fe518438ef7c2e980d44a0, type: 3}
 --- !u!1 &914061997
 GameObject:
   m_ObjectHideFlags: 0
@@ -3005,7 +3006,20 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1837846031}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 372977643}
+        m_TargetAssemblyTypeName: PSW._01.Code.StageSelect.StageBuildingTooltip,
+          Assembly-CSharp
+        m_MethodName: StartSelectedStage
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1837846031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3621,7 +3635,7 @@ SceneRoots:
   - {fileID: 1870298821}
   - {fileID: 411389594}
   - {fileID: 1325171354}
-  - {fileID: 903672380}
   - {fileID: 919505377}
   - {fileID: 525705897}
   - {fileID: 1144959373}
+  - {fileID: 732969082}

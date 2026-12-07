@@ -47,8 +47,8 @@ namespace PSW._01.Code.BlockSystem
         public ContactFilter2D ObstacleFilter =>
             new() { useTriggers = true, useLayerMask = true, layerMask = whatIsBlock };
 
-        private BlockCell _pivotCell;
         private readonly HashSet<Vector3Int> _rangeCells = new();
+        private BlockCell _pivotCell;
         private WallRangeOutline _rangeOutline;
         private bool _showRange;
         private float _nextRangeRefresh;
@@ -56,6 +56,12 @@ namespace PSW._01.Code.BlockSystem
         private void OnValidate()
         {
             _pivotCell = null;
+        }
+
+        private void OnEnable()
+        {
+            MinimapBlockEditor.EditingChanged += HandleEditingChanged;
+            HandleEditingChanged(gameObject.scene);
         }
 
         private void Start()
@@ -68,31 +74,12 @@ namespace PSW._01.Code.BlockSystem
             InitWall();
         }
 
-        private void OnEnable()
-        {
-            MinimapBlockEditor.EditingChanged += HandleEditingChanged;
-            HandleEditingChanged(gameObject.scene);
-        }
-
-        private void HandleEditingChanged(Scene scene)
-        {
-            if (scene != gameObject.scene) return;
-
-            _showRange = MinimapBlockEditor.IsEditing(scene);
-            _nextRangeRefresh = 0f;
-            if (!_showRange) _rangeOutline?.Hide();
-        }
-
         private void LateUpdate()
         {
             if (!_showRange || Wall == null || Time.unscaledTime < _nextRangeRefresh) return;
 
             _nextRangeRefresh = Time.unscaledTime + RangeRefreshInterval;
-            Physics2D.SyncTransforms();
-            _rangeCells.Clear();
-            Wall.CollectRangeCells(_rangeCells);
-            _rangeOutline ??= new WallRangeOutline(this);
-            _rangeOutline.Show(_rangeCells);
+            RefreshRange();
         }
 
         private void OnDisable()
@@ -105,6 +92,29 @@ namespace PSW._01.Code.BlockSystem
         private void OnDestroy()
         {
             _rangeOutline?.Dispose();
+        }
+
+        private void HandleEditingChanged(Scene scene)
+        {
+            if (scene != gameObject.scene) return;
+
+            // 편집 모드일 때만 벽이 움직일 수 있는 범위를 보여준다.
+            _showRange = MinimapBlockEditor.IsEditing(scene);
+            _nextRangeRefresh = 0f;
+
+            if (!_showRange)
+                _rangeOutline?.Hide();
+        }
+
+        private void RefreshRange()
+        {
+            Physics2D.SyncTransforms();
+
+            _rangeCells.Clear();
+            Wall.CollectRangeCells(_rangeCells);
+
+            _rangeOutline ??= new WallRangeOutline(this);
+            _rangeOutline.Show(_rangeCells);
         }
 
         private bool TryInitSnapper()

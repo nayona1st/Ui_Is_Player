@@ -28,6 +28,7 @@ namespace PSW._01.Code.BlockSystem
         public virtual bool TryRotate(int direction) => false;
         public virtual void Cancel() { }
 
+        // 편집 모드에서 이 벽이 갈 수 있는 모든 칸을 cells에 모은다. (범위 표시용)
         public abstract void CollectRangeCells(HashSet<Vector3Int> cells);
 
         // 목표 위치에 벽을 놓을 수 있는지는 벽마다 다르게 검사한다.
