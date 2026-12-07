@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d4a9154273627e4ca54dd4fb7a71a99, type: 3}
+  m_Name: Stage12
+  m_EditorClassIdentifier: Assembly-CSharp::StageInfoSO
+  stageImage: {fileID: -8579145574824279062, guid: 23f3c8f43f1d6d54bbf146c353e71a84, type: 3}
+  stageID: 12
+  stageDescription: "\uC2A4\uD14C\uC774\uC9C0 12\n\uAE34\uC7A5\uD574\uC11C \uB4E4\uC774\uB9C8\uC2E0
+    \uC228 \uB54C\uBB38\uC5D0 \n\uC9C4\uC9DC \uBAA9\uC228\uC774 \uC704\uD5D8\uD574\uC9C8
+    \uC218 \uC788\uC73C\uB2C8 \n\uC8FC\uC758 \uC694\uB9DD."
