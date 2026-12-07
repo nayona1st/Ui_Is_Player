@@ -517,6 +517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.MapSystem.MinimapBlockEditor
   blockController: {fileID: 8420789253955764563}
+  openSound: {fileID: 11400000, guid: 22814389fba04f9597668a92f86ad68b, type: 2}
   duration: 0.4
   expandedScale: 3
   fadeStart: 0.55
