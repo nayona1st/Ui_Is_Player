@@ -105,7 +105,6 @@ namespace NKY.Script.Agent
 
         private void FixedUpdate()
         {
-            Debug.Log($"_isMoving {!_isMoving} / " + $"_currentPathIndex >= _currentPath.Count {_currentPathIndex} >= {_currentPath.Count}");
             if (IsGameStopped || !_isMoving || _currentPath == null ||
                 _currentPathIndex >= _currentPath.Count)
                 return;
@@ -172,7 +171,6 @@ namespace NKY.Script.Agent
             // While paused, keep the destination and calculate its path when movement resumes.
             if (IsGameStopped)
             {
-                Debug.Log("1");
                 return true;
             }
 
