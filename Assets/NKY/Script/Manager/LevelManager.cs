@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,11 +6,13 @@ namespace NKY.Script.Manager
 {
     public class LevelManager : MonoBehaviour
     {
+        private const string DefaultStageSelectScene = "Select-Stage";
+
         public static LevelManager Instance { get; private set; }
 
         [Header("고정 씬 (Build Settings에 등록된 이름)")]
         [SerializeField] private string menuScene = "Menu";
-        [SerializeField] private string stageSelectScene = "StageSelect";
+        [SerializeField] private string stageSelectScene = DefaultStageSelectScene;
         [SerializeField] private string endingScene = "Ending";
 
         [Header("스테이지 씬 (순서대로)")]
@@ -68,16 +68,23 @@ namespace NKY.Script.Manager
         public void LoadStageSelect() => Load(stageSelectScene);
         public void LoadEnding() => Load(endingScene);
 
-        private void Load(string sceneName)
+        internal static bool TryReturnToStageSelect()
+        {
+            // A stage opened directly in the editor can have no persistent menu manager.
+            return Load(Instance != null ? Instance.stageSelectScene : DefaultStageSelectScene);
+        }
+
+        private static bool Load(string sceneName)
         {
             if (!Application.CanStreamedLevelBeLoaded(sceneName))
             {
                 Debug.LogError($"[LevelManager] 로드할 수 없는 씬(Build Settings 확인): {sceneName}");
-                return;
+                return false;
             }
 
             Time.timeScale = 1f; // 일시정지 상태로 넘어가도 다음 씬이 멈추지 않게
             SceneManager.LoadScene(sceneName);
+            return true;
         }
         
         public void ExitGame() => Application.Quit();
