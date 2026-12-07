@@ -22,7 +22,7 @@ namespace GGW.game._00.Codes.Ui
             stageDescription.SetActive(true);
             
         }
-        
+            
         public void OnPointerExit(PointerEventData eventData)
         {
             stageDescription.SetActive(false);
