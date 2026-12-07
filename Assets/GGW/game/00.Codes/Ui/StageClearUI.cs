@@ -1,8 +1,10 @@
 using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using NKY.Script;
 using NKY.Script.Agent;
 using NKY.Script.Manager;
-using TMPro;
+using PSW._01.Code.CoreSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,67 +14,85 @@ namespace GGW.game._00.Codes.Ui
     {
         [SerializeField] private EventChannelSO exitEvent;
         [SerializeField] private EventChannelSO catchEvent;
-        [SerializeField] private GameObject panel;
-        [SerializeField] private TMP_Text title;
-        [SerializeField] private Button returnButton;
+        [SerializeField] private GameObject gameOverPanel;
+        [SerializeField] private GameObject gameClearPanel;
+        [SerializeField] private Button retryButton;
+        [SerializeField] private Button nextButton;
+        [SerializeField] private SoundClipSO gameOverSound;
+        [SerializeField] private SoundClipSO gameClearSound;
 
-        private bool _isShowing;
+        private GameObject _visiblePanel;
+        private bool _isLoading;
         private float _previousTimeScale;
 
         private void Awake()
         {
-            panel.SetActive(false);
+            gameOverPanel.SetActive(false);
+            gameClearPanel.SetActive(false);
         }
 
         private void OnEnable()
         {
             exitEvent.AddListener<ExitEvent>(OnEscaped);
             catchEvent.AddListener<CatchEvt>(OnCaught);
-            returnButton.onClick.AddListener(ReturnToStageSelect);
         }
 
         private void OnDisable()
         {
             exitEvent.RemoveListener<ExitEvent>(OnEscaped);
             catchEvent.RemoveListener<CatchEvt>(OnCaught);
-            returnButton.onClick.RemoveListener(ReturnToStageSelect);
-            if (!_isShowing) return;
+            if (_visiblePanel == null) return;
 
-            _isShowing = false;
             if (Time.timeScale == 0f)
                 Time.timeScale = _previousTimeScale;
-            panel.SetActive(false);
+            _visiblePanel.SetActive(false);
+            _visiblePanel = null;
+            _isLoading = false;
         }
 
-        private void OnEscaped(ExitEvent evt) => ShowPanel("탈출 성공");
+        private void OnEscaped(ExitEvent evt)
+        {
+            if (evt.Scene == gameObject.scene && TryShowPanel(gameClearPanel, nextButton, gameClearSound))
+                SaveManager.RecordStageClear(evt.Scene.name);
+        }
 
         private void OnCaught(CatchEvt evt)
         {
             var target = evt.CatchTarget;
             if (target != null && target.scene == gameObject.scene && target.GetComponentInParent<Player>() != null)
-                ShowPanel("탈출 실패");
+                TryShowPanel(gameOverPanel, retryButton, gameOverSound);
         }
 
-        private void ShowPanel(string message)
+        private bool TryShowPanel(GameObject panel, Button selectedButton, SoundClipSO sound)
         {
-            if (_isShowing) return;
+            if (_visiblePanel != null) return false;
 
-            _isShowing = true;
+            _visiblePanel = panel;
             _previousTimeScale = Time.timeScale;
             Time.timeScale = 0f;
-            title.text = message;
             panel.SetActive(true);
-            returnButton.interactable = true;
-            returnButton.Select();
+            selectedButton.Select();
+            if (ServiceLocator.TryGet<IAudioService>(out var audio))
+                audio.PlaySfx(sound);
+            return true;
         }
 
-        private void ReturnToStageSelect()
+        public void RetryStage()
         {
-            if (!_isShowing || !returnButton.interactable) return;
+            if (_visiblePanel == gameOverPanel && !_isLoading)
+                _isLoading = LevelManager.TryRetryStage(gameObject.scene);
+        }
 
-            returnButton.interactable = false;
-            if (!LevelManager.TryReturnToStageSelect())
-                returnButton.interactable = true;
+        public void LoadNextStage()
+        {
+            if (_visiblePanel == gameClearPanel && !_isLoading)
+                _isLoading = LevelManager.TryLoadNextStage(gameObject.scene);
+        }
+
+        public void ReturnToStageSelect()
+        {
+            if (_visiblePanel != null && !_isLoading)
+                _isLoading = LevelManager.TryReturnToStageSelect();
         }
     }
 }

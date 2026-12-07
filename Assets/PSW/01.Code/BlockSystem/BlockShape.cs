@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using _LumenLib.ServiceLocator;
+using PSW._01.Code.MapSystem;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 namespace PSW._01.Code.BlockSystem
@@ -21,6 +23,8 @@ namespace PSW._01.Code.BlockSystem
     [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D))]
     public class BlockShape : MonoBehaviour
     {
+        private const float RangeRefreshInterval = 0.1f;
+
         [SerializeField] private WallType wallType;
         [SerializeField] private MovementAxis movementAxis = MovementAxis.Horizontal;
         [SerializeField] private Vector2Int pivotCoordinate;
@@ -44,6 +48,10 @@ namespace PSW._01.Code.BlockSystem
             new() { useTriggers = true, useLayerMask = true, layerMask = whatIsBlock };
 
         private BlockCell _pivotCell;
+        private readonly HashSet<Vector3Int> _rangeCells = new();
+        private WallRangeOutline _rangeOutline;
+        private bool _showRange;
+        private float _nextRangeRefresh;
 
         private void OnValidate()
         {
@@ -60,9 +68,43 @@ namespace PSW._01.Code.BlockSystem
             InitWall();
         }
 
+        private void OnEnable()
+        {
+            MinimapBlockEditor.EditingChanged += HandleEditingChanged;
+            HandleEditingChanged(gameObject.scene);
+        }
+
+        private void HandleEditingChanged(Scene scene)
+        {
+            if (scene != gameObject.scene) return;
+
+            _showRange = MinimapBlockEditor.IsEditing(scene);
+            _nextRangeRefresh = 0f;
+            if (!_showRange) _rangeOutline?.Hide();
+        }
+
+        private void LateUpdate()
+        {
+            if (!_showRange || Wall == null || Time.unscaledTime < _nextRangeRefresh) return;
+
+            _nextRangeRefresh = Time.unscaledTime + RangeRefreshInterval;
+            Physics2D.SyncTransforms();
+            _rangeCells.Clear();
+            Wall.CollectRangeCells(_rangeCells);
+            _rangeOutline ??= new WallRangeOutline(this);
+            _rangeOutline.Show(_rangeCells);
+        }
+
         private void OnDisable()
         {
+            MinimapBlockEditor.EditingChanged -= HandleEditingChanged;
+            _rangeOutline?.Hide();
             Wall?.Cancel();
+        }
+
+        private void OnDestroy()
+        {
+            _rangeOutline?.Dispose();
         }
 
         private bool TryInitSnapper()

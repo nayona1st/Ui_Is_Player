@@ -718,8 +718,8 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: Ui_is_Player
-  metroPackageVersion: 
+  metroPackageName: UiisPlayer
+  metroPackageVersion: 1.0.0.0
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
@@ -727,7 +727,7 @@ PlayerSettings:
   metroCertificateNotAfter: 0000000000000000
   metroApplicationDescription: Ui_is_Player
   wsaImages: {}
-  metroTileShortName: 
+  metroTileShortName: Ui_is_Player
   metroTileShowName: 0
   metroMediumTileShowName: 0
   metroLargeTileShowName: 0

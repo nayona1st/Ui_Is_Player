@@ -46,7 +46,8 @@ namespace PSW._01.Code.BlockSystem
             float offset = Mathf.Clamp(Vector2.Dot(fromOrigin, step) / step.sqrMagnitude, -MaxOffset, MaxOffset);
 
             Vector2 target = (Vector2)origin + step * offset;
-            target = LimitDragToOpenCells(target, step.magnitude);
+            Physics2D.SyncTransforms();
+            target = LimitDragToOpenCells(StartPosition, target, step.magnitude);
 
             _wall.transform.position = new Vector3(target.x, target.y, StartPosition.z);
         }
@@ -70,15 +71,43 @@ namespace PSW._01.Code.BlockSystem
             RestoreStartPose();
         }
 
+        public override void CollectRangeCells(HashSet<Vector3Int> cells)
+        {
+            BlockSnapper grid = _wall.Snapper;
+            Vector2 start = _isDragging ? StartPosition : _wall.transform.position;
+            Vector2 wallPosition = _wall.transform.position;
+            AddOccupiedCells(start - wallPosition, cells);
+
+            Vector2 origin = grid.GetCenter(_origin);
+            Vector2 step = (Vector2)grid.GetCenter(_origin + _axisStep) - origin;
+            float cellLength = step.magnitude;
+            if (cellLength <= 0f) return;
+
+            FindPlayers();
+            for (int sign = -1; sign <= 1; sign += 2)
+            {
+                Vector2 end = LimitDragToOpenCells(start, origin + sign * MaxOffset * step, cellLength);
+                int openSteps = Mathf.RoundToInt(Vector2.Distance(start, end) / cellLength);
+                for (int i = 1; i <= openSteps; i++)
+                {
+                    Vector2 offset = start - wallPosition + sign * i * step;
+                    if (CanOccupyOffset(offset))
+                        cells.UnionWith(_occupied);
+                }
+            }
+        }
+
         protected override bool CanPlaceAtDestination()
         {
             Vector2 travel = _wall.transform.position - StartPosition;
-            return travel.sqrMagnitude != 0f && !CoversPlayerAtDestination();
+            if (travel.sqrMagnitude == 0f) return false;
+
+            FindPlayers();
+            return _players.Count == 0 || CanOccupyOffset(Vector2.zero);
         }
 
-        private Vector2 LimitDragToOpenCells(Vector2 target, float cellLength)
+        private Vector2 LimitDragToOpenCells(Vector2 start, Vector2 target, float cellLength)
         {
-            Vector2 start = StartPosition;
             Vector2 travel = target - start;
             float distance = travel.magnitude;
             if (distance == 0f) return start;
@@ -87,8 +116,6 @@ namespace PSW._01.Code.BlockSystem
             // 중간에 놓아도 항상 안전하게 스냅되도록 다음 칸 중심까지 검사한다.
             float castDistance = Mathf.Ceil(distance / cellLength) * cellLength;
             Vector2 backToStart = start - (Vector2)_wall.transform.position;
-
-            Physics2D.SyncTransforms();
 
             // 드래그 중 매 프레임 호출되므로 foreach 대신 for를 써서 GC를 줄인다.
             for (int i = 0; i < _wall.Cells.Count; i++)
@@ -122,15 +149,19 @@ namespace PSW._01.Code.BlockSystem
             return false;
         }
 
-        private bool CoversPlayerAtDestination()
+        private void FindPlayers()
         {
             _players.Clear();
             GameObject.FindGameObjectsWithTag(PlayerTag, _players);
-            if (_players.Count == 0) return false;
+        }
+
+        private bool CanOccupyOffset(Vector2 offset)
+        {
+            _occupied.Clear();
+            AddOccupiedCells(offset, _occupied);
+            if (_players.Count == 0) return true;
 
             BlockSnapper grid = _wall.Snapper;
-            CollectOccupiedCells(grid);
-
             Vector2 stepX = grid.GetCenter(_origin + Vector3Int.right) - grid.GetCenter(_origin);
             Vector2 stepY = grid.GetCenter(_origin + Vector3Int.up) - grid.GetCenter(_origin);
             Vector2 tileSize = new Vector2(stepX.magnitude, stepY.magnitude);
@@ -138,20 +169,19 @@ namespace PSW._01.Code.BlockSystem
 
             foreach (var player in _players)
             {
-                if (IsPlayerCovered(player, tileSize, angle)) return true;
+                if (IsPlayerCovered(player, tileSize, angle)) return false;
             }
 
-            return false;
+            return true;
         }
 
-        private void CollectOccupiedCells(BlockSnapper grid)
+        private void AddOccupiedCells(Vector2 offset, HashSet<Vector3Int> destination)
         {
-            _occupied.Clear();
-
-            foreach (var cell in _wall.Cells)
+            for (int i = 0; i < _wall.Cells.Count; i++)
             {
+                BlockCell cell = _wall.Cells[i];
                 if (cell.TryGetFootprint(out Vector2 center, out _, out _))
-                    _occupied.Add(grid.GetCell(center));
+                    destination.Add(_wall.Snapper.GetCell(center + offset));
             }
         }
 

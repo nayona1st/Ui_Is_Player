@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace PSW._01.Code.StageSelect
@@ -17,14 +18,36 @@ namespace PSW._01.Code.StageSelect
         [SerializeField, Min(0.01f)] private float decelerationTime = 0.2f;
         [SerializeField, Min(0.1f)] private float maxSpeed = 12f;
 
+        private static Vector2? _lastViewPosition;
+
         private Vector2 _previousScreenPos;
         private Vector2 _remainingDrag;
         private Vector2 _velocity;
         private bool _isDragging;
 
-        private void Update()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetSavedView() => _lastViewPosition = null;
+
+        private void Awake()
         {
-            Vector3 position = transform.position + (Vector3)GetPanOffset(Time.unscaledDeltaTime);
+            if (!_lastViewPosition.HasValue) return;
+
+            Vector2 saved = _lastViewPosition.Value;
+            SetTargetPosition(new Vector3(saved.x, saved.y, transform.position.z));
+        }
+
+        private void OnEnable() => RenderPipelineManager.endCameraRendering += RememberView;
+
+        private void RememberView(ScriptableRenderContext context, Camera camera)
+        {
+            // Cinemachine damping can leave the visible camera behind the drag target.
+            if (camera == sceneCamera) _lastViewPosition = camera.transform.position;
+        }
+
+        private void Update() => SetTargetPosition(transform.position + (Vector3)GetPanOffset(Time.unscaledDeltaTime));
+
+        private void SetTargetPosition(Vector3 position)
+        {
             Vector3 min = mapRect.TransformPoint(mapRect.rect.min);
             Vector3 max = mapRect.TransformPoint(mapRect.rect.max);
             float halfHeight = sceneCamera.orthographicSize;
@@ -115,7 +138,11 @@ namespace PSW._01.Code.StageSelect
             _velocity = Vector2.zero;
         }
 
-        private void OnDisable() => StopMovement();
+        private void OnDisable()
+        {
+            RenderPipelineManager.endCameraRendering -= RememberView;
+            StopMovement();
+        }
 
         private void OnApplicationFocus(bool hasFocus)
         {

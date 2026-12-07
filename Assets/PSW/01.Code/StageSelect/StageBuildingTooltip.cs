@@ -1,56 +1,43 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.UI;
 
 namespace PSW._01.Code.StageSelect
 {
+    // Dismiss the previous selection on press before the EventSystem opens a new one on release.
     [RequireComponent(typeof(CanvasGroup))]
-    public class StageBuildingTooltip : MonoBehaviour, IPointerExitHandler
+    [DefaultExecutionOrder(-100)]
+    public class StageBuildingTooltip : MonoBehaviour
     {
         [SerializeField] private TMP_Text stageName;
         [SerializeField] private TMP_Text stageDescription;
 
-        private StageBuildingHover _owner;
         private CanvasGroup _group;
 
-        private void OnEnable()
-        {
-            _group = GetComponent<CanvasGroup>();
-            _group.alpha = 1f;
-            _group.blocksRaycasts = true;
-        }
+        private void Awake() => _group = GetComponent<CanvasGroup>();
 
-        private void LateUpdate()
+        private void OnEnable() => _group.alpha = 1f;
+
+        private void Update()
         {
             var mouse = Mouse.current;
-            bool held = mouse != null && mouse.leftButton.isPressed;
-            float alpha = held ? 0f : 1f;
-            if (_group.alpha == alpha) return;
-            _group.alpha = alpha;
+            if (mouse == null) return;
 
-            if (held)
+            var button = mouse.leftButton;
+            if (button.wasPressedThisFrame && !RectTransformUtility.RectangleContainsScreenPoint(
+                    (RectTransform)transform, mouse.position.ReadValue()))
             {
-                // A press that started on the tooltip button still needs its release event.
-                var events = EventSystem.current;
-                var input = events == null ? null : events.currentInputModule as InputSystemUIInputModule;
-                var hit = input == null ? null : input.GetLastRaycastResult(mouse.deviceId).gameObject;
-                _group.blocksRaycasts = mouse.leftButton.wasPressedThisFrame && hit != null &&
-                                        hit.transform.IsChildOf(transform);
+                gameObject.SetActive(false);
                 return;
             }
 
-            if (!_group.blocksRaycasts && mouse != null)
-                PositionPanel(mouse.position.ReadValue());
-            _group.blocksRaycasts = true;
+            // A button pressed inside the panel still needs to receive its release.
+            float alpha = button.isPressed ? 0f : 1f;
+            if (_group.alpha != alpha) _group.alpha = alpha;
         }
 
-        public void Show(StageBuildingHover building, int number, string description, Vector2 screenPos)
+        public void Show(int number, string description, Vector2 screenPos)
         {
-            if (_owner == building) return;
-
-            _owner = building;
             stageName.SetText("Stage {0}", number);
             stageDescription.text = description;
             PositionPanel(screenPos);
@@ -70,20 +57,5 @@ namespace PSW._01.Code.StageSelect
             float y = Mathf.Clamp(point.y, bounds.yMin + half.y, bounds.yMax - half.y);
             panel.localPosition = new Vector3(x, y, 0f);
         }
-
-        public void OnPointerExit(PointerEventData eventData) => HideIfPointerLeft(eventData);
-
-        public void HideIfPointerLeft(PointerEventData eventData)
-        {
-            if (_owner == null) return;
-
-            var hit = eventData.pointerCurrentRaycast.gameObject;
-            if (hit != null && (hit.transform.IsChildOf(transform) || hit.transform.IsChildOf(_owner.transform)))
-                return;
-
-            gameObject.SetActive(false);
-        }
-
-        private void OnDisable() => _owner = null;
     }
 }

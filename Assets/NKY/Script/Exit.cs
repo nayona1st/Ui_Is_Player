@@ -1,12 +1,18 @@
 ﻿using _LumenLib.CoreSystem.EventChannelSystem.Runtime;
 using GGW.game._00.Codes.Traps;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace NKY.Script
 {
     public class ExitEvent : GameEvent
     {
-        
+        public Scene Scene { get; }
+
+        public ExitEvent(Scene scene)
+        {
+            Scene = scene;
+        }
     }
     public class Exit : Trap
     {
@@ -33,7 +39,7 @@ namespace NKY.Script
                 return false;
 
             _hasGem = false;
-            exitEvent.RaiseEvent(new ExitEvent());
+            exitEvent.RaiseEvent(new ExitEvent(gameObject.scene));
             return true;
         }
 

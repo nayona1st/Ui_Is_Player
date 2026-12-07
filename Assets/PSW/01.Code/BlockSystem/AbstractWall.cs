@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PSW._01.Code.BlockSystem
@@ -26,6 +27,8 @@ namespace PSW._01.Code.BlockSystem
         public virtual bool EndDrag(Vector2 pointer) => false;
         public virtual bool TryRotate(int direction) => false;
         public virtual void Cancel() { }
+
+        public abstract void CollectRangeCells(HashSet<Vector3Int> cells);
 
         // 목표 위치에 벽을 놓을 수 있는지는 벽마다 다르게 검사한다.
         protected abstract bool CanPlaceAtDestination();
