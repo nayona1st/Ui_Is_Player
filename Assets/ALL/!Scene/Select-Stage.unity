@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 143301292}
   - component: {fileID: 143301291}
   - component: {fileID: 143301290}
+  - component: {fileID: 143301293}
   m_Layer: 5
   m_Name: Building 02
   m_TagString: Untagged
@@ -184,7 +185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -210,6 +211,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 143301288}
   m_CullTransparentMesh: 1
+--- !u!114 &143301293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143301288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &156709645
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,7 +477,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -529,6 +542,7 @@ GameObject:
   - component: {fileID: 180137767}
   - component: {fileID: 180137766}
   - component: {fileID: 180137765}
+  - component: {fileID: 180137768}
   m_Layer: 5
   m_Name: Building 18
   m_TagString: Untagged
@@ -582,7 +596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -608,6 +622,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180137763}
   m_CullTransparentMesh: 1
+--- !u!114 &180137768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180137763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &201489968
 GameObject:
   m_ObjectHideFlags: 0
@@ -757,6 +783,7 @@ GameObject:
   - component: {fileID: 317015064}
   - component: {fileID: 317015063}
   - component: {fileID: 317015062}
+  - component: {fileID: 317015065}
   m_Layer: 5
   m_Name: Building 06
   m_TagString: Untagged
@@ -810,7 +837,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -836,6 +863,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 317015060}
   m_CullTransparentMesh: 1
+--- !u!114 &317015065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317015060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &372977641
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,6 +887,7 @@ GameObject:
   - component: {fileID: 372977645}
   - component: {fileID: 372977644}
   - component: {fileID: 372977643}
+  - component: {fileID: 372977646}
   m_Layer: 7
   m_Name: Stage Details
   m_TagString: Untagged
@@ -929,6 +969,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 372977641}
   m_CullTransparentMesh: 1
+--- !u!225 &372977646
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 372977641}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &385170234
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,6 +993,7 @@ GameObject:
   - component: {fileID: 385170238}
   - component: {fileID: 385170237}
   - component: {fileID: 385170236}
+  - component: {fileID: 385170239}
   m_Layer: 5
   m_Name: Building 14
   m_TagString: Untagged
@@ -994,7 +1047,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1020,6 +1073,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 385170234}
   m_CullTransparentMesh: 1
+--- !u!114 &385170239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385170234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &411389590
 GameObject:
   m_ObjectHideFlags: 0
@@ -1213,7 +1278,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 0, y: 0, z: 0}
+    PositionDamping: {x: 0.22, y: 0.22, z: 0}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
@@ -1288,6 +1353,7 @@ GameObject:
   - component: {fileID: 569884727}
   - component: {fileID: 569884726}
   - component: {fileID: 569884725}
+  - component: {fileID: 569884728}
   m_Layer: 5
   m_Name: Building 20
   m_TagString: Untagged
@@ -1341,7 +1407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1367,6 +1433,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 569884723}
   m_CullTransparentMesh: 1
+--- !u!114 &569884728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569884723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &821542214
 GameObject:
   m_ObjectHideFlags: 0
@@ -1379,6 +1457,7 @@ GameObject:
   - component: {fileID: 821542218}
   - component: {fileID: 821542217}
   - component: {fileID: 821542216}
+  - component: {fileID: 821542219}
   m_Layer: 5
   m_Name: Building 03
   m_TagString: Untagged
@@ -1432,7 +1511,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1458,6 +1537,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 821542214}
   m_CullTransparentMesh: 1
+--- !u!114 &821542219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821542214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &867066162
 GameObject:
   m_ObjectHideFlags: 0
@@ -1470,6 +1561,7 @@ GameObject:
   - component: {fileID: 867066166}
   - component: {fileID: 867066165}
   - component: {fileID: 867066164}
+  - component: {fileID: 867066167}
   m_Layer: 5
   m_Name: Building 08
   m_TagString: Untagged
@@ -1523,7 +1615,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1549,6 +1641,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 867066162}
   m_CullTransparentMesh: 1
+--- !u!114 &867066167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867066162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1001 &903672380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1618,6 +1722,7 @@ GameObject:
   - component: {fileID: 914062001}
   - component: {fileID: 914062000}
   - component: {fileID: 914061999}
+  - component: {fileID: 914062002}
   m_Layer: 5
   m_Name: Building 09
   m_TagString: Untagged
@@ -1671,7 +1776,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1697,6 +1802,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 914061997}
   m_CullTransparentMesh: 1
+--- !u!114 &914062002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914061997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &919505376
 GameObject:
   m_ObjectHideFlags: 0
@@ -1892,6 +2009,7 @@ GameObject:
   - component: {fileID: 977484865}
   - component: {fileID: 977484864}
   - component: {fileID: 977484863}
+  - component: {fileID: 977484866}
   m_Layer: 5
   m_Name: Building 19
   m_TagString: Untagged
@@ -1945,7 +2063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1971,6 +2089,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 977484861}
   m_CullTransparentMesh: 1
+--- !u!114 &977484866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977484861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1069654992
 GameObject:
   m_ObjectHideFlags: 0
@@ -1983,6 +2113,7 @@ GameObject:
   - component: {fileID: 1069654996}
   - component: {fileID: 1069654995}
   - component: {fileID: 1069654994}
+  - component: {fileID: 1069654997}
   m_Layer: 5
   m_Name: Building 04
   m_TagString: Untagged
@@ -2036,7 +2167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2062,6 +2193,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1069654992}
   m_CullTransparentMesh: 1
+--- !u!114 &1069654997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1069654992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1077127196
 GameObject:
   m_ObjectHideFlags: 0
@@ -2074,6 +2217,7 @@ GameObject:
   - component: {fileID: 1077127200}
   - component: {fileID: 1077127199}
   - component: {fileID: 1077127198}
+  - component: {fileID: 1077127201}
   m_Layer: 5
   m_Name: Building 01
   m_TagString: Untagged
@@ -2127,7 +2271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2153,6 +2297,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1077127196}
   m_CullTransparentMesh: 1
+--- !u!114 &1077127201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1077127196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1144959369
 GameObject:
   m_ObjectHideFlags: 0
@@ -2267,6 +2423,7 @@ GameObject:
   - component: {fileID: 1157117201}
   - component: {fileID: 1157117200}
   - component: {fileID: 1157117199}
+  - component: {fileID: 1157117202}
   m_Layer: 5
   m_Name: Building 12
   m_TagString: Untagged
@@ -2320,7 +2477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2346,6 +2503,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1157117197}
   m_CullTransparentMesh: 1
+--- !u!114 &1157117202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157117197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1161268730
 GameObject:
   m_ObjectHideFlags: 0
@@ -2358,6 +2527,7 @@ GameObject:
   - component: {fileID: 1161268734}
   - component: {fileID: 1161268733}
   - component: {fileID: 1161268732}
+  - component: {fileID: 1161268735}
   m_Layer: 5
   m_Name: Building 17
   m_TagString: Untagged
@@ -2411,7 +2581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2437,6 +2607,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161268730}
   m_CullTransparentMesh: 1
+--- !u!114 &1161268735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161268730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1200634089
 GameObject:
   m_ObjectHideFlags: 0
@@ -2449,6 +2631,7 @@ GameObject:
   - component: {fileID: 1200634093}
   - component: {fileID: 1200634092}
   - component: {fileID: 1200634091}
+  - component: {fileID: 1200634094}
   m_Layer: 5
   m_Name: Building 11
   m_TagString: Untagged
@@ -2502,7 +2685,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2528,6 +2711,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1200634089}
   m_CullTransparentMesh: 1
+--- !u!114 &1200634094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200634089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1325171351
 GameObject:
   m_ObjectHideFlags: 0
@@ -2619,6 +2814,7 @@ GameObject:
   - component: {fileID: 1516124987}
   - component: {fileID: 1516124986}
   - component: {fileID: 1516124985}
+  - component: {fileID: 1516124988}
   m_Layer: 5
   m_Name: Building 16
   m_TagString: Untagged
@@ -2672,7 +2868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2698,6 +2894,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1516124983}
   m_CullTransparentMesh: 1
+--- !u!114 &1516124988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516124983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1837846027
 GameObject:
   m_ObjectHideFlags: 0
@@ -2833,6 +3041,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1837846027}
   m_CullTransparentMesh: 1
+--- !u!1 &1870298819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1870298821}
+  - component: {fileID: 1870298820}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1870298820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870298819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: e7db16e4d29ace841af4906788c6a5a7, type: 2}
+--- !u!4 &1870298821
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870298819}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.6545599, y: 0.043923363, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1876175939
 GameObject:
   m_ObjectHideFlags: 0
@@ -2845,6 +3102,7 @@ GameObject:
   - component: {fileID: 1876175943}
   - component: {fileID: 1876175942}
   - component: {fileID: 1876175941}
+  - component: {fileID: 1876175944}
   m_Layer: 5
   m_Name: Building 13
   m_TagString: Untagged
@@ -2898,7 +3156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -2924,6 +3182,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1876175939}
   m_CullTransparentMesh: 1
+--- !u!114 &1876175944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876175939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &1975468254
 GameObject:
   m_ObjectHideFlags: 0
@@ -2936,6 +3206,7 @@ GameObject:
   - component: {fileID: 1975468258}
   - component: {fileID: 1975468257}
   - component: {fileID: 1975468256}
+  - component: {fileID: 1975468259}
   m_Layer: 5
   m_Name: Building 07
   m_TagString: Untagged
@@ -2989,7 +3260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -3015,6 +3286,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1975468254}
   m_CullTransparentMesh: 1
+--- !u!114 &1975468259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975468254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &2021910474
 GameObject:
   m_ObjectHideFlags: 0
@@ -3027,6 +3310,7 @@ GameObject:
   - component: {fileID: 2021910478}
   - component: {fileID: 2021910477}
   - component: {fileID: 2021910476}
+  - component: {fileID: 2021910479}
   m_Layer: 5
   m_Name: Building 10
   m_TagString: Untagged
@@ -3080,7 +3364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -3106,6 +3390,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2021910474}
   m_CullTransparentMesh: 1
+--- !u!114 &2021910479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021910474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &2044675733
 GameObject:
   m_ObjectHideFlags: 0
@@ -3118,6 +3414,7 @@ GameObject:
   - component: {fileID: 2044675737}
   - component: {fileID: 2044675736}
   - component: {fileID: 2044675735}
+  - component: {fileID: 2044675738}
   m_Layer: 5
   m_Name: Building 15
   m_TagString: Untagged
@@ -3171,7 +3468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -3197,6 +3494,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2044675733}
   m_CullTransparentMesh: 1
+--- !u!114 &2044675738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044675733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1 &2133256951
 GameObject:
   m_ObjectHideFlags: 0
@@ -3209,6 +3518,7 @@ GameObject:
   - component: {fileID: 2133256955}
   - component: {fileID: 2133256954}
   - component: {fileID: 2133256953}
+  - component: {fileID: 2133256956}
   m_Layer: 5
   m_Name: Building 05
   m_TagString: Untagged
@@ -3262,7 +3572,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00748d4c79ba2de48a94e94b7b7ad8b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -3288,11 +3598,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2133256951}
   m_CullTransparentMesh: 1
+--- !u!114 &2133256956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133256951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1a412f24246a54ca93a85d893c4020, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.StageSelect.StageBuildingGlowMesh
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 160248682}
+  - {fileID: 1870298821}
   - {fileID: 411389594}
   - {fileID: 1325171354}
   - {fileID: 903672380}

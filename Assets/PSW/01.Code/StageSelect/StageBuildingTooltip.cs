@@ -1,15 +1,50 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 
 namespace PSW._01.Code.StageSelect
 {
+    [RequireComponent(typeof(CanvasGroup))]
     public class StageBuildingTooltip : MonoBehaviour, IPointerExitHandler
     {
         [SerializeField] private TMP_Text stageName;
         [SerializeField] private TMP_Text stageDescription;
 
         private StageBuildingHover _owner;
+        private CanvasGroup _group;
+
+        private void OnEnable()
+        {
+            _group = GetComponent<CanvasGroup>();
+            _group.alpha = 1f;
+            _group.blocksRaycasts = true;
+        }
+
+        private void LateUpdate()
+        {
+            var mouse = Mouse.current;
+            bool held = mouse != null && mouse.leftButton.isPressed;
+            float alpha = held ? 0f : 1f;
+            if (_group.alpha == alpha) return;
+            _group.alpha = alpha;
+
+            if (held)
+            {
+                // A press that started on the tooltip button still needs its release event.
+                var events = EventSystem.current;
+                var input = events == null ? null : events.currentInputModule as InputSystemUIInputModule;
+                var hit = input == null ? null : input.GetLastRaycastResult(mouse.deviceId).gameObject;
+                _group.blocksRaycasts = mouse.leftButton.wasPressedThisFrame && hit != null &&
+                                        hit.transform.IsChildOf(transform);
+                return;
+            }
+
+            if (!_group.blocksRaycasts && mouse != null)
+                PositionPanel(mouse.position.ReadValue());
+            _group.blocksRaycasts = true;
+        }
 
         public void Show(StageBuildingHover building, int number, string description, Vector2 screenPos)
         {

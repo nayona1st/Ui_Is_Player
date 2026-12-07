@@ -13,42 +13,84 @@ namespace PSW._01.Code.StageSelect
     {
         [SerializeField] private Camera sceneCamera;
         [SerializeField] private RectTransform mapRect;
+        [SerializeField, Min(0.01f)] private float accelerationTime = 0.045f;
+        [SerializeField, Min(0.01f)] private float decelerationTime = 0.2f;
+        [SerializeField, Min(0.1f)] private float maxSpeed = 12f;
 
         private Vector2 _previousScreenPos;
+        private Vector2 _remainingDrag;
+        private Vector2 _velocity;
         private bool _isDragging;
 
         private void Update()
         {
-            Vector3 position = transform.position;
-            var mouse = Mouse.current;
-            if (mouse != null && mouse.leftButton.isPressed)
-            {
-                Vector2 screenPos = MouseClass.GetScreenPos();
-                if (mouse.leftButton.wasPressedThisFrame)
-                {
-                    _isDragging = CanStartDrag(mouse.deviceId);
-                    _previousScreenPos = screenPos;
-                }
-
-                if (_isDragging)
-                {
-                    Vector3 previous = sceneCamera.ScreenToWorldPoint(_previousScreenPos);
-                    Vector3 current = sceneCamera.ScreenToWorldPoint(screenPos);
-                    position += previous - current;
-                    _previousScreenPos = screenPos;
-                }
-            }
-            else
-            {
-                _isDragging = false;
-            }
-
+            Vector3 position = transform.position + (Vector3)GetPanOffset(Time.unscaledDeltaTime);
             Vector3 min = mapRect.TransformPoint(mapRect.rect.min);
             Vector3 max = mapRect.TransformPoint(mapRect.rect.max);
             float halfHeight = sceneCamera.orthographicSize;
-            position.x = ClampAxis(position.x, min.x, max.x, halfHeight * sceneCamera.aspect);
-            position.y = ClampAxis(position.y, min.y, max.y, halfHeight);
-            transform.position = position;
+            float x = ClampAxis(position.x, min.x, max.x, halfHeight * sceneCamera.aspect);
+            float y = ClampAxis(position.y, min.y, max.y, halfHeight);
+            if (x != position.x)
+            {
+                _remainingDrag.x = 0f;
+                _velocity.x = 0f;
+            }
+            if (y != position.y)
+            {
+                _remainingDrag.y = 0f;
+                _velocity.y = 0f;
+            }
+            transform.position = new Vector3(x, y, position.z);
+        }
+
+        private Vector2 GetPanOffset(float deltaTime)
+        {
+            var mouse = Mouse.current;
+            if (mouse == null)
+            {
+                StopMovement();
+                return Vector2.zero;
+            }
+            if (deltaTime <= 0f) return Vector2.zero;
+
+            var button = mouse.leftButton;
+            if (button.wasPressedThisFrame)
+            {
+                StopMovement();
+                _isDragging = button.isPressed && CanStartDrag(mouse.deviceId);
+                _previousScreenPos = MouseClass.GetScreenPos();
+            }
+
+            if (_isDragging)
+            {
+                Vector2 screenPos = MouseClass.GetScreenPos();
+                bool movedOnRelease = button.wasReleasedThisFrame && screenPos != _previousScreenPos;
+                _isDragging = button.isPressed;
+                if (_isDragging || movedOnRelease)
+                {
+                    Vector2 previous = sceneCamera.ScreenToWorldPoint(_previousScreenPos);
+                    Vector2 current = sceneCamera.ScreenToWorldPoint(screenPos);
+                    _previousScreenPos = screenPos;
+
+                    // Carry unconsumed drag distance across frames between mouse samples.
+                    _remainingDrag += previous - current;
+                    _remainingDrag = Vector2.ClampMagnitude(_remainingDrag, maxSpeed * accelerationTime);
+                    Vector2 step = Vector2.SmoothDamp(Vector2.zero, _remainingDrag, ref _velocity,
+                        accelerationTime, maxSpeed, deltaTime);
+                    _remainingDrag -= step;
+                    return step;
+                }
+            }
+
+            if (_velocity.sqrMagnitude < 0.02f * 0.02f)
+            {
+                _velocity = Vector2.zero;
+                return Vector2.zero;
+            }
+
+            Vector2 previousVelocity = _velocity;
+            _velocity *= Mathf.Exp(-deltaTime / decelerationTime);
+            return (previousVelocity - _velocity) * decelerationTime;
         }
 
         private bool CanStartDrag(int deviceId)
@@ -66,11 +108,18 @@ namespace PSW._01.Code.StageSelect
             return Mathf.Clamp(value, min + halfView, max - halfView);
         }
 
-        private void OnDisable() => _isDragging = false;
+        private void StopMovement()
+        {
+            _isDragging = false;
+            _remainingDrag = Vector2.zero;
+            _velocity = Vector2.zero;
+        }
+
+        private void OnDisable() => StopMovement();
 
         private void OnApplicationFocus(bool hasFocus)
         {
-            if (!hasFocus) _isDragging = false;
+            if (!hasFocus) StopMovement();
         }
     }
 }
