@@ -62,7 +62,7 @@ namespace GGW.game._00.Codes
             }
             DontDestroyOnLoad(gameObject);
             DontDestroyOnLoad(settingPanel);
-            settingPanelCanvas.alpha = 0;
+            SetPanelVisible(settingPanelCanvas, false);
         }
 
         private void Start()
@@ -72,8 +72,8 @@ namespace GGW.game._00.Codes
                 t.enabled = false;
             }
 
-            gameOverPanel.alpha = 0;
-            gameClearPanel.alpha = 0;
+            SetPanelVisible(gameOverPanel, false);
+            SetPanelVisible(gameClearPanel, false);
             
             gameOverEvent.AddListener<UiEvent>(GameOver);
             gameClearEvent.AddListener<UiEvent>(GameClear);
@@ -81,14 +81,14 @@ namespace GGW.game._00.Codes
 
         private void GameOver(UiEvent evt)
         {
-            gameOverPanel.alpha = 1;
+            SetPanelVisible(gameOverPanel, true);
             IAudioService audioService = ServiceLocator.Get<IAudioService>();
             audioService?.PlaySfx(gameOverSound);
         }
         
         private void GameClear(UiEvent evt)
         {
-            gameClearPanel.alpha = 1;
+            SetPanelVisible(gameClearPanel, true);
             IAudioService audioService = ServiceLocator.Get<IAudioService>();
             audioService?.PlaySfx(gameClearSound);
         }
@@ -117,14 +117,21 @@ namespace GGW.game._00.Codes
 
         private void Open()
         {
-            settingPanelCanvas.alpha = 1;
+            SetPanelVisible(settingPanelCanvas, true);
             //settingPanel.SetActive(true);
             
         }
         private void Close()
         {
-            settingPanelCanvas.alpha = 0;
+            SetPanelVisible(settingPanelCanvas, false);
             //settingPanel.SetActive(false);
+        }
+
+        private static void SetPanelVisible(CanvasGroup panel, bool visible)
+        {
+            panel.alpha = visible ? 1f : 0f;
+            panel.interactable = visible;
+            panel.blocksRaycasts = visible;
         }
 
         public void OnSound()
