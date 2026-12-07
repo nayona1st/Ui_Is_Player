@@ -1,8 +1,5 @@
-using System;
-using System.Collections;
 using _LumenLib.ServiceLocator;
 using _LumenLib.SoundSystem.Runtime;
-using DG.Tweening;
 using UnityEngine;
 
 namespace GGW.game._00.Codes.Traps

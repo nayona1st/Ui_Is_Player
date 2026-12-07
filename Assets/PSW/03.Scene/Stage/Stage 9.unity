@@ -1148,6 +1148,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1.05
       objectReference: {fileID: 0}
+    - target: {fileID: 3445539567017549589, guid: ede5f12c937f3044da54831244e66534, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 3542062845335867675, guid: ede5f12c937f3044da54831244e66534, type: 3}
       propertyPath: orthographic size
       value: 7.09
@@ -1252,6 +1256,35 @@ PrefabInstance:
     - target: {fileID: 598858523069354918, guid: 1d436312c8aa20044aec3829babef888, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966030854596821706, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: 'managedReferences[2278676443307966555]'
+      value: 'Unity.Behavior Unity.Behavior.BlackboardVariable`1[[System.Single,
+        mscorlib]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966030854596821706, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: managedReferences[2278676443307966555].Name
+      value: PatrolWaitTime
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966030854596821706, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: m_BlackboardVariableOverridesList.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966030854596821706, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: managedReferences[2278676443307966555].m_Value
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966030854596821706, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: 'm_BlackboardVariableOverridesList.Array.data[7]'
+      value: 2278676443307966555
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966030854596821706, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: managedReferences[2278676443307966555].GUID.m_Value0
+      value: 18161857578969693472
+      objectReference: {fileID: 0}
+    - target: {fileID: 3966030854596821706, guid: 1d436312c8aa20044aec3829babef888, type: 3}
+      propertyPath: managedReferences[2278676443307966555].GUID.m_Value1
+      value: 14905276919124829732
       objectReference: {fileID: 0}
     - target: {fileID: 4527630287320403577, guid: 1d436312c8aa20044aec3829babef888, type: 3}
       propertyPath: patrolPath.Array.size

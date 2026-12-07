@@ -31,8 +31,12 @@ public partial class PatrolAction : Action
         
         if(_moveModule == null ||  _patrolModule == null)
             return Status.Failure;
+        
+        if(_moveModule.IsGameStopped)
+            return Status.Failure;
 
         _currentPatrolPoint = _patrolModule.GetNextPatrolPoint();
+        
         if (!_moveModule.SetDestination(_currentPatrolPoint.position))
         {
             return Status.Failure;
@@ -77,8 +81,10 @@ public partial class PatrolAction : Action
 
     private bool MoveToNextPoint()
     {
+        if (_moveModule.IsGameStopped)
+            return false;
         _currentPatrolPoint = _patrolModule.GetNextPatrolPoint();
-
+        
         if (_currentPatrolPoint == null)
             return false;
 

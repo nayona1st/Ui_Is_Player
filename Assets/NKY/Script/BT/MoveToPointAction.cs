@@ -30,6 +30,9 @@ public partial class MoveToPointAction : Action
         
         _endPosition = Point.Value;
         
+        if(_moveModule.IsGameStopped)
+            return Status.Failure;
+        
         if(!_moveModule.SetDestination(_endPosition))
             return Status.Failure;
         
