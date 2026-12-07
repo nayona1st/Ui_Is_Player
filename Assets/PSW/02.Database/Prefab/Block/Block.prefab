@@ -106,6 +106,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 4389876835491097915}
     m_Modifications:
     - target: {fileID: 1612861585606689596, guid: 2649eb9a8854839439dcb79c448ea6ce, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1612861585606689596, guid: 2649eb9a8854839439dcb79c448ea6ce, type: 3}
       propertyPath: m_Name
       value: Snap_Particle
       objectReference: {fileID: 0}

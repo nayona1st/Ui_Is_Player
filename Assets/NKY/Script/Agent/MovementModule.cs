@@ -45,7 +45,6 @@ namespace NKY.Script.Agent
 
         public bool IsGameStopped { get; private set; }
         public bool IsMoving => _isMoving;
-        public bool IsPaused { get; private set; }
         public event Action OnDestinationReached;
         public event Action OnPathFailed;
         
@@ -66,14 +65,27 @@ namespace NKY.Script.Agent
 
         public void GameStop()
         {
+            GameStop(keepDestination: false);
+        }
+
+        public void GameStop(bool keepDestination)
+        {
+            if (IsGameStopped) return;
             IsGameStopped = true;
-            StopMovement();
+            if (keepDestination) StopPathOnly();
+            else StopMovement();
+
+            _ownerRb.angularVelocity = 0f;
+            _constraintsBeforePause = _ownerRb.constraints;
+            _ownerRb.constraints = RigidbodyConstraints2D.FreezeAll;
         }
 
         public void GameStart()
         {
+            if (!IsGameStopped) return;
             IsGameStopped = false;
-            StopMovement();
+            _ownerRb.constraints = _constraintsBeforePause;
+            if (_hasDestination) RefreshDestination();
         }
 
         private void Start()
@@ -89,7 +101,7 @@ namespace NKY.Script.Agent
 
         private void FixedUpdate()
         {
-            if (!_isMoving || !IsGameStopped || _currentPath == null ||
+            if (IsGameStopped || !_isMoving || _currentPath == null ||
                 _currentPathIndex >= _currentPath.Count)
                 return;
 
@@ -147,7 +159,7 @@ namespace NKY.Script.Agent
                 return false;
 
             // While paused, keep the destination and calculate its path when movement resumes.
-            if (IsPaused) return true;
+            if (IsGameStopped) return true;
 
             if (_aStar == null)
                 _aStar = new GraphAStar(_gridManager.GraphProvider);
@@ -236,25 +248,6 @@ namespace NKY.Script.Agent
             State = MovementState.Idle;
         }
 
-        public void SetPaused(bool paused)
-        {
-            if (IsPaused == paused) return;
-            IsPaused = paused;
-
-            if (paused)
-            {
-                StopPathOnly();
-                _ownerRb.angularVelocity = 0f;
-                _constraintsBeforePause = _ownerRb.constraints;
-                _ownerRb.constraints = RigidbodyConstraints2D.FreezeAll;
-            }
-            else
-            {
-                _ownerRb.constraints = _constraintsBeforePause;
-                if (_hasDestination) RefreshDestination();
-            }
-        }
-        
         private void MoveAlongPath()
         {
             Vector2 targetWorldPos = _currentPath[_currentPathIndex].WorldPosition;

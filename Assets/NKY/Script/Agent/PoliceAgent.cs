@@ -57,10 +57,10 @@ namespace NKY.Script.Agent
 
         private void SetMinimapPaused(bool paused)
         {
-            if (MoveModule.IsPaused == paused) return;
-            MoveModule.SetPaused(paused);
+            if (MoveModule.IsGameStopped == paused) return;
             if (paused)
             {
+                MoveModule.GameStop(keepDestination: true);
                 _behaviorEnabledBeforePause = BehaviorAgent.enabled;
                 _animationSpeedBeforePause = AnimModule.AnimCompo.speed;
                 BehaviorAgent.enabled = false;
@@ -68,6 +68,7 @@ namespace NKY.Script.Agent
             }
             else
             {
+                MoveModule.GameStart();
                 BehaviorAgent.enabled = _behaviorEnabledBeforePause;
                 AnimModule.AnimCompo.speed = _animationSpeedBeforePause;
             }
@@ -75,7 +76,7 @@ namespace NKY.Script.Agent
 
         public void Listen(AlarmEvent evt)
         {
-            if (MoveModule.IsPaused) return;
+            if (MoveModule.IsGameStopped) return;
             BehaviorAgent.GetVariable("State",  out BlackboardVariable<PoliceState> state);
             if(state.Value == PoliceState.CATCH || state.Value == PoliceState.CHASE)
                 return;
@@ -87,7 +88,7 @@ namespace NKY.Script.Agent
 
         public void Slowed(float speedMultiplier, float duration)
         {
-            if (!MoveModule.IsPaused) MoveModule.StopMovement();
+            if (!MoveModule.IsGameStopped) MoveModule.StopMovement();
             float speed = MoveModule.MoveSpeed * (1 - speedMultiplier);
             if (MoveModule.CurrentSpeed < speed)
                 return;

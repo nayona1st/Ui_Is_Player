@@ -464,7 +464,7 @@ GameObject:
   - component: {fileID: 5868940099160048316}
   - component: {fileID: 5613467514186724733}
   - component: {fileID: 3545054122805691785}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rotating Wall Straight
   m_TagString: Untagged
   m_Icon: {fileID: 0}

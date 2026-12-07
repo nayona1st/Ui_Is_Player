@@ -66,19 +66,25 @@ namespace PSW._01.Code.MapSystem
             bool wasEditing = Editing;
             _opening = opening;
             _progress = progress;
-            if (Editing != wasEditing)
-                EditingChanged?.Invoke(gameObject.scene);
+            if (Editing == wasEditing) return;
+
+            var scene = gameObject.scene;
+            if (player != null)
+            {
+                var movement = player.GetModule<MovementModule>();
+                if (movement != null)
+                {
+                    if (IsEditing(scene)) movement.GameStop();
+                    else movement.GameStart();
+                }
+            }
+            EditingChanged?.Invoke(scene);
         }
 
         private void Open()
         {
             if (Time.timeScale == 0f) return;
 
-            if (!_opening && player != null)
-            {
-                var movement = player.GetModule<MovementModule>();
-                if (movement != null) movement.StopMovement();
-            }
             SetTransition(true, _progress);
         }
 

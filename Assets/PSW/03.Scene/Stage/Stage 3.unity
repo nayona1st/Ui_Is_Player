@@ -1619,7 +1619,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4485859439164793159, guid: 6c5536dbd05e392459d088898d7ca7cf, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1691,6 +1691,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2319416053795721085, guid: 52c81c19aa7f84e4790d67faa7b9176c, type: 3}
+      propertyPath: obstacleLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 3388893042653802577, guid: 52c81c19aa7f84e4790d67faa7b9176c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.5
