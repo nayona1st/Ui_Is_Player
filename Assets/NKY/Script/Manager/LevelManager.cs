@@ -7,13 +7,13 @@ namespace NKY.Script.Manager
 {
     public class LevelManager : MonoBehaviour
     {
-        private const string DefaultStageSelectScene = "Select-Stage";
-        private const string DefaultEndingScene = "Ending";
+        private const string DefaultStageSelectScene = "02.Select-Stage";
+        private const string DefaultEndingScene = "03.EndingScene";
 
         public static LevelManager Instance { get; private set; }
 
         [Header("고정 씬 (Build Settings에 등록된 이름)")]
-        [SerializeField] private string menuScene = "Menu";
+        [SerializeField] private string menuScene = "01.MainMenu";
         [SerializeField] private string stageSelectScene = DefaultStageSelectScene;
         [SerializeField] private string endingScene = DefaultEndingScene;
 
@@ -22,11 +22,10 @@ namespace NKY.Script.Manager
 
         private void Awake()
         {
+            // 메인 메뉴에 다시 들어오면 새로 로드된 인스턴스가 이전 인스턴스를 대체한다.
+            // (씬 버튼 OnClick 이 새 인스턴스를 참조하므로, 새 쪽을 살려야 종료 버튼 등이 끊기지 않는다.)
             if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
+                Destroy(Instance.gameObject);
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
@@ -103,6 +102,7 @@ namespace NKY.Script.Manager
         public void LoadMenu() => Load(menuScene);
         public void LoadStageSelect() => Load(stageSelectScene);
         public void LoadEnding() => Load(endingScene);
+        public bool CanLoadEnding() => !string.IsNullOrEmpty(endingScene) && Application.CanStreamedLevelBeLoaded(endingScene);
 
         internal static bool TryReturnToStageSelect()
         {

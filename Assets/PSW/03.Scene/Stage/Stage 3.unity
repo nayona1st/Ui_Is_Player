@@ -1611,7 +1611,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4096201631423583585, guid: 6c5536dbd05e392459d088898d7ca7cf, type: 3}
       propertyPath: whatIsBlock.m_Bits
-      value: 200
+      value: 456
       objectReference: {fileID: 0}
     - target: {fileID: 4485859439164793159, guid: 6c5536dbd05e392459d088898d7ca7cf, type: 3}
       propertyPath: m_Name

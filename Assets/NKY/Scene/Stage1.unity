@@ -153,6 +153,7 @@ MonoBehaviour:
   whatIsBlock:
     serializedVersion: 2
     m_Bits: 64
+  selectSound: {fileID: 0}
 --- !u!4 &73485691
 Transform:
   m_ObjectHideFlags: 0
@@ -239,13 +240,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockShape
   wallType: 0
+  movementAxis: 0
   pivotCoordinate: {x: 0, y: 0}
   blockData: {fileID: 11400000, guid: fd698b3cb26050145bed11556938771b, type: 2}
   whatIsBlock:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 320
   snapParticle: {fileID: 0}
-  _blocks:
+  blocks:
   - {fileID: 230343140}
   - {fileID: 364080292}
   - {fileID: 1335868398}
@@ -339,6 +341,7 @@ MonoBehaviour:
   animHashList:
   - {fileID: 11400000, guid: b1862f980f6585f41b987e8c817c1237, type: 2}
   - {fileID: 11400000, guid: a91147b79d0c07045ab1a3f5927e5cc2, type: 2}
+  walkSound: {fileID: 0}
 --- !u!212 &344780203
 SpriteRenderer:
   serializedVersion: 2
@@ -1430,6 +1433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c08d8f9d1c74bd3b5b544741716640b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NKY.Script.Agent.TestPlayer
+  movePingEvent: {fileID: 0}
 --- !u!50 &1552701895
 Rigidbody2D:
   serializedVersion: 5

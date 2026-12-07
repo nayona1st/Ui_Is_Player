@@ -766,16 +766,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f894911d0da14290a4b29190624a2cb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockShape
+  wallType: 0
+  movementAxis: 0
+  pivotCoordinate: {x: 0, y: 0}
+  blockData: {fileID: 0}
+  whatIsBlock:
+    serializedVersion: 2
+    m_Bits: 320
+  snapParticle: {fileID: 0}
   blocks:
   - {fileID: 606301875}
   - {fileID: 2112051874}
   - {fileID: 857725248}
   - {fileID: 217473262}
   - {fileID: 1302218863}
-  whatIsBlock:
-    serializedVersion: 2
-    m_Bits: 64
-  _canSnap: 1
 --- !u!4 &606301877
 Transform:
   m_ObjectHideFlags: 0
@@ -1533,16 +1537,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f894911d0da14290a4b29190624a2cb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockShape
+  wallType: 0
+  movementAxis: 0
+  pivotCoordinate: {x: 0, y: 0}
+  blockData: {fileID: 0}
+  whatIsBlock:
+    serializedVersion: 2
+    m_Bits: 320
+  snapParticle: {fileID: 0}
   blocks:
   - {fileID: 1227922588}
   - {fileID: 755983022}
   - {fileID: 859863965}
   - {fileID: 730657282}
   - {fileID: 1907339664}
-  whatIsBlock:
-    serializedVersion: 2
-    m_Bits: 64
-  _canSnap: 1
 --- !u!114 &1227922588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1776,16 +1784,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f894911d0da14290a4b29190624a2cb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockShape
+  wallType: 0
+  movementAxis: 0
+  pivotCoordinate: {x: 0, y: 0}
+  blockData: {fileID: 0}
+  whatIsBlock:
+    serializedVersion: 2
+    m_Bits: 320
+  snapParticle: {fileID: 0}
   blocks:
   - {fileID: 1370949239}
   - {fileID: 100409643}
   - {fileID: 1813057129}
   - {fileID: 197669020}
   - {fileID: 377580405}
-  whatIsBlock:
-    serializedVersion: 2
-    m_Bits: 64
-  _canSnap: 1
 --- !u!4 &1370949241
 Transform:
   m_ObjectHideFlags: 0
@@ -1861,10 +1873,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5480a863813e46109fb481872c6beedd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockController
+  evtChannel: {fileID: 0}
   input: {fileID: 11400000, guid: cc5ceaa9ea1c9974fad72c98ae2551f5, type: 2}
   whatIsBlock:
     serializedVersion: 2
     m_Bits: 64
+  selectSound: {fileID: 0}
 --- !u!4 &1706261466
 Transform:
   m_ObjectHideFlags: 0

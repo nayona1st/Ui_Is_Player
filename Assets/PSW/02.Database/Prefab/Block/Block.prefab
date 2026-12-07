@@ -86,12 +86,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f894911d0da14290a4b29190624a2cb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PSW._01.Code.BlockSystem.BlockShape
+  wallType: 0
+  movementAxis: 0
+  pivotCoordinate: {x: 0, y: 0}
   blockData: {fileID: 11400000, guid: fd698b3cb26050145bed11556938771b, type: 2}
   whatIsBlock:
     serializedVersion: 2
-    m_Bits: 201
+    m_Bits: 457
   snapParticle: {fileID: 2724433395008122088}
-  _blocks:
+  blocks:
   - {fileID: 3623903389985575913}
   - {fileID: 0}
   - {fileID: 0}
@@ -106,12 +109,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 4389876835491097915}
     m_Modifications:
     - target: {fileID: 1612861585606689596, guid: 2649eb9a8854839439dcb79c448ea6ce, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1612861585606689596, guid: 2649eb9a8854839439dcb79c448ea6ce, type: 3}
       propertyPath: m_Name
       value: Snap_Particle
+      objectReference: {fileID: 0}
+    - target: {fileID: 1612861585606689596, guid: 2649eb9a8854839439dcb79c448ea6ce, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2036335656801224938, guid: 2649eb9a8854839439dcb79c448ea6ce, type: 3}
       propertyPath: InitialModule.startColor.minColor.b

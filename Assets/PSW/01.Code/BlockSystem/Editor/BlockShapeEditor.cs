@@ -108,6 +108,9 @@ namespace PSW._01.Code.BlockSystem.Editor
 
         private void DrawWallSettings()
         {
+            // 씬 전환·플레이 모드 종료 등으로 대상이 파괴된 뒤에도 인스펙터가 한두 프레임 더 그려질 수 있다.
+            if (IsTargetDestroyed()) return;
+
             serializedObject.UpdateIfRequiredOrScript();
             if (_wallTypeProp.hasMultipleDifferentValues) return;
 
@@ -172,7 +175,7 @@ namespace PSW._01.Code.BlockSystem.Editor
 
         private void RefreshToolState()
         {
-            if (_initCellButton == null) return;
+            if (_initCellButton == null || IsTargetDestroyed()) return;
 
             serializedObject.UpdateIfRequiredOrScript();
             bool hasData = _blockDataProp.hasMultipleDifferentValues || _blockDataProp.objectReferenceValue != null;
@@ -180,6 +183,8 @@ namespace PSW._01.Code.BlockSystem.Editor
             _initCellButton.SetEnabled(hasData);
             _missingDataHelpBox.style.display = hasData ? DisplayStyle.None : DisplayStyle.Flex;
         }
+
+        private bool IsTargetDestroyed() => target == null || serializedObject.targetObject == null;
 
         private void OnClickInitCell()
         {

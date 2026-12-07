@@ -51,6 +51,7 @@ namespace PSW._01.Code.MapSystem
 
             movement.StopMovement();
             player.enabled = false;
+            player.IsHidden = true;
             visual.forceRenderingOff = true;
             _occupied = true;
         }
@@ -63,7 +64,10 @@ namespace PSW._01.Code.MapSystem
                 visual.forceRenderingOff = false;
 
             if (player != null)
+            {
                 player.enabled = true;
+                player.IsHidden = false;
+            }
         }
     }
 }

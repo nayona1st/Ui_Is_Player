@@ -723,6 +723,7 @@ GameObject:
   - component: {fileID: 122526631}
   - component: {fileID: 122526630}
   - component: {fileID: 122526629}
+  - component: {fileID: 122526633}
   m_Layer: 5
   m_Name: Setting-Canvas
   m_TagString: Untagged
@@ -815,6 +816,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &122526633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122526628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ca086bea056a164397ff0f79ea86079, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GGW.game._00.Codes.Ui.AudioVolumeSettings
+  mixer: {fileID: 24100000, guid: 60e1899473047ba40b86506c6a301d05, type: 2}
+  masterSlider: {fileID: 1589920377}
+  bgmSlider: {fileID: 1075505212}
+  sfxSlider: {fileID: 1702307972}
 --- !u!1 &124530301
 GameObject:
   m_ObjectHideFlags: 0
@@ -2528,6 +2545,7 @@ MonoBehaviour:
   gameClearSound: {fileID: 11400000, guid: 55bde35c489742959b159572c89cf1d8, type: 2}
   gameOverEvent: {fileID: 11400000, guid: b02ff6b59cbcaf34bb2c8b2f29870005, type: 2}
   gameClearEvent: {fileID: 11400000, guid: 3e0cb156150e8d74c833f33354f594b3, type: 2}
+  fallbackMenuScene: MainMenu
 --- !u!4 &499263039
 Transform:
   m_ObjectHideFlags: 0
@@ -5117,9 +5135,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dfe429f484743d6a71f2d68ee554d7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NKY.Script.Manager.LevelManager
-  menuScene: MainMenu
-  stageSelectScene: Select-Stage
-  endingScene: endingz
+  menuScene: 01.MainMenu
+  stageSelectScene: 02.Select-Stage
+  endingScene: 03.EndingScene
   stageScenes:
   - Stage 1
   - Stage 2
@@ -6520,19 +6538,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1570746123}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1139156564}
-        m_TargetAssemblyTypeName: NKY.Script.Manager.LevelManager, Assembly-CSharp
-        m_MethodName: LoadStageSelect
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1570746123
 MonoBehaviour:
   m_ObjectHideFlags: 0
