@@ -18,6 +18,7 @@ namespace GGW.game._00.Codes
         
         [Header("settingPanel")]
         [SerializeField] private GameObject settingPanel;
+        [SerializeField] private CanvasGroup settingPanelCanvas;
 
         [Header("Main BTNs")] 
         [SerializeField] private Image[] selectedImages;
@@ -61,7 +62,7 @@ namespace GGW.game._00.Codes
             }
             DontDestroyOnLoad(gameObject);
             DontDestroyOnLoad(settingPanel);
-            
+            settingPanelCanvas.alpha = 0;
         }
 
         private void Start()
@@ -116,12 +117,14 @@ namespace GGW.game._00.Codes
 
         private void Open()
         {
-            settingPanel.SetActive(true);
+            settingPanelCanvas.alpha = 1;
+            //settingPanel.SetActive(true);
             
         }
         private void Close()
         {
-            settingPanel.SetActive(false);
+            settingPanelCanvas.alpha = 0;
+            //settingPanel.SetActive(false);
         }
 
         public void OnSound()
