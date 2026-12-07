@@ -1878,7 +1878,7 @@ MonoBehaviour:
   whatIsBlock:
     serializedVersion: 2
     m_Bits: 64
-  selectSound: {fileID: 0}
+  selectSound: {fileID: 11400000, guid: 77fa01c467b446d291683cad80b436c8, type: 2}
 --- !u!4 &1706261466
 Transform:
   m_ObjectHideFlags: 0

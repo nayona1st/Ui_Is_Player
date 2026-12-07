@@ -7,6 +7,8 @@ Shader "PSW/UI/Stage Building Glow"
         _GlowColor ("Glow Color", Color) = (1, 0.86, 0.12, 0.88)
         _GlowRadius ("Glow Radius (Sprite Pixels)", Range(0, 12)) = 6
         _GlowEmission ("Glow Emission", Range(0, 4)) = 1
+        // 플레이 중 StageBuildingGlowMesh가 스프라이트마다 한 번 구워서 넣는다.
+        [HideInInspector][NoScaleOffset] _GlowTex ("Baked Glow", 2D) = "black" {}
 
         [HideInInspector] _StencilComp ("Stencil Comparison", Float) = 8
         [HideInInspector] _Stencil ("Stencil ID", Float) = 0
@@ -51,6 +53,7 @@ Shader "PSW/UI/Stage Building Glow"
             #pragma fragment frag
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
+            #pragma multi_compile_local _ _GLOW_BAKED
 
             #include "UnityCG.cginc"
 
@@ -83,6 +86,11 @@ Shader "PSW/UI/Stage Building Glow"
             float4 _ClipRect;
             float _UIMaskSoftnessX;
             float _UIMaskSoftnessY;
+            sampler2D _GlowTex;
+            float4 _GlowTex_TexelSize;
+
+            // StageBuildingGlowMesh.PaddingInTexels와 같아야 한다.
+            #define GLOW_PADDING 12.0
 
             Varyings vert(Attributes input)
             {
@@ -130,6 +138,14 @@ Shader "PSW/UI/Stage Building Glow"
                 return 1.0 - smoothstep(0.0, radius, sqrt(bestSq));
             }
 
+            // 미리 구운 글로우 텍스처는 스프라이트 영역 + 사방 GLOW_PADDING 텍셀을 덮는다.
+            half BakedGlow(float2 uv, float4 bounds)
+            {
+                float2 origin = round(bounds.xy * _MainTex_TexelSize.zw) - GLOW_PADDING;
+                float2 glowUV = (uv * _MainTex_TexelSize.zw - origin) * _GlowTex_TexelSize.xy;
+                return tex2D(_GlowTex, glowUV).r;
+            }
+
             half4 frag(Varyings input) : SV_Target
             {
                 half4 sprite = 0;
@@ -139,7 +155,14 @@ Shader "PSW/UI/Stage Building Glow"
                 half halo = 0;
                 UNITY_BRANCH
                 if (sprite.a < 1.0 && _GlowRadius > 0.0 && _GlowColor.a > 0.0)
-                    halo = OuterGlow(input.uv, input.spriteBounds) * _GlowColor.a * (1.0 - sprite.a);
+                {
+                    #ifdef _GLOW_BAKED
+                    half glow = BakedGlow(input.uv, input.spriteBounds);
+                    #else
+                    half glow = OuterGlow(input.uv, input.spriteBounds);
+                    #endif
+                    halo = glow * _GlowColor.a * (1.0 - sprite.a);
+                }
 
                 half4 result = half4(sprite.rgb * sprite.a + _GlowColor.rgb * (_GlowEmission * halo), sprite.a + halo);
                 result.rgb *= input.color.rgb;

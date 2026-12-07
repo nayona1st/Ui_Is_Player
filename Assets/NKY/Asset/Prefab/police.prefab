@@ -241,7 +241,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b1862f980f6585f41b987e8c817c1237, type: 2}
   - {fileID: 11400000, guid: f08d14f672cf0e941a09544e33451e90, type: 2}
   - {fileID: 11400000, guid: 8d6099b3b835505438d6943e48c8a8c2, type: 2}
-  walkSound: {fileID: 0}
+  walkSound: {fileID: 11400000, guid: cc33fe1f72ff4519aeba7b7d4131d76e, type: 2}
 --- !u!1 &4366417474086331282
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,8 +411,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   <CatchEvent>k__BackingField: {fileID: 11400000, guid: b02ff6b59cbcaf34bb2c8b2f29870005, type: 2}
-  <SearchSound>k__BackingField: {fileID: 0}
-  <ChaseSound>k__BackingField: {fileID: 0}
+  <SearchSound>k__BackingField: {fileID: 11400000, guid: 44c0ad25ac0f4e75ac3a840014e77b38, type: 2}
+  <ChaseSound>k__BackingField: {fileID: 11400000, guid: 8872f459ca8546438fe3df0d694c4ca6, type: 2}
 --- !u!114 &3966030854596821706
 MonoBehaviour:
   m_ObjectHideFlags: 0

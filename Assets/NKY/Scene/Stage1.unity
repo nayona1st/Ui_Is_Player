@@ -153,7 +153,7 @@ MonoBehaviour:
   whatIsBlock:
     serializedVersion: 2
     m_Bits: 64
-  selectSound: {fileID: 0}
+  selectSound: {fileID: 11400000, guid: 77fa01c467b446d291683cad80b436c8, type: 2}
 --- !u!4 &73485691
 Transform:
   m_ObjectHideFlags: 0
@@ -341,7 +341,7 @@ MonoBehaviour:
   animHashList:
   - {fileID: 11400000, guid: b1862f980f6585f41b987e8c817c1237, type: 2}
   - {fileID: 11400000, guid: a91147b79d0c07045ab1a3f5927e5cc2, type: 2}
-  walkSound: {fileID: 0}
+  walkSound: {fileID: 11400000, guid: 82240ee275999e143b101fec14d49f5b, type: 2}
 --- !u!212 &344780203
 SpriteRenderer:
   serializedVersion: 2

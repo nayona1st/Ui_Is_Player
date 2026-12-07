@@ -1,15 +1,40 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace PSW._01.Code.StageSelect
 {
     // 건물 이미지 주위에 빛(글로우)이 그려질 여백을 만들기 위해 UI 메시를 바깥으로 넓힌다.
+    // 플레이 중에는 글로우 모양을 스프라이트마다 한 번만 텍스처로 구워서, 셰이더가 매 프레임
+    // 픽셀마다 주변 텍셀을 수백 번 샘플링하지 않도록 한다.
     [RequireComponent(typeof(Image))]
     [DisallowMultipleComponent]
     public class StageBuildingGlowMesh : BaseMeshEffect
     {
-        // 글로우 머티리얼이 쓰는 최대 반지름만큼 여백을 둔다.
+        // 글로우 머티리얼이 쓰는 최대 반지름만큼 여백을 둔다. 셰이더의 GLOW_PADDING과 같아야 한다.
         private const float PaddingInTexels = 12f;
+        private const int Padding = (int)PaddingInTexels;
+        private const string BakedKeyword = "_GLOW_BAKED";
+        private static readonly int GlowTexId = Shader.PropertyToID("_GlowTex");
+        private static readonly int GlowRadiusId = Shader.PropertyToID("_GlowRadius");
+
+        // 같은 스프라이트를 쓰는 글로우끼리, 그리고 씬을 다시 열 때도 구운 결과를 재사용한다.
+        private static readonly Dictionary<(Material, Sprite), Material> BakedMaterials = new();
+
+        private Material _sourceMaterial;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetCache()
+        {
+            BakedMaterials.Clear();
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            if (Application.isPlaying)
+                ApplyBakedGlow();
+        }
 
         public override void ModifyMesh(VertexHelper mesh)
         {
@@ -47,6 +72,114 @@ namespace PSW._01.Code.StageSelect
 
                 mesh.SetUIVertex(vertex, i);
             }
+        }
+
+        private void ApplyBakedGlow()
+        {
+            var image = (Image)graphic;
+            if (_sourceMaterial == null)
+                _sourceMaterial = image.material;
+
+            Sprite sprite = image.sprite;
+            if (sprite == null || _sourceMaterial == null || !_sourceMaterial.HasProperty(GlowTexId)) return;
+
+            var key = (_sourceMaterial, sprite);
+            if (!BakedMaterials.TryGetValue(key, out Material baked) || baked == null)
+            {
+                Texture2D glowTexture = BakeGlowTexture(sprite, _sourceMaterial.GetFloat(GlowRadiusId));
+                // 구울 수 없는 스프라이트는 기존 실시간 셰이더 경로를 그대로 쓴다.
+                if (glowTexture == null) return;
+
+                baked = new Material(_sourceMaterial) { name = _sourceMaterial.name + " (Baked)" };
+                baked.SetTexture(GlowTexId, glowTexture);
+                baked.EnableKeyword(BakedKeyword);
+                BakedMaterials[key] = baked;
+            }
+
+            image.material = baked;
+        }
+
+        // 셰이더의 OuterGlow와 같은 결과를 계산한다.
+        // 거리 = min(dx² + dy² + (1 - alpha) * r²)은 x, y로 분리되므로 가로/세로 두 번에 나눠 계산한다.
+        private static Texture2D BakeGlowTexture(Sprite sprite, float radius)
+        {
+            Texture2D source = sprite.texture;
+            if (source == null || !source.isReadable) return null;
+            if (sprite.packed && sprite.packingMode == SpritePackingMode.Tight) return null;
+
+            radius = Mathf.Min(radius, PaddingInTexels);
+            if (radius <= 0f) return null;
+
+            Rect rect = sprite.textureRect;
+            int sx = Mathf.RoundToInt(rect.x);
+            int sy = Mathf.RoundToInt(rect.y);
+            int w = Mathf.RoundToInt(rect.width);
+            int h = Mathf.RoundToInt(rect.height);
+            if (w <= 0 || h <= 0) return null;
+
+            Color[] pixels = source.GetPixels(sx, sy, w, h);
+            float radiusSq = radius * radius;
+            var cost = new float[w * h];
+            for (int i = 0; i < cost.Length; i++)
+                cost[i] = (1f - pixels[i].a) * radiusSq;
+
+            int outW = w + Padding * 2;
+            int outH = h + Padding * 2;
+
+            // 1단계: 각 원본 줄마다, 출력 열 기준으로 가로 방향 최솟값.
+            var horizontal = new float[h * outW];
+            for (int i = 0; i < outW; i++)
+            {
+                int q = i - Padding;
+                int x0 = Mathf.Max(0, Mathf.FloorToInt(q + 0.5f - radius));
+                int x1 = Mathf.Min(w - 1, Mathf.FloorToInt(q + 0.5f + radius));
+                for (int y = 0; y < h; y++)
+                {
+                    float best = radiusSq;
+                    int row = y * w;
+                    for (int x = x0; x <= x1; x++)
+                    {
+                        float dx = Mathf.Max(Mathf.Abs(q - x) - 0.5f, 0f);
+                        float v = dx * dx + cost[row + x];
+                        if (v < best) best = v;
+                    }
+                    horizontal[y * outW + i] = best;
+                }
+            }
+
+            // 2단계: 세로 방향 최솟값을 구해 글로우 세기로 바꾼다.
+            var result = new byte[outW * outH];
+            for (int j = 0; j < outH; j++)
+            {
+                int q = j - Padding;
+                int y0 = Mathf.Max(0, Mathf.FloorToInt(q + 0.5f - radius));
+                int y1 = Mathf.Min(h - 1, Mathf.FloorToInt(q + 0.5f + radius));
+                for (int i = 0; i < outW; i++)
+                {
+                    float best = radiusSq;
+                    for (int y = y0; y <= y1; y++)
+                    {
+                        float dy = Mathf.Max(Mathf.Abs(q - y) - 0.5f, 0f);
+                        float v = dy * dy + horizontal[y * outW + i];
+                        if (v < best) best = v;
+                    }
+
+                    float t = Mathf.Clamp01(Mathf.Sqrt(best) / radius);
+                    float glow = 1f - t * t * (3f - 2f * t);
+                    result[j * outW + i] = (byte)Mathf.RoundToInt(glow * 255f);
+                }
+            }
+
+            var texture = new Texture2D(outW, outH, TextureFormat.R8, false, true)
+            {
+                name = sprite.name + " Glow",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear,
+            };
+            texture.SetPixelData(result, 0);
+            // CPU 쪽 사본은 더 필요 없으므로 버린다.
+            texture.Apply(false, true);
+            return texture;
         }
     }
 }
