@@ -73,27 +73,34 @@ namespace PSW._01.Code.BlockSystem
 
         public override void CollectRangeCells(HashSet<Vector3Int> cells)
         {
-            BlockSnapper grid = _wall.Snapper;
+            // 드래그 중이면 드래그를 시작한 자리 기준으로 범위를 계산한다.
             Vector2 start = _isDragging ? StartPosition : _wall.transform.position;
-            Vector2 wallPosition = _wall.transform.position;
-            AddOccupiedCells(start - wallPosition, cells);
+            Vector2 toStart = start - (Vector2)_wall.transform.position;
+            AddOccupiedCells(toStart, cells);
 
+            BlockSnapper grid = _wall.Snapper;
             Vector2 origin = grid.GetCenter(_origin);
             Vector2 step = (Vector2)grid.GetCenter(_origin + _axisStep) - origin;
-            float cellLength = step.magnitude;
-            if (cellLength <= 0f) return;
+            if (step.magnitude <= 0f) return;
 
             FindPlayers();
-            for (int sign = -1; sign <= 1; sign += 2)
+            CollectRangeInDirection(cells, start, toStart, origin, step, -1);
+            CollectRangeInDirection(cells, start, toStart, origin, step, 1);
+        }
+
+        // 한 방향(-1 또는 1)으로 막히기 전까지 한 칸씩 가 보면서 놓을 수 있는 칸을 모은다.
+        private void CollectRangeInDirection(HashSet<Vector3Int> cells, Vector2 start, Vector2 toStart,
+            Vector2 origin, Vector2 step, int direction)
+        {
+            float cellLength = step.magnitude;
+            Vector2 end = LimitDragToOpenCells(start, origin + direction * MaxOffset * step, cellLength);
+            int openSteps = Mathf.RoundToInt(Vector2.Distance(start, end) / cellLength);
+
+            for (int i = 1; i <= openSteps; i++)
             {
-                Vector2 end = LimitDragToOpenCells(start, origin + sign * MaxOffset * step, cellLength);
-                int openSteps = Mathf.RoundToInt(Vector2.Distance(start, end) / cellLength);
-                for (int i = 1; i <= openSteps; i++)
-                {
-                    Vector2 offset = start - wallPosition + sign * i * step;
-                    if (CanOccupyOffset(offset))
-                        cells.UnionWith(_occupied);
-                }
+                Vector2 offset = toStart + direction * i * step;
+                if (CanOccupyOffset(offset))
+                    cells.UnionWith(_occupied);
             }
         }
 
@@ -155,6 +162,7 @@ namespace PSW._01.Code.BlockSystem
             GameObject.FindGameObjectsWithTag(PlayerTag, _players);
         }
 
+        // 벽을 offset만큼 옮겼을 때 플레이어를 덮지 않는지 검사한다. (차지하는 칸은 _occupied에 남는다)
         private bool CanOccupyOffset(Vector2 offset)
         {
             _occupied.Clear();
