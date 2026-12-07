@@ -1959,12 +1959,12 @@ Tilemap:
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - m_RefCount: 21
-    m_Data: {fileID: 11400000, guid: ea127ade03522864091e4e7b173bb228, type: 2}
+    m_Data: {fileID: 11400000, guid: 386887a093c841fdbb447281ec4c1f7d, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   m_TileSpriteArray:
   - m_RefCount: 21
-    m_Data: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    m_Data: {fileID: 21300000, guid: 3aa5eb98993249feae9ab92454a72e43, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   m_TileMatrixArray:
