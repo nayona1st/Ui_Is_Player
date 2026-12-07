@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using _LumenLib.ServiceLocator;
+using _LumenLib.SoundSystem.Runtime;
 using NKY.Script.Agent;
 using PSW._01.Code.BlockSystem;
 using UnityEngine;
@@ -15,6 +17,7 @@ namespace PSW._01.Code.MapSystem
 
         [SerializeField] private BlockController blockController;
         [SerializeField] private Player player;
+        [SerializeField] private SoundClipSO openSound;
         [SerializeField, Min(0.01f)] private float duration = 0.4f;
         [Tooltip("Minimum zoom. Larger viewports automatically increase the scale.")]
         [SerializeField, Min(1f)] private float expandedScale = 3f;
@@ -59,11 +62,16 @@ namespace PSW._01.Code.MapSystem
 
         private void Open()
         {
-            if (!_opening && player != null)
+            if (_opening)
+                return;
+
+            if (player != null)
             {
                 var movement = player.GetModule<MovementModule>();
                 if (movement != null) movement.StopMovement();
             }
+
+            ServiceLocator.Get<IAudioService>()?.PlaySfx(openSound);
             _opening = true;
         }
 
