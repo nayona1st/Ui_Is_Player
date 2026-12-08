@@ -72,7 +72,12 @@ namespace GGW.game._00.Codes
             Instance = this;
             MakePersistent(gameObject);
             if (settingPanel != null)
+            {
+                // 표시 여부는 CanvasGroup 으로만 제어한다.
+                // 씬에 비활성으로 저장돼 있어도 UI 가 뜨도록 루트는 항상 켜 둔다.
+                settingPanel.SetActive(true);
                 MakePersistent(settingPanel);
+            }
 
             ResetUi();
         }

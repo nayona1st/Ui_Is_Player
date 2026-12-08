@@ -18,8 +18,11 @@ namespace NKY.Script.Agent
             pingPos = pos;
         }
     }
-    public class Player : AbstractAgent, ISlowable, IUseVentable
+    public class Player : AbstractAgent, ISlowable, IUseVentable, IHideable
     {
+        // 은신처에 들어가 있는 동안 true. CCTV·경찰 시야가 이 값을 보고 감지를 건너뛴다.
+        public bool IsHidden { get; set; }
+
         [SerializeField] private EventChannelSO movePingEvent;
         private Camera _cam;
 

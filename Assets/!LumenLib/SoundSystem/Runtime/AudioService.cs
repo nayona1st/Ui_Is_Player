@@ -18,6 +18,15 @@ namespace _LumenLib.SoundSystem.Runtime
 
         private void Awake()
         {
+            // 메인 메뉴 재진입 등으로 중복 생성되면 기존 영속 서비스를 유지한다.
+            // (중복이 자신을 등록했다가 파괴되면서 NullAudioService 로 덮어써 효과음이 끊기던 문제)
+            if (Services.TryGet<IAudioService>(out var existing) && existing is AudioService other &&
+                other != null && other != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             if (soundPlayerPoolItem == null)
             {
                 Debug.LogError("[AudioService] SoundPlayer pool item is not assigned.", this);

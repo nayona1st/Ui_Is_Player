@@ -65,27 +65,33 @@ namespace GGW.game._00.Codes.CCTV
             Vector2[] uv = new Vector2[vertices.Length];
             int[] triangles = new int[raycastCount * 3];
         
+            Vector2 origin = transform.position;
             vertices[0] = Vector3.zero;
-        
+
             int vertexIndex = 1;
             int trianglesIndex = 0;
-            
+
             for (int i = 0; i <= raycastCount; i++)
             {
                 Vector3 vertex;
-                
-                Vector2 origin = transform.position;
+
                 Vector2 direction = UtilsClass.GetVectorFromAngle(transform.eulerAngles.z + angle).normalized;
                 
                 RaycastHit2D hit = Physics2D.Raycast(origin, direction, viewDistance, fovLayer);
+
+                // 숨어 있는 대상은 시야를 막지도, 감지되지도 않는다. 뒤의 장애물까지 다시 쏜다.
+                if (hit.collider != null && IsHiddenTarget(hit.collider))
+                    hit = Physics2D.Raycast(origin, direction, viewDistance, obstacleLayer);
                 
                 bool hitSomething = hit.collider != null;
                 
-                if (!hitSomething)
-                {
-                    vertex = UtilsClass.GetVectorFromAngle(angle) * viewDistance;
-                }
-                else
+                // 레이캐스트는 월드 단위, 메시는 로컬 단위라서 끝점을 로컬로 변환해야
+                // 오브젝트 스케일이 1이 아니어도 보이는 범위와 감지 범위가 일치한다.
+                Vector2 endPoint = hitSomething ? hit.point : origin + direction * viewDistance;
+                vertex = transform.InverseTransformPoint(endPoint);
+                vertex.z = 0f;
+
+                if (hitSomething)
                 {
                     bool isTarget = (_targetLayer.value & (1 << hit.collider.gameObject.layer)) != 0;
                     
@@ -101,7 +107,6 @@ namespace GGW.game._00.Codes.CCTV
                             isIn = false;
                         }
                     }
-                    vertex = UtilsClass.GetVectorFromAngle(angle) * ((hit.distance / viewDistance) * viewDistance);
                 }
                 vertices[vertexIndex] = vertex;
                 if (i > 0)
@@ -124,6 +129,12 @@ namespace GGW.game._00.Codes.CCTV
             mesh.triangles = triangles;
             mesh.uv = uv;
         
+        }
+
+        private static bool IsHiddenTarget(Collider2D col)
+        {
+            var hideable = col.GetComponentInParent<IHideable>();
+            return hideable != null && hideable.IsHidden;
         }
     }
 }

@@ -9,11 +9,9 @@ using UnityEngine.UI;
 
 namespace PSW._01.Code.StageSelect
 {
-    // EventSystem이 이번 프레임의 UI 레이캐스트를 끝낸 뒤에 읽어야 하므로 늦게 실행한다.
     [DefaultExecutionOrder(100)]
     public class StageSelectCameraDrag : MonoBehaviour
     {
-        // 이 속도보다 느려지면 관성을 멈춘다.
         private const float StopSpeed = 0.02f;
 
         [SerializeField] private Camera sceneCamera;
@@ -22,7 +20,6 @@ namespace PSW._01.Code.StageSelect
         [SerializeField, Min(0.01f)] private float decelerationTime = 0.2f;
         [SerializeField, Min(0.1f)] private float maxSpeed = 12f;
 
-        // 씬을 다시 열었을 때 이전에 보던 위치로 돌아가기 위해 저장한다.
         private static Vector2? _lastViewPosition;
 
         private Vector2 _previousScreenPos;
@@ -69,12 +66,10 @@ namespace PSW._01.Code.StageSelect
 
         private void HandleEndCameraRendering(ScriptableRenderContext context, Camera camera)
         {
-            // 시네머신 댐핑 때문에 실제 화면은 드래그 목표보다 늦을 수 있어서, 실제 카메라 위치를 저장한다.
             if (camera == sceneCamera)
                 _lastViewPosition = camera.transform.position;
         }
 
-        // 카메라가 맵 밖을 보지 않도록 위치를 제한한다.
         private void SetTargetPosition(Vector3 position)
         {
             Vector3 min = mapRect.TransformPoint(mapRect.rect.min);
@@ -83,7 +78,6 @@ namespace PSW._01.Code.StageSelect
             float x = ClampAxis(position.x, min.x, max.x, halfHeight * sceneCamera.aspect);
             float y = ClampAxis(position.y, min.y, max.y, halfHeight);
 
-            // 맵 끝에 닿은 축은 남은 드래그와 관성을 없앤다.
             if (x != position.x)
             {
                 _remainingDrag.x = 0f;
@@ -137,7 +131,6 @@ namespace PSW._01.Code.StageSelect
             Vector2 current = sceneCamera.ScreenToWorldPoint(screenPos);
             _previousScreenPos = screenPos;
 
-            // 마우스 입력 사이에 다 못 움직인 거리는 다음 프레임으로 넘긴다.
             _remainingDrag += previous - current;
             _remainingDrag = Vector2.ClampMagnitude(_remainingDrag, maxSpeed * accelerationTime);
 
@@ -147,7 +140,6 @@ namespace PSW._01.Code.StageSelect
             return true;
         }
 
-        // 손을 뗀 뒤에는 속도를 점점 줄이면서 미끄러지듯 움직인다.
         private Vector2 GetInertiaOffset(float deltaTime)
         {
             if (_velocity.sqrMagnitude < StopSpeed * StopSpeed)
@@ -161,7 +153,6 @@ namespace PSW._01.Code.StageSelect
             return (previousVelocity - _velocity) * decelerationTime;
         }
 
-        // 맵 위(버튼 등이 아닌 곳)를 눌렀을 때만 드래그를 시작한다.
         private bool CanStartDrag(int deviceId)
         {
             EventSystem events = EventSystem.current;
@@ -175,7 +166,6 @@ namespace PSW._01.Code.StageSelect
 
         private static float ClampAxis(float value, float min, float max, float halfView)
         {
-            // 맵이 화면보다 작으면 가운데에 고정한다.
             if (max - min <= 2f * halfView) return (min + max) * 0.5f;
 
             return Mathf.Clamp(value, min + halfView, max - halfView);

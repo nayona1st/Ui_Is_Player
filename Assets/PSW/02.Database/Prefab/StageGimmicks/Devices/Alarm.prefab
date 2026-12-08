@@ -156,3 +156,4 @@ MonoBehaviour:
     m_Bits: 8
   isRecycle: 0
   alarmEvent: {fileID: 11400000, guid: e17a9dc0dbd427d4d982a821a088198f, type: 2}
+  alarmSound: {fileID: 11400000, guid: 99237f50ed26430d98321141aa619f5a, type: 2}

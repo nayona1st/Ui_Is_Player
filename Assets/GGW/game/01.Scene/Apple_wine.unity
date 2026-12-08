@@ -3365,6 +3365,8 @@ MonoBehaviour:
   soundPart: {fileID: 0}
   gamePart: {fileID: 0}
   mainMenuPart: {fileID: 0}
+  gameOverSound: {fileID: 11400000, guid: 3312a89e98044b9c8c447ad18eaa2729, type: 2}
+  gameClearSound: {fileID: 11400000, guid: 55bde35c489742959b159572c89cf1d8, type: 2}
 --- !u!4 &1781690917
 Transform:
   m_ObjectHideFlags: 0
@@ -3491,7 +3493,7 @@ MonoBehaviour:
   isRecycle: 0
   speedMultiplier: 0
   duration: 0
-  trabSound: {fileID: 0}
+  trabSound: {fileID: 11400000, guid: 77fa01c467b446d291683cad80b436c8, type: 2}
 --- !u!58 &1784218002
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3565,7 +3567,7 @@ MonoBehaviour:
     m_Bits: 0
   isRecycle: 0
   alarmEvent: {fileID: 0}
-  alarmSound: {fileID: 0}
+  alarmSound: {fileID: 11400000, guid: 99237f50ed26430d98321141aa619f5a, type: 2}
 --- !u!61 &1944961641
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3703,7 +3705,7 @@ MonoBehaviour:
     m_Bits: 0
   isRecycle: 0
   alarmEvent: {fileID: 0}
-  alarmSound: {fileID: 0}
+  alarmSound: {fileID: 11400000, guid: 99237f50ed26430d98321141aa619f5a, type: 2}
 --- !u!1 &1961619360
 GameObject:
   m_ObjectHideFlags: 0

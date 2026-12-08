@@ -59,7 +59,6 @@ namespace PSW._01.Code.BlockSystem
             Drag(pointer);
             _isDragging = false;
 
-            // 움직이지 않았거나 플레이어를 덮으면 원래 자리로 되돌린다.
             return TryPlaceAtDestination();
         }
 
@@ -73,7 +72,6 @@ namespace PSW._01.Code.BlockSystem
 
         public override void CollectRangeCells(HashSet<Vector3Int> cells)
         {
-            // 드래그 중이면 드래그를 시작한 자리 기준으로 범위를 계산한다.
             Vector2 start = _isDragging ? StartPosition : _wall.transform.position;
             Vector2 toStart = start - (Vector2)_wall.transform.position;
             AddOccupiedCells(toStart, cells);
@@ -88,7 +86,6 @@ namespace PSW._01.Code.BlockSystem
             CollectRangeInDirection(cells, start, toStart, origin, step, 1);
         }
 
-        // 한 방향(-1 또는 1)으로 막히기 전까지 한 칸씩 가 보면서 놓을 수 있는 칸을 모은다.
         private void CollectRangeInDirection(HashSet<Vector3Int> cells, Vector2 start, Vector2 toStart,
             Vector2 origin, Vector2 step, int direction)
         {
@@ -120,17 +117,14 @@ namespace PSW._01.Code.BlockSystem
             if (distance == 0f) return start;
 
             Vector2 direction = travel / distance;
-            // 중간에 놓아도 항상 안전하게 스냅되도록 다음 칸 중심까지 검사한다.
             float castDistance = Mathf.Ceil(distance / cellLength) * cellLength;
             Vector2 backToStart = start - (Vector2)_wall.transform.position;
 
-            // 드래그 중 매 프레임 호출되므로 foreach 대신 for를 써서 GC를 줄인다.
             for (int i = 0; i < _wall.Cells.Count; i++)
             {
                 BlockCell cell = _wall.Cells[i];
                 if (!cell.TryGetFootprint(out Vector2 center, out Vector2 size, out float angle)) continue;
 
-                // 옆 줄에 딱 붙어서도 미끄러지듯 움직일 수 있게 검사 크기를 아주 살짝 줄인다.
                 Physics2D.BoxCast(center + backToStart, GetInnerSize(size), angle, direction,
                     _wall.ObstacleFilter, _hits, castDistance);
 
@@ -162,7 +156,6 @@ namespace PSW._01.Code.BlockSystem
             GameObject.FindGameObjectsWithTag(PlayerTag, _players);
         }
 
-        // 벽을 offset만큼 옮겼을 때 플레이어를 덮지 않는지 검사한다. (차지하는 칸은 _occupied에 남는다)
         private bool CanOccupyOffset(Vector2 offset)
         {
             _occupied.Clear();
@@ -214,7 +207,6 @@ namespace PSW._01.Code.BlockSystem
             BlockSnapper grid = _wall.Snapper;
             Bounds bounds = body.bounds;
 
-            // 플레이어 영역을 칸 좌표로 바꿀 때 테두리만 닿은 칸은 무시한다.
             float epsilon = Mathf.Min(tileSize.x, tileSize.y) * 0.0001f;
             Vector2 margin = Vector2.Min(bounds.extents, Vector2.one * epsilon);
             Vector2 low = (Vector2)bounds.min + margin;
@@ -238,7 +230,6 @@ namespace PSW._01.Code.BlockSystem
                     var cell = new Vector3Int(x, y, min.z);
                     if (_occupied.Contains(cell)) continue;
 
-                    // 영역의 빈 모서리까지 노출로 치지 않도록 실제 콜라이더와 겹치는지 검사한다.
                     Physics2D.OverlapBox(grid.GetCenter(cell), checkSize, angle, filter, _overlaps);
                     if (_overlaps.Contains(body)) return false;
                 }
