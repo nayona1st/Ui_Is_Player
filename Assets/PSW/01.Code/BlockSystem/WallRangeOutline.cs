@@ -4,12 +4,10 @@ using UnityEngine.Rendering;
 
 namespace PSW._01.Code.BlockSystem
 {
-    // 벽이 움직일 수 있는 칸들의 바깥 테두리를 빛나는 선(메시)으로 그린다.
     public class WallRangeOutline
     {
         private const string OutlineName = "Wall Range Outline";
 
-        // 테두리 선의 단면 (거리는 칸의 짧은 변 길이에 대한 비율, 바깥으로 갈수록 투명해진다)
         private static readonly (float distance, Color32 color)[] Stroke =
         {
             (-0.065f, new Color32(255, 200, 24, 0)),
@@ -47,12 +45,10 @@ namespace PSW._01.Code.BlockSystem
 
         private void InitRenderer(BlockShape owner)
         {
-            // UI 기본 머티리얼은 텍스처나 2D 조명 없이 버텍스 색만 섞어서 그려준다.
             _renderer.sharedMaterial = Canvas.GetDefaultCanvasMaterial();
             _renderer.shadowCastingMode = ShadowCastingMode.Off;
             _renderer.receiveShadows = false;
 
-            // 벽 스프라이트보다 한 칸 위에 그린다.
             SpriteRenderer sprite = owner.GetComponentInChildren<SpriteRenderer>();
             _renderer.sortingLayerID = sprite != null ? sprite.sortingLayerID : 0;
             _renderer.sortingOrder = (sprite != null ? sprite.sortingOrder : 0) + 1;
@@ -67,7 +63,6 @@ namespace PSW._01.Code.BlockSystem
                 return;
             }
 
-            // 칸 구성이 바뀌었을 때만 메시를 다시 만든다.
             if (!_cells.SetEquals(cells))
             {
                 _cells.Clear();
@@ -116,7 +111,6 @@ namespace PSW._01.Code.BlockSystem
             _mesh.SetTriangles(_triangles, 0);
         }
 
-        // 옆 칸이 범위 밖인 변에만 테두리를 그린다.
         private void AddCellEdges(Vector3Int cell, Vector3 center, Vector3 stepX, Vector3 stepY, float cellSize)
         {
             foreach (Vector3Int outside in Neighbors)
@@ -140,7 +134,6 @@ namespace PSW._01.Code.BlockSystem
             }
         }
 
-        // 꺾이는 모서리는 대각선으로, 곧게 이어지는 변은 수직으로 이어 붙인다.
         private int Join(Vector3Int cell, Vector3Int outside, Vector3Int along)
         {
             if (!_cells.Contains(cell + along)) return 1;
@@ -161,7 +154,6 @@ namespace PSW._01.Code.BlockSystem
                 _colors.Add(band.color);
             }
 
-            // 이웃한 두 단면 사이를 사각형(삼각형 2개)으로 채운다.
             for (int i = first; i < _vertices.Count - 2; i += 2)
             {
                 _triangles.Add(i);

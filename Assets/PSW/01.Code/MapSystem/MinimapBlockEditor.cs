@@ -22,7 +22,7 @@ namespace PSW._01.Code.MapSystem
         [SerializeField] private BlockController blockController;
         [SerializeField] private Player player;
         [SerializeField, Min(0.01f)] private float duration = 0.4f;
-        [Tooltip("최소 확대 배율입니다. 화면이 크면 자동으로 더 커집니다.")]
+        [Tooltip("최소 확대 배율")]
         [SerializeField, Min(1f)] private float expandedScale = 3f;
         [SerializeField, Range(0.05f, 0.95f)] private float fadeStart = 0.55f;
 

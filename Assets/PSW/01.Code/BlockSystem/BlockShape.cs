@@ -98,7 +98,6 @@ namespace PSW._01.Code.BlockSystem
         {
             if (scene != gameObject.scene) return;
 
-            // 편집 모드일 때만 벽이 움직일 수 있는 범위를 보여준다.
             _showRange = MinimapBlockEditor.IsEditing(scene);
             _nextRangeRefresh = 0f;
 
@@ -126,8 +125,7 @@ namespace PSW._01.Code.BlockSystem
             }
             catch (InvalidOperationException e)
             {
-                // 씬에 BlockSnapper가 없으면 칸에 맞출 수 없으므로 이 벽은 끈다.
-                Debug.LogError($"[BlockShape] {name}: {e.Message} 씬에 BlockSnapper(Grid)를 배치하세요.", this);
+                Debug.LogError($"{name} : {e.Message}", this);
                 enabled = false;
                 return false;
             }
@@ -155,7 +153,6 @@ namespace PSW._01.Code.BlockSystem
 
         private void InitWall()
         {
-            // 벽 종류에 따라 다른 자식 클래스를 만들지만, 사용하는 쪽은 AbstractWall로만 다룬다.
             if (wallType == WallType.Moving)
                 Wall = new MovingWall(this, movementAxis);
             else

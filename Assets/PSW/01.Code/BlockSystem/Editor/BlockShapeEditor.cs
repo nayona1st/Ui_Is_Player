@@ -41,36 +41,31 @@ namespace PSW._01.Code.BlockSystem.Editor
 
             var root = new VisualElement();
 
-            // 스크립트 필드 (읽기 전용)
             var scriptField = new PropertyField(serializedObject.FindProperty(ScriptPropName));
             scriptField.SetEnabled(false);
             root.Add(scriptField);
             root.Add(new PropertyField(_wallTypeProp, "Wall Type"));
             root.Add(new IMGUIContainer(DrawWallSettings));
 
-            // ── Data ──
             root.Add(CreateHeader("Block Data"));
             var blockDataField = new PropertyField(_blockDataProp, "Block Data")
             {
-                tooltip = "이 블록 모양을 구성할 셀 정보(BlockDataSO)입니다."
+                tooltip = "셀 데이터"
             };
             root.Add(blockDataField);
 
-            // ── Collision ──
             root.Add(CreateHeader("Collision"));
             root.Add(new PropertyField(serializedObject.FindProperty(WhatIsBlockPropName), "Obstacle Layers")
             {
-                tooltip = "벽의 경로를 막는 Collider2D 레이어입니다. 해당 레이어의 트리거도 검사합니다."
+                tooltip = "벽을 막는 레이어 (트리거 포함)"
             });
 
-            // ── Particle ──
             root.Add(CreateHeader("Particle"));
             root.Add(new PropertyField(_snapParticleProp, "Snap Particle")
             {
-                tooltip = "블록이 snap될 때 나오는 파티클입니다."
+                tooltip = "스냅될때 파티클"
             });
 
-            // ── Editor Tools ──
             root.Add(CreateHeader("Editor Tools"));
 
             _missingDataHelpBox = new HelpBox(
@@ -80,8 +75,7 @@ namespace PSW._01.Code.BlockSystem.Editor
             _initCellButton = new Button(OnClickInitCell)
             {
                 text = "Init Cell",
-                tooltip = "기존 블록 셀과 목록을 정리하고 Block Data에 맞춰 다시 생성합니다.\n" +
-                          "새 셀은 BlockSnapper의 셀 크기에 맞게 배치합니다."
+                tooltip = "Block Data 기준으로 셀 다시 생성"
             };
             _initCellButton.style.height = 26;
             _initCellButton.style.marginTop = 4;
@@ -108,7 +102,6 @@ namespace PSW._01.Code.BlockSystem.Editor
 
         private void DrawWallSettings()
         {
-            // 씬 전환·플레이 모드 종료 등으로 대상이 파괴된 뒤에도 인스펙터가 한두 프레임 더 그려질 수 있다.
             if (IsTargetDestroyed()) return;
 
             serializedObject.UpdateIfRequiredOrScript();
@@ -127,7 +120,6 @@ namespace PSW._01.Code.BlockSystem.Editor
             {
                 choices.IntersectWith(GetPivotChoices((BlockShape)targets[i], cellSize));
             }
-
 
             var coordinates = new List<Vector2Int>(choices);
             coordinates.Sort((a, b) => a.y == b.y ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
@@ -193,14 +185,12 @@ namespace PSW._01.Code.BlockSystem.Editor
         {
             serializedObject.ApplyModifiedProperties();
 
-            // Play 모드: ServiceLocator에 등록된 BlockSnapper / Edit 모드: 씬에서 직접 탐색
             if (!ServiceLocator.TryGet(out BlockSnapper snapper))
                 snapper = Object.FindFirstObjectByType<BlockSnapper>(FindObjectsInactive.Include);
 
             if (snapper == null || snapper.GetComponent<Grid>() == null)
             {
-                Debug.LogWarning("[BlockShapeEditor] 열린 씬에서 Grid가 붙은 BlockSnapper를 찾지 못해 InitCell()을 호출할 수 없습니다. " +
-                                 "(셀 크기를 BlockSnapper의 Grid에서 가져옵니다)");
+                Debug.LogWarning("씬에 BlockSnapper(Grid)가 없음");
                 return;
             }
 

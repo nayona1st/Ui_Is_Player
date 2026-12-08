@@ -60,7 +60,6 @@ namespace PSW._01.Code.MapSystem
             SetPlayerHidden(false);
         }
 
-        // 숨으면 플레이어 조작을 막고 모습을 감춘다.
         private void SetPlayerHidden(bool hidden)
         {
             if (visual != null)

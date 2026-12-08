@@ -18,7 +18,6 @@ namespace PSW._01.Code.BlockSystem
         private readonly List<Collider2D> _hits = new();
         private BlockShape _selectedWall;
 
-        // 선택한 벽이 이동 벽인지 회전 벽인지 몰라도 AbstractWall로 똑같이 다룬다.
         private AbstractWall SelectedWall => _selectedWall != null ? _selectedWall.Wall : null;
 
         private void OnEnable()
@@ -60,7 +59,6 @@ namespace PSW._01.Code.BlockSystem
 
         private void HandleMouseUp()
         {
-            // 회전벽은 클릭 후에도 선택을 유지해 Q/E로 돌릴 수 있다.
             AbstractWall wall = SelectedWall;
             if (wall == null || !wall.IsDragging) return;
 

@@ -4,21 +4,16 @@ using UnityEngine.UI;
 
 namespace PSW._01.Code.StageSelect
 {
-    // 건물 이미지 주위에 빛(글로우)이 그려질 여백을 만들기 위해 UI 메시를 바깥으로 넓힌다.
-    // 플레이 중에는 글로우 모양을 스프라이트마다 한 번만 텍스처로 구워서, 셰이더가 매 프레임
-    // 픽셀마다 주변 텍셀을 수백 번 샘플링하지 않도록 한다.
     [RequireComponent(typeof(Image))]
     [DisallowMultipleComponent]
     public class StageBuildingGlowMesh : BaseMeshEffect
     {
-        // 글로우 머티리얼이 쓰는 최대 반지름만큼 여백을 둔다. 셰이더의 GLOW_PADDING과 같아야 한다.
         private const float PaddingInTexels = 12f;
         private const int Padding = (int)PaddingInTexels;
         private const string BakedKeyword = "_GLOW_BAKED";
         private static readonly int GlowTexId = Shader.PropertyToID("_GlowTex");
         private static readonly int GlowRadiusId = Shader.PropertyToID("_GlowRadius");
 
-        // 같은 스프라이트를 쓰는 글로우끼리, 그리고 씬을 다시 열 때도 구운 결과를 재사용한다.
         private static readonly Dictionary<(Material, Sprite), Material> BakedMaterials = new();
 
         private Material _sourceMaterial;
@@ -41,7 +36,6 @@ namespace PSW._01.Code.StageSelect
         {
             if (!IsActive() || mesh.currentVertCount != 4) return;
 
-            // Simple 타입 Image는 0번이 왼쪽 아래, 2번이 오른쪽 위 꼭짓점이다.
             UIVertex bottomLeft = default;
             UIVertex topRight = default;
             mesh.PopulateUIVertex(ref bottomLeft, 0);
@@ -61,7 +55,6 @@ namespace PSW._01.Code.StageSelect
             {
                 mesh.PopulateUIVertex(ref vertex, i);
 
-                // 왼쪽/아래 꼭짓점은 -1, 오른쪽/위 꼭짓점은 +1 방향으로 넓힌다.
                 float x = vertex.uv0.x == spriteUV.x ? -1f : 1f;
                 float y = vertex.uv0.y == spriteUV.y ? -1f : 1f;
 
@@ -95,7 +88,6 @@ namespace PSW._01.Code.StageSelect
             if (BakedMaterials.TryGetValue(key, out baked) && baked != null) return true;
 
             Texture2D glowTexture = BakeGlowTexture(sprite, _sourceMaterial.GetFloat(GlowRadiusId));
-            // 구울 수 없는 스프라이트는 기존 실시간 셰이더 경로를 그대로 쓴다.
             if (glowTexture == null) return false;
 
             baked = new Material(_sourceMaterial) { name = _sourceMaterial.name + " (Baked)" };
@@ -105,8 +97,6 @@ namespace PSW._01.Code.StageSelect
             return true;
         }
 
-        // 셰이더의 OuterGlow와 같은 결과를 계산한다.
-        // 거리 = min(dx² + dy² + (1 - alpha) * r²)은 x, y로 분리되므로 가로/세로 두 번에 나눠 계산한다.
         private static Texture2D BakeGlowTexture(Sprite sprite, float radius)
         {
             if (!CanBake(sprite)) return null;
@@ -126,7 +116,6 @@ namespace PSW._01.Code.StageSelect
             return CreateGlowTexture(sprite.name, glow, outWidth, outHeight);
         }
 
-        // 픽셀을 읽을 수 있고, 타이트하게 패킹되지 않은 스프라이트만 구울 수 있다.
         private static bool CanBake(Sprite sprite)
         {
             Texture2D source = sprite.texture;
@@ -141,7 +130,6 @@ namespace PSW._01.Code.StageSelect
                 Mathf.RoundToInt(rect.width), Mathf.RoundToInt(rect.height));
         }
 
-        // 투명한 픽셀일수록 비용이 커서, 불투명한 픽셀 근처만 빛나게 된다.
         private static float[] GetAlphaCost(Texture2D source, RectInt rect, float radiusSq)
         {
             Color[] pixels = source.GetPixels(rect.x, rect.y, rect.width, rect.height);
@@ -155,7 +143,6 @@ namespace PSW._01.Code.StageSelect
             return cost;
         }
 
-        // 1단계: 각 원본 줄마다, 출력 열 기준으로 가로 방향 최솟값을 구한다.
         private static float[] GetHorizontalMin(float[] cost, int width, int height, int outWidth, float radius)
         {
             float radiusSq = radius * radius;
@@ -185,7 +172,6 @@ namespace PSW._01.Code.StageSelect
             return horizontal;
         }
 
-        // 2단계: 세로 방향 최솟값을 구해 글로우 세기(0~255)로 바꾼다.
         private static byte[] GetVerticalGlow(float[] horizontal, int height, int outWidth, int outHeight, float radius)
         {
             float radiusSq = radius * radius;
@@ -214,7 +200,6 @@ namespace PSW._01.Code.StageSelect
             return result;
         }
 
-        // 셰이더의 1 - smoothstep(0, radius, 거리)와 같은 값
         private static byte ToGlowByte(float distanceSq, float radius)
         {
             float t = Mathf.Clamp01(Mathf.Sqrt(distanceSq) / radius);
@@ -232,7 +217,6 @@ namespace PSW._01.Code.StageSelect
             };
 
             texture.SetPixelData(glow, 0);
-            // CPU 쪽 사본은 더 필요 없으므로 버린다.
             texture.Apply(false, true);
             return texture;
         }
