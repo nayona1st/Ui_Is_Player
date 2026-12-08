@@ -18,7 +18,17 @@ namespace GGW.game._00.Codes.Ui
 
         private void ButtonSound()
         {
-            IAudioService service = ServiceLocator.Get<IAudioService>();
+            IAudioService service;
+            try
+            {
+                service = ServiceLocator.GetRequired<IAudioService>();
+            }
+            catch (InvalidOperationException exception)
+            {
+                Debug.LogWarning($"클릭음을 재생할 수 없습니다. {exception.Message}", this);
+                return;
+            }
+
             service.PlaySfx(sound);
         }
     }

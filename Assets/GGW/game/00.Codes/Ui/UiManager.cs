@@ -178,7 +178,7 @@ namespace GGW.game._00.Codes
             for (int i = 0; i < selectedImages.Length; i++)
             {
                 if (selectedImages[i] != null)
-                    selectedImages[i].enabled = i == index;
+                    selectedImages[i].enabled = (i == index);
             }
         }
 
